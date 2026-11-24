@@ -13,6 +13,8 @@
      panduan/…           artikel panduan (isi di tools/panduan.mjs) + daftar artikel
      sitemap.xml         daftar halaman untuk Google
      robots.txt          menunjuk ke sitemap
+     llms.txt            ringkasan toko untuk bot AI (ChatGPT, Gemini, dll.)
+     index.html          penanda Tanya Jawab (FAQPage) di <head>, dari teks Tanya Jawab
      katalog.html        daftar kebaya statis (untuk Google & tanpa JavaScript)
                          di antara penanda AUTO:GRID dan AUTO:ITEMLIST
      ?v=… pada link      tanda versi CSS/JS di semua halaman, supaya browser
@@ -49,6 +51,23 @@ const ASSETS = ['assets/css/site.css', 'assets/js/site.js', 'assets/js/data.js',
 const V = Object.fromEntries(ASSETS.map(a => [a, crypto.createHash('sha1').update(fs.readFileSync(path.join(ROOT, a))).digest('hex').slice(0, 8)]));
 const stamp = html => ASSETS.reduce((h, a) => h.replace(new RegExp(`(${a.replace(/\./g, '\\.')})(\\?v=[0-9a-f]+)?"`, 'g'), `$1?v=${V[a]}"`), html);
 for (const f of ['index.html', 'katalog.html']) wr(f, stamp(rd(f)));
+
+/* ── 0b. Tanya Jawab di index.html → penanda FAQPage (Google & bot AI bisa mengutip jawabannya).
+         Cukup ubah teks Tanya Jawab di index.html; penanda di <head> ikut diperbarui. ── */
+const strip = h => String(h).replace(/<[^>]+>/g, '').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/\s+/g, ' ').trim();
+const beranda = rd('index.html');
+const FAQ = [...((beranda.match(/<dl class="qa">([\s\S]*?)<\/dl>/) || [])[1] || '').matchAll(/<dt>([\s\S]*?)<\/dt>\s*<dd>([\s\S]*?)<\/dd>/g)]
+  .map(m => ({ q: strip(m[1]), a: strip(m[2]) }));
+const CARA = [...((beranda.match(/<ol class="steps">([\s\S]*?)<\/ol>/) || [])[1] || '').matchAll(/<li><b>([\s\S]*?)<\/b>([\s\S]*?)<\/li>/g)]
+  .map(m => ({ t: strip(m[1]), d: strip(m[2]) }));
+const TOKO = JSON.parse(beranda.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+if (!FAQ.length || !CARA.length) throw new Error('Tanya Jawab / Cara sewa di index.html tidak ditemukan');
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: FAQ.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) };
+const beranda2 = beranda.replace(/(<!-- AUTO:FAQ[\s\S]*?-->)[\s\S]*?(\s*<!-- \/AUTO:FAQ -->)/,
+  (_, a, b) => `${a}\n  <script type="application/ld+json">\n${JSON.stringify(faqLd, null, 2)}\n  </script>${b}`);
+if (beranda2 === beranda && !beranda.includes('"FAQPage"')) throw new Error('Penanda AUTO:FAQ di index.html tidak ditemukan');
+wr('index.html', beranda2);
 
 /* ── Bagian bersama, disalin dari katalog.html ── */
 const katalog = rd('katalog.html');
@@ -300,6 +319,62 @@ ${urls.map(u => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join(
 `);
 wr('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
 
+/* ── 3b. llms.txt: ringkasan toko untuk bot AI (ChatGPT, Gemini, Claude, Perplexity …).
+         Semua diambil dari data.js, index.html & artikel, jadi selalu sama dengan website. ── */
+const maxPrice = Math.max(...ITEMS.map(i => i.price));
+const rb = n => 'Rp' + (n * 1000).toLocaleString('id-ID');
+const ad = TOKO.address, jam = TOKO.openingHoursSpecification;
+const veils = [...new Set(Object.values(SERIES).map(x => x.veil))];
+const pkgAll = [...new Set(ITEMS.flatMap(i => i.pkg))].filter(p => !veils.includes(p))
+  .flatMap(p => p === 'Ciput Tile' ? [p, veils.map(v => `${v} (${Object.values(SERIES).filter(x => x.veil === v).map(x => x.name).join(', ')})`).join(' atau ')] : [p]);
+const llms = `# Mojang.Kebaya
+
+> Sewa kebaya full payet di Sukabumi, Jawa Barat, untuk wisuda, lamaran dan hari istimewa. Harga sewa ${rb(minPrice)}–${rb(maxPrice)} untuk 3 hari, satu paket lengkap, free laundry & free resize, dan bisa dikirim ke seluruh Pulau Jawa.
+
+Mojang.Kebaya adalah usaha sewa kebaya di Kota Sukabumi dengan ${ITEMS.length} pilihan kebaya dalam ${Object.keys(SERIES).length} series. Booking cukup lewat WhatsApp; ketersediaan tanggal bisa dicek di halaman setiap kebaya.
+
+## Info toko
+
+- Alamat: ${ad.streetAddress}, ${ad.addressLocality}, ${ad.addressRegion} ${ad.postalCode} (Google Maps: ${KONTAK.maps})
+- Jam buka: setiap hari ${jam.opens.replace(':', '.')}–${jam.closes.replace(':', '.')} WIB
+- WhatsApp: ${KONTAK.waTxt} (https://wa.me/${KONTAK.wa})
+- Instagram: https://instagram.com/${KONTAK.ig}
+- TikTok: https://www.tiktok.com/@${KONTAK.tiktok}
+- Pengiriman: Banten, DKI Jakarta, Jawa Barat, Jawa Tengah, DI Yogyakarta dan Jawa Timur. Kebaya tiba H-1, ongkir ditanggung penyewa.
+- Masa sewa: 3 hari (H-1 ambil, hari H pakai, H+1 kembali)
+
+## Isi paket sewa
+
+${pkgAll.map(p => `- ${p}`).join('\n')}
+
+## Cara sewa
+
+${CARA.map((c, n) => `${n + 1}. ${c.t}: ${c.d}`).join('\n')}
+
+## Tanya jawab
+
+${FAQ.map(f => `- ${f.q} ${f.a}`).join('\n')}
+
+## Koleksi kebaya
+
+${Object.entries(SERIES).map(([s, ser]) => `### Series ${ser.name}${ser.unggulan ? ' (series unggulan)' : ''}
+
+${ser.desc}${ser.ld ? ` Ukuran: ${ser.ld}.` : ''}
+
+${ITEMS.filter(i => i.s === s).map(i => `- [Kebaya ${i.name}](${abs(`kebaya/${i.key}.html`)}): ${i.priceTxt} / 3 hari${i.isNew ? ' (baru)' : ''}`).join('\n')}`).join('\n\n')}
+
+## Panduan
+
+${ARTIKEL.map(a => `- [${strip(a.judul)}](${abs(`panduan/${a.slug}.html`)}): ${strip(a.ringkas)}`).join('\n')}
+
+## Halaman lain
+
+- [Beranda](${SITE}/): info sewa, cara sewa, pengiriman dan tanya jawab
+- [Katalog](${abs('katalog.html')}): semua kebaya dengan filter series, warna dan harga
+- [Booking](${abs('booking.html')}): form booking online
+`;
+wr('llms.txt', llms);
+
 /* ── 4. Daftar statis di katalog.html (Google & tanpa JavaScript) ── */
 const grid = ITEMS.map(i => `      <li class="card"><a class="card-btn" href="kebaya/${i.key}.html"><span class="card-img"><img class="main" src="${i.thumb}" alt="Kebaya ${esc(i.name)}" loading="lazy"></span><span class="card-row"><span class="card-name">${esc(i.name)}</span><span class="card-price">${i.priceTxt}</span></span></a></li>`).join('\n');
 const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Katalog sewa kebaya Mojang.Kebaya',
@@ -310,4 +385,4 @@ let kat = katalog
 if (kat === katalog && !katalog.includes('kebaya/')) throw new Error('Penanda AUTO di katalog.html tidak ditemukan');
 wr('katalog.html', kat);
 
-console.log(`Selesai: ${ITEMS.length} halaman kebaya, ${ARTIKEL.length} artikel panduan, 404.html, booking.html, sitemap.xml (${urls.length} alamat), robots.txt, katalog.html diperbarui. Harga mulai Rp${minPrice}rb.`);
+console.log(`Selesai: ${ITEMS.length} halaman kebaya, ${ARTIKEL.length} artikel panduan, 404.html, booking.html, sitemap.xml (${urls.length} alamat), robots.txt, llms.txt, FAQ (${FAQ.length} tanya-jawab), katalog.html diperbarui. Harga mulai Rp${minPrice}rb.`);

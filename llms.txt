@@ -1,0 +1,98 @@
+# Mojang.Kebaya
+
+> Sewa kebaya full payet di Sukabumi, Jawa Barat, untuk wisuda, lamaran dan hari istimewa. Harga sewa Rp300.000–Rp400.000 untuk 3 hari, satu paket lengkap, free laundry & free resize, dan bisa dikirim ke seluruh Pulau Jawa.
+
+Mojang.Kebaya adalah usaha sewa kebaya di Kota Sukabumi dengan 15 pilihan kebaya dalam 5 series. Booking cukup lewat WhatsApp; ketersediaan tanggal bisa dicek di halaman setiap kebaya.
+
+## Info toko
+
+- Alamat: Jl. Pelabuhan II, Gg. Dayeuhluhur, Warudoyong, Sukabumi, Jawa Barat 43133 (Google Maps: https://maps.app.goo.gl/3HWTA4Q6ufHqqMdx5)
+- Jam buka: setiap hari 09.00–21.00 WIB
+- WhatsApp: 0898 5555 506 (https://wa.me/628985555506)
+- Instagram: https://instagram.com/mojang.kebaya
+- TikTok: https://www.tiktok.com/@mojang.kebaya
+- Pengiriman: Banten, DKI Jakarta, Jawa Barat, Jawa Tengah, DI Yogyakarta dan Jawa Timur. Kebaya tiba H-1, ongkir ditanggung penyewa.
+- Masa sewa: 3 hari (H-1 ambil, hari H pakai, H+1 kembali)
+
+## Isi paket sewa
+
+- Kebaya Full Payet
+- Rok Songket
+- Hijab
+- Manset
+- Long Torso
+- Ciput Tile
+- Veil Lepas Pasang (Geulis, Niskala, Puspa) atau Veil/Ceruti Lepas Pasang (Aruni, Kinasih)
+- Free Laundry
+- Free Resize
+
+## Cara sewa
+
+1. Pilih kebaya: Lihat katalog dan cek tanggal di kalender ketersediaan.
+2. Chat WhatsApp: Tekan “Booking via WhatsApp”, pesan sudah terisi otomatis.
+3. Bayar DP: Rp100.000 ke BCA. Booking terkonfirmasi setelah DP masuk. DP ini menjadi deposit (jaminan) dan dikembalikan setelah kebaya kembali.
+4. Pelunasan: Harga sewa dibayar penuh paling lambat H-1 pengambilan, sertakan foto KTP asli.
+5. Ambil atau kirim: Ambil di Sukabumi H-1, atau dikirim dan tiba H-1.
+
+## Tanya jawab
+
+- Berapa lama masa sewa? 3 hari: H-1 ambil, hari H pakai, H+1 kembali. Batas kembali Sukabumi 16.00 WIB, luar kota 12.00 WIB.
+- Bagaimana kalau ukurannya tidak pas? Resize gratis. Cek ukuran Lingkar Dada (LD) di detail kebaya, lalu konfirmasi resize minimal 3 hari sebelum tanggal sewa.
+- Bisa pesan dari luar kota? Bisa. Fitting via foto + ukuran LD di WhatsApp. Kebaya tiba H-1, ongkir ditanggung penyewa.
+- DP Rp100.000 untuk apa? DP mengunci tanggal booking, lalu menjadi deposit (jaminan) selama masa sewa. Deposit dikembalikan setelah kebaya kembali. Harga sewa dibayar penuh saat pelunasan.
+- Kalau batal, DP kembali? Tidak. DP (deposit) hangus jika penyewa membatalkan. Perubahan jadwal bisa 1 kali.
+- Bagaimana jika kebaya rusak? Penyewa bertanggung jawab penuh. Kerusakan atau kehilangan dikenakan ganti rugi 2× harga kebaya.
+
+## Koleksi kebaya
+
+### Series Geulis (series unggulan)
+
+Series terlengkap, dari baby pink dan butter yellow hingga burgundy. Ukuran: LD 94 max 98.
+
+- [Kebaya Geulis Burgundy](https://mojangkebaya.vercel.app/kebaya/geulis-burgundy.html): Rp 400.000 / 3 hari (baru)
+- [Kebaya Geulis Baby Pink](https://mojangkebaya.vercel.app/kebaya/geulis-baby-pink.html): Rp 390.000 / 3 hari
+- [Kebaya Geulis Rose Gold](https://mojangkebaya.vercel.app/kebaya/geulis-rose-gold.html): Rp 400.000 / 3 hari
+- [Kebaya Geulis Butter Yellow](https://mojangkebaya.vercel.app/kebaya/geulis-butter-yellow.html): Rp 390.000 / 3 hari
+- [Kebaya Geulis Creamy Nude](https://mojangkebaya.vercel.app/kebaya/geulis-creamy-nude.html): Rp 390.000 / 3 hari
+
+### Series Aruni
+
+Siluet klasik dengan payet rapat dan veil/ceruti lepas pasang. Ukuran: LD 98 max 105.
+
+- [Kebaya Aruni Blush Pink](https://mojangkebaya.vercel.app/kebaya/aruni-blush-pink.html): Rp 350.000 / 3 hari (baru)
+- [Kebaya Aruni Creamy Nude](https://mojangkebaya.vercel.app/kebaya/aruni-creamy-nude.html): Rp 350.000 / 3 hari
+- [Kebaya Aruni Navy](https://mojangkebaya.vercel.app/kebaya/aruni-navy.html): Rp 350.000 / 3 hari
+- [Kebaya Aruni Nude Pink](https://mojangkebaya.vercel.app/kebaya/aruni-nude-pink.html): Rp 350.000 / 3 hari
+- [Kebaya Aruni Emerald](https://mojangkebaya.vercel.app/kebaya/aruni-emerald.html): Rp 350.000 / 3 hari
+
+### Series Kinasih
+
+Palet kalem: grey, ice blue dan maroon. Cocok untuk wisuda dan lamaran. Ukuran: LD 98 max 105.
+
+- [Kebaya Kinasih Grey](https://mojangkebaya.vercel.app/kebaya/kinasih-grey.html): Rp 300.000 / 3 hari
+- [Kebaya Kinasih Ice Blue](https://mojangkebaya.vercel.app/kebaya/kinasih-ice-blue.html): Rp 350.000 / 3 hari
+- [Kebaya Kinasih Maroon](https://mojangkebaya.vercel.app/kebaya/kinasih-maroon.html): Rp 350.000 / 3 hari
+
+### Series Niskala
+
+Detail payet berlapis dalam warna ice blue yang lembut.
+
+- [Kebaya Niskala Ice Blue](https://mojangkebaya.vercel.app/kebaya/niskala-ice-blue.html): Rp 350.000 / 3 hari
+
+### Series Puspa
+
+Satu warna mahogany yang dalam dan berkarakter.
+
+- [Kebaya Puspa Mahogany](https://mojangkebaya.vercel.app/kebaya/puspa-mahogany.html): Rp 350.000 / 3 hari
+
+## Panduan
+
+- [Sewa Kebaya Wisuda di Sukabumi: Harga, Isi Paket & Cara Booking](https://mojangkebaya.vercel.app/panduan/sewa-kebaya-wisuda-sukabumi.html): Daftar harga sewa kebaya wisuda di Sukabumi (Rp300.000–Rp400.000 untuk 3 hari), isi paket, ukuran, cara booking dan pengiriman ke seluruh Pulau Jawa.
+- [Tips Memilih Warna Kebaya Wisuda yang Cocok untuk Kulit, Toga & Foto](https://mojangkebaya.vercel.app/panduan/tips-memilih-warna-kebaya-wisuda.html): Cara memilih warna kebaya wisuda: menyesuaikan warna kulit, toga dan selempang, suasana foto, serta acara setelah wisuda — lengkap dengan pilihan warna kebaya sewa di Sukabumi.
+- [Tips Memilih Kebaya Lamaran: Warna, Serasi dengan Pasangan & Persiapan](https://mojangkebaya.vercel.app/panduan/tips-memilih-kebaya-lamaran.html): Cara memilih kebaya lamaran yang anggun: warna lembut atau elegan, menyerasikan dengan pasangan dan dekorasi, ukuran, serta kapan sebaiknya booking. Sewa kebaya lamaran di Sukabumi mulai Rp300.000.
+
+## Halaman lain
+
+- [Beranda](https://mojangkebaya.vercel.app/): info sewa, cara sewa, pengiriman dan tanya jawab
+- [Katalog](https://mojangkebaya.vercel.app/katalog.html): semua kebaya dengan filter series, warna dan harga
+- [Booking](https://mojangkebaya.vercel.app/booking.html): form booking online

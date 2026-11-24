@@ -115,5 +115,46 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
     ${daftarWarna}
     <p>Sudah menemukan warna yang pas? Lihat juga <a href="sewa-kebaya-wisuda-sukabumi.html">harga, isi paket dan cara booking</a>.</p>`,
     },
+    {
+      slug: 'tips-memilih-kebaya-lamaran',
+      judul: 'Tips Memilih Kebaya Lamaran: Warna, Serasi dengan Pasangan & Persiapan',
+      ringkas: `Cara memilih kebaya lamaran yang anggun: warna lembut atau elegan, menyerasikan dengan pasangan dan dekorasi, ukuran, serta kapan sebaiknya booking. Sewa kebaya lamaran di Sukabumi mulai ${rp(min)}.`,
+      foto: 'image/editorial/ban-b.jpg',
+      fotoAlt: 'Customer memakai kebaya Geulis Baby Pink dengan dekorasi bunga',
+      isi: `
+    <p class="art-lead">Lamaran adalah momen pertama dua keluarga resmi bertemu, dan foto-fotonya akan dikenang lama. Kebaya yang tepat membuatmu tampil anggun tanpa terlihat berlebihan. Berikut beberapa hal yang bisa membantu memilih.</p>
+
+    <h2>1. Warna lembut untuk kesan manis</h2>
+    <p>Warna pastel paling sering dipilih untuk lamaran karena terlihat lembut, segar dan serasi dengan dekorasi bunga. Pilihan warna lembut di Mojang.Kebaya:</p>
+    <ul>
+${ITEMS.filter(i => ['pink', 'nude', 'kuning'].includes(i.fam) || /Ice Blue/.test(i.color)).map(i => `      <li>${link(i)} — ${i.priceTxt}</li>`).join('\n')}
+    </ul>
+
+    <h2>2. Warna dalam untuk kesan elegan</h2>
+    <p>Kalau acaranya di malam hari, di dalam gedung, atau kamu ingin kesan yang lebih tegas, warna yang lebih dalam bisa jadi pilihan. Warna ini juga tetap terlihat jelas di bawah lampu:</p>
+    <ul>
+${ITEMS.filter(i => ['merah', 'hijau', 'netral'].includes(i.fam) || /Navy/.test(i.color)).map(i => `      <li>${link(i)} — ${i.priceTxt}</li>`).join('\n')}
+    </ul>
+
+    <h2>3. Serasikan dengan pasangan & keluarga</h2>
+    <p>Supaya foto bersama terlihat rapi, sepakati satu warna utama dengan pasangan. Kemeja batik atau beskap pasangan tidak harus sama persis; cukup satu nada, misalnya kebaya nude dengan batik cokelat, atau kebaya ice blue dengan batik biru. Kalau keluarga memakai seragam, pilih kebaya yang senada tapi sedikit berbeda supaya kamu tetap menonjol sebagai calon pengantin.</p>
+
+    <h2>4. Perhatikan dekorasi dan tempat acara</h2>
+    <p>Lihat warna dekorasi atau latar foto sebelum memilih. Dekorasi bunga putih dan pink cocok dengan warna pastel; dekorasi kayu atau nuansa cokelat cocok dengan nude, rose gold atau mahogany. Hindari warna yang sama persis dengan latar, supaya kebaya tidak "tenggelam" di foto.</p>
+
+    <h2>5. Paket sudah lengkap</h2>
+    <p>Setiap kebaya disewakan dalam satu paket, jadi kamu tidak perlu mencari pelengkap sendiri:</p>
+    <ul>
+${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
+    </ul>
+    <p>Laundry dan resize gratis, dan kebaya tidak perlu dicuci setelah dipakai.</p>
+
+    <h2>6. Siapkan ukuran sejak awal</h2>
+    <p>Ukuran kebaya mengacu pada lingkar dada (LD) — ${ldSeries.join('; ')}. Untuk series lain, tanyakan ukurannya lewat WhatsApp. Resize gratis, konfirmasikan paling lambat 3 hari sebelum tanggal sewa. Kalau bisa, datang fitting ke Sukabumi; dari luar kota, kirim foto dan ukuran LD lewat WhatsApp.</p>
+
+    <h2>7. Booking begitu tanggal lamaran disepakati</h2>
+    <p>Tanggal lamaran biasanya sudah ditentukan jauh hari, jadi booking secepatnya supaya kebaya pilihanmu belum dipesan orang lain. Masa sewa 3 hari (ambil H-1, pakai hari H, kembali H+1) juga memberi waktu untuk mencoba kebaya di rumah sebelum acara.</p>
+    <p>Cara booking, harga lengkap dan pengiriman ke luar kota ada di <a href="sewa-kebaya-wisuda-sukabumi.html">panduan harga & cara booking</a>. Kamu juga bisa melihat semua pilihan di <a href="../katalog.html">katalog</a>.</p>`,
+    },
   ];
 }

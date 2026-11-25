@@ -179,7 +179,7 @@ ${sibs.map(x => `        <a href="${x.key}.html"${x.key === i.key ? ' aria-curre
 wr('404.html', page({
   prefix: '/', title: 'Halaman tidak ditemukan – Mojang.Kebaya', robots: 'noindex',
   desc: 'Halaman yang Anda cari tidak ditemukan. Lihat katalog sewa kebaya Mojang.Kebaya.',
-  image: abs('image/editorial/hero-navy.jpg'),
+  image: abs('image/editorial/manekin-geulis-burgundy.jpg'),
   main: `  <section class="notfound">
     <p class="caps muted">404</p>
     <h1>Halaman tidak ditemukan</h1>
@@ -202,7 +202,7 @@ for (const a of ARTIKEL) TGL[a.slug] ||= today;
 fs.rmSync(path.join(ROOT, 'panduan'), { recursive: true, force: true });
 wr(tglFile, JSON.stringify(TGL, null, 2) + '\n');
 const fotoM = src => src.replace('image/editorial/', 'image/editorial/m/');
-const imgTag = (src, alt, extra = '') => `<img src="../${src}" srcset="../${fotoM(src)} 800w, ../${src} 1066w" sizes="(min-width: 760px) 720px, 100vw" alt="${esc(alt)}" decoding="async"${extra}>`;
+const imgTag = (src, alt, extra = '') => `<img src="../${src}" srcset="../${fotoM(src)} 600w, ../${src} 800w" sizes="(min-width: 760px) 720px, 100vw" alt="${esc(alt)}" decoding="async"${extra}>`;
 const ctaArtikel = `    <div class="art-cta">
       <a class="btn btn-dark" href="../katalog.html">Lihat katalog</a>
       <a class="btn js-wa" data-where="artikel panduan" href="https://wa.me/${KONTAK.wa}" target="_blank" rel="noopener">Tanya via WhatsApp</a>

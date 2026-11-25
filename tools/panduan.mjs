@@ -42,8 +42,8 @@ ${perWarna.map(([k, nama, list]) => `      <li><a class="art-fam" href="../katal
       slug: 'sewa-kebaya-wisuda-sukabumi',
       judul: 'Sewa Kebaya Wisuda di Sukabumi: Harga, Isi Paket & Cara Booking',
       ringkas: `Daftar harga sewa kebaya wisuda di Sukabumi (${rp(min)}–${rp(max)} untuk 3 hari), isi paket, ukuran, cara booking dan pengiriman ke seluruh Pulau Jawa.`,
-      foto: 'image/editorial/wisuda-nude.jpg',
-      fotoAlt: 'Wisudawati memakai kebaya warna creamy nude',
+      foto: 'image/editorial/manekin-geulis-creamy-nude-2.jpg',
+      fotoAlt: 'Kebaya Geulis Creamy Nude pada manekin',
       isi: `
     <p class="art-lead">Wisuda cukup sekali, jadi wajar kalau ingin tampil maksimal tanpa harus membeli kebaya baru. Di Mojang.Kebaya, kamu bisa menyewa kebaya full payet lengkap dengan rok songket, hijab dan veil, mulai ${rp(min)} untuk 3 hari. Berikut panduan lengkapnya.</p>
 
@@ -87,8 +87,8 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
       slug: 'tips-memilih-warna-kebaya-wisuda',
       judul: 'Tips Memilih Warna Kebaya Wisuda yang Cocok untuk Kulit, Toga & Foto',
       ringkas: 'Cara memilih warna kebaya wisuda: menyesuaikan warna kulit, toga dan selempang, suasana foto, serta acara setelah wisuda — lengkap dengan pilihan warna kebaya sewa di Sukabumi.',
-      foto: 'image/editorial/hero-navy.jpg',
-      fotoAlt: 'Kebaya Aruni Navy dipakai saat wisuda',
+      foto: 'image/editorial/manekin-geulis-burgundy.jpg',
+      fotoAlt: 'Kebaya Geulis Burgundy pada manekin',
       isi: `
     <p class="art-lead">Warna kebaya menentukan kesan pertama di foto wisuda yang akan kamu simpan bertahun-tahun. Tidak ada aturan baku, tapi beberapa pertimbangan sederhana ini bisa membantu memilih warna yang paling pas.</p>
 
@@ -119,8 +119,8 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
       slug: 'tips-memilih-kebaya-lamaran',
       judul: 'Tips Memilih Kebaya Lamaran: Warna, Serasi dengan Pasangan & Persiapan',
       ringkas: `Cara memilih kebaya lamaran yang anggun: warna lembut atau elegan, menyerasikan dengan pasangan dan dekorasi, ukuran, serta kapan sebaiknya booking. Sewa kebaya lamaran di Sukabumi mulai ${rp(min)}.`,
-      foto: 'image/editorial/ban-b.jpg',
-      fotoAlt: 'Customer memakai kebaya Geulis Baby Pink dengan dekorasi bunga',
+      foto: 'image/editorial/manekin-geulis-baby-pink-2.jpg',
+      fotoAlt: 'Kebaya Geulis Baby Pink pada manekin',
       isi: `
     <p class="art-lead">Lamaran adalah momen pertama dua keluarga resmi bertemu, dan foto-fotonya akan dikenang lama. Kebaya yang tepat membuatmu tampil anggun tanpa terlihat berlebihan. Berikut beberapa hal yang bisa membantu memilih.</p>
 

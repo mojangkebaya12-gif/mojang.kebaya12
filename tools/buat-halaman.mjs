@@ -323,7 +323,7 @@ wr('robots.txt', `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
          Semua diambil dari data.js, index.html & artikel, jadi selalu sama dengan website. ── */
 const maxPrice = Math.max(...ITEMS.map(i => i.price));
 const rb = n => 'Rp' + (n * 1000).toLocaleString('id-ID');
-const ad = TOKO.address, jam = TOKO.openingHoursSpecification;
+const ad = TOKO.address;
 const veils = [...new Set(Object.values(SERIES).map(x => x.veil))];
 const pkgAll = [...new Set(ITEMS.flatMap(i => i.pkg))].filter(p => !veils.includes(p))
   .flatMap(p => p === 'Ciput Tile' ? [p, veils.map(v => `${v} (${Object.values(SERIES).filter(x => x.veil === v).map(x => x.name).join(', ')})`).join(' atau ')] : [p]);
@@ -336,7 +336,7 @@ Mojang.Kebaya adalah usaha sewa kebaya di Kota Sukabumi dengan ${ITEMS.length} p
 ## Info toko
 
 - Alamat: ${ad.streetAddress}, ${ad.addressLocality}, ${ad.addressRegion} ${ad.postalCode} (Google Maps: ${KONTAK.maps})
-- Jam buka: setiap hari ${jam.opens.replace(':', '.')}–${jam.closes.replace(':', '.')} WIB
+- Jam buka: kunjungan & fitting dengan janji temu (by appointment) lewat WhatsApp
 - WhatsApp: ${KONTAK.waTxt} (https://wa.me/${KONTAK.wa})
 - Instagram: https://instagram.com/${KONTAK.ig}
 - TikTok: https://www.tiktok.com/@${KONTAK.tiktok}

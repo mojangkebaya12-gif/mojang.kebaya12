@@ -50,7 +50,7 @@ ${perWarna.map(([k, nama, list]) => `      <li><a class="art-fam" href="../katal
     <h2>Berapa harga sewa kebaya wisuda?</h2>
     <p>Saat ini tersedia ${ITEMS.length} pilihan kebaya dari ${seriesKeys.length} series. Harga sudah termasuk satu paket lengkap untuk masa sewa 3 hari, plus laundry dan resize gratis.</p>
     ${tabelHarga}
-    <p class="art-note">Klik nama kebaya untuk melihat foto lengkap, foto customer dan tanggal yang masih kosong.</p>
+    <p class="art-note">Klik nama kebaya untuk melihat foto lengkap dan tanggal yang masih kosong.</p>
 
     <h2>Apa saja isi paketnya?</h2>
     <p>Setiap kebaya disewakan dalam satu paket, jadi kamu tidak perlu mencari rok atau hijab sendiri:</p>
@@ -61,7 +61,7 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
 
     <h2>Ukuran & resize gratis</h2>
     <p>Ukuran kebaya mengacu pada lingkar dada (LD) — ${ldSeries.join('; ')}. Untuk series lain, tanyakan ukurannya lewat WhatsApp. Kalau ukurannya perlu disesuaikan, resize gratis; konfirmasikan paling lambat 3 hari sebelum tanggal sewa.</p>
-    <p>Fitting sangat disarankan: datang langsung ke Sukabumi, atau fitting jarak jauh dengan mengirim foto dan ukuran LD lewat WhatsApp.</p>
+    <p>Fitting sangat disarankan: datang langsung ke Sukabumi dengan janji temu (by appointment), atau fitting jarak jauh dengan mengirim foto dan ukuran LD lewat WhatsApp.</p>
 
     <h2>Cara booking</h2>
     <ol class="art-steps">
@@ -79,7 +79,7 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
     <ul>
       <li>Booking begitu jadwal wisuda keluar — tanggal wisuda satu kampus biasanya sama, jadi kebaya favorit cepat terisi.</li>
       <li>Ukur lingkar dada sebelum memilih, lalu bandingkan dengan ukuran LD tiap series.</li>
-      <li>Lihat foto customer di halaman kebaya untuk membayangkan tampilannya saat dipakai.</li>
+      <li>Lihat semua foto di halaman tiap kebaya untuk melihat detail payet dan potongannya.</li>
       <li>Bingung memilih warna? Baca <a href="tips-memilih-warna-kebaya-wisuda.html">tips memilih warna kebaya wisuda</a>.</li>
     </ul>`,
     },
@@ -102,7 +102,7 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
       <li><strong>Kulit dengan nada dingin</strong> (urat nadi terlihat kebiruan) biasanya cocok dengan ice blue, abu-abu, navy, blush pink dan baby pink.</li>
       <li><strong>Nada netral</strong> umumnya cocok dengan hampir semua warna — tinggal pilih sesuai selera.</li>
     </ul>
-    <p>Cara paling pasti tetap mencoba langsung: fitting di Sukabumi, atau lihat foto customer di halaman tiap kebaya.</p>
+    <p>Cara paling pasti tetap mencoba langsung: fitting di Sukabumi dengan janji temu, atau lihat semua foto di halaman tiap kebaya.</p>
 
     <h2>3. Pikirkan suasana foto</h2>
     <p>Warna lembut seperti pink, nude dan butter yellow memberi kesan ringan dan segar, terutama untuk foto di luar ruangan pada siang hari. Warna yang lebih dalam seperti navy, emerald, maroon dan burgundy memberi kesan elegan dan tetap tegas di dalam gedung atau di bawah lampu.</p>

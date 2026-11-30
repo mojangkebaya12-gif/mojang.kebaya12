@@ -12,6 +12,7 @@ const { KONTAK, SERIES, FAMILIES, ITEMS, ULASAN = [], FORM_BOOKING } = window.MO
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const waLink = msg => `https://wa.me/${KONTAK.wa}?text=${encodeURIComponent(msg)}`;
+const calUrl = cal => `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(cal)}&ctz=Asia%2FJakarta&mode=MONTH&showTitle=0&showNav=1&showPrint=0&showTabs=0&showCalendars=0&showTz=0`;
 const hideBroken = img => { img.onerror = () => img.closest('[data-photo]')?.remove(); };
 const minPrice = Math.min(...ITEMS.map(i => i.price));
 const rb = p => `${p}rb`;
@@ -245,9 +246,14 @@ function openDetail(key, push = true) {
   $('#dCust').innerHTML = i.cust.map((src, n) =>
     `<img data-photo src="${src}" alt="Customer memakai ${esc(i.name)}" loading="lazy" data-n="${i.photos.length + n}">`).join('');
 
-  $('#dCal').hidden = true;
-  $('#dCalFrame').removeAttribute('src');
-  $('#dCalBtn').textContent = i.cal ? 'Cek ketersediaan' : 'Tanya ketersediaan';
+  // kalender ketersediaan langsung tampil (tanpa klik); tombol hanya untuk kebaya tanpa kalender
+  const calSrc = i.cal ? calUrl(i.cal) : '';
+  const frame = $('#dCalFrame');
+  $('#dCal').hidden = !i.cal;
+  if (!i.cal) frame.removeAttribute('src');
+  else if (frame.getAttribute('src') !== calSrc) frame.setAttribute('src', calSrc);
+  $('#dCalBtn').hidden = !!i.cal;
+  $('#dCalBtn').textContent = 'Tanya ketersediaan';
 
   if (!sheet.open) {
     sheet.showModal();
@@ -327,16 +333,7 @@ if (sheet) {
 
   $('#dCalBtn').addEventListener('click', () => {
     if (!current) return;
-    if (!current.cal) {
-      window.open(waLink(`Halo Mojang.Kebaya, apakah ${current.name} tersedia tanggal ${fmtDate(dDate.value)}?`), '_blank', 'noopener');
-      return;
-    }
-    const box = $('#dCal');
-    box.hidden = !box.hidden;
-    if (!box.hidden) {
-      $('#dCalFrame').src = `https://calendar.google.com/calendar/embed?src=${encodeURIComponent(current.cal)}&ctz=Asia%2FJakarta&mode=MONTH&showTitle=0&showNav=1&showPrint=0&showTabs=0&showCalendars=0&showTz=0`;
-      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
+    window.open(waLink(`Halo Mojang.Kebaya, apakah ${current.name} tersedia tanggal ${fmtDate(dDate.value)}?`), '_blank', 'noopener');
   });
 }
 

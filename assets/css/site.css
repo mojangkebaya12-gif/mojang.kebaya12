@@ -309,7 +309,9 @@ body.lock { overflow: hidden; }
 .d-book { display: grid; gap: 2px; margin: 0 0 20px; }
 .d-book .btn { margin-top: 4px; }
 .d-book .ulink { justify-self: start; margin-top: 12px; }
-.d-cal iframe { width: 100%; height: 360px; border: 1px solid var(--line); }
+.d-cal { margin: 0 0 20px; }
+.d-cal iframe { display: block; width: 100%; height: 380px; border: 1px solid var(--line); background: #fff; }
+.d-cal .tiny { margin-top: 6px; }
 .small-acc summary { min-height: 46px; font-size: 12px; }
 .small-acc p, .small-acc ul { color: var(--tx-2); font-size: 13px; }
 .small-acc ul { columns: 2; gap: 16px; padding-left: 16px; }

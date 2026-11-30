@@ -301,11 +301,9 @@ body.lock { overflow: hidden; }
 .d-price small { color: var(--tx-2); font-size: 12px; }
 .d-ld { margin: 4px 0 0; color: var(--tx-2); }
 .d-ld:empty { display: none; }
-.d-colors { margin: 22px 0; }
-#dColors { display: flex; flex-wrap: wrap; gap: 6px; }
-#dColors .sw { width: auto; height: auto; padding: 6px 10px 6px 6px; gap: 6px; display: inline-flex; border: 1px solid var(--line); border-radius: 0; font-size: 12px; color: var(--tx-2); }
-#dColors .sw[aria-current="true"] { border-color: var(--tx); color: var(--tx); }
-#dColors .sw[aria-current="true"] i { box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); }
+.d-pkg { margin: 22px 0; }
+.d-pkg ul { columns: 2; column-gap: 16px; margin: 0; padding-left: 16px; color: var(--tx-2); font-size: 13px; line-height: 1.7; }
+.d-pkg li { break-inside: avoid; }
 .d-book { display: grid; gap: 2px; margin: 0 0 20px; }
 .d-book .btn { margin-top: 4px; }
 .d-book .ulink { justify-self: start; margin-top: 12px; }

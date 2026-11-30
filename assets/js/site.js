@@ -235,12 +235,7 @@ function openDetail(key, push = true) {
   sheet.querySelectorAll('[data-photo] img, img[data-photo]').forEach(hideBroken);
   $('#dSlides').scrollLeft = 0;
 
-  const sibs = ITEMS.filter(x => x.s === i.s);
-  $('#dColorsWrap').hidden = sibs.length < 2;
-  $('#dColors').innerHTML = sibs.map(x =>
-    `<button class="sw" type="button" data-key="${x.key}" aria-current="${x.key === i.key}"><i style="background:${x.hex}"></i>${esc(x.color)}</button>`).join('');
-
-  $('#dPkg').innerHTML = [i.ld, ...i.pkg].filter(Boolean).map(p => `<li>${esc(p)}</li>`).join('');
+  $('#dPkg').innerHTML = i.pkg.map(p => `<li>${esc(p)}</li>`).join('');
 
   $('#dCustWrap').hidden = !i.cust.length;
   $('#dCust').innerHTML = i.cust.map((src, n) =>

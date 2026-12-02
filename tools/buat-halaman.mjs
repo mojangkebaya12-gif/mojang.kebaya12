@@ -281,7 +281,11 @@ wr('booking.html', page({
         <label><input type="radio" name="bAmbil" value="ambil" required><span>Sukabumi</span></label>
         <label><input type="radio" name="bAmbil" value="kirim" required><span>Luar kota</span></label>
       </fieldset>
-      <label class="label" for="bKebaya">Kebaya</label>
+      <p class="label" id="bPickLbl">Kebaya <span class="bk-hint">geser &amp; ketuk foto untuk memilih</span></p>
+      <div class="bk-pick" id="bPick" role="group" aria-labelledby="bPickLbl">
+${ITEMS.map(i => `        <button class="bk-opt" type="button" data-key="${i.key}" aria-pressed="false"><img src="${i.thumb}" alt="" width="480" height="640" loading="lazy" decoding="async"><span>${esc(i.name)}</span><small>${esc(i.priceTxt)}</small></button>`).join('\n')}
+      </div>
+      <label class="label" for="bKebaya">Kebaya terpilih</label>
       <select id="bKebaya" required>
         <option value="">Pilih kebaya</option>
 ${ITEMS.map(i => `        <option value="${i.key}">${esc(i.name)} · ${esc(i.priceTxt)}</option>`).join('\n')}

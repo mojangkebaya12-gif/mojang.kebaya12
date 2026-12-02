@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=c21df862">
+  <link rel="stylesheet" href="assets/css/site.css?v=b518363c">
 
   <link rel="icon" type="image/svg+xml" href="image/logo/favicon.svg?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="image/logo/favicon-32.png?v=3">
@@ -105,7 +105,25 @@
         <label><input type="radio" name="bAmbil" value="ambil" required><span>Sukabumi</span></label>
         <label><input type="radio" name="bAmbil" value="kirim" required><span>Luar kota</span></label>
       </fieldset>
-      <label class="label" for="bKebaya">Kebaya</label>
+      <p class="label" id="bPickLbl">Kebaya <span class="bk-hint">geser &amp; ketuk foto untuk memilih</span></p>
+      <div class="bk-pick" id="bPick" role="group" aria-labelledby="bPickLbl">
+        <button class="bk-opt" type="button" data-key="geulis-burgundy" aria-pressed="false"><img src="image/kebaya/thumb/geulis-burgundy.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Geulis Burgundy</span><small>Rp 400.000</small></button>
+        <button class="bk-opt" type="button" data-key="aruni-blush-pink" aria-pressed="false"><img src="image/kebaya/thumb/aruni-blush-pink.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Aruni Blush Pink</span><small>Rp 350.000</small></button>
+        <button class="bk-opt" type="button" data-key="aruni-creamy-nude" aria-pressed="false"><img src="image/kebaya/thumb/aruni-creamy-nude.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Aruni Creamy Nude</span><small>Rp 350.000</small></button>
+        <button class="bk-opt" type="button" data-key="aruni-navy" aria-pressed="false"><img src="image/kebaya/thumb/aruni-navy.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Aruni Navy</span><small>Rp 350.000</small></button>
+        <button class="bk-opt" type="button" data-key="aruni-nude-pink" aria-pressed="false"><img src="image/kebaya/thumb/aruni-nude-pink.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Aruni Nude Pink</span><small>Rp 350.000</small></button>
+        <button class="bk-opt" type="button" data-key="aruni-emerald" aria-pressed="false"><img src="image/kebaya/thumb/aruni-emerald.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Aruni Emerald</span><small>Rp 350.000</small></button>
+        <button class="bk-opt" type="button" data-key="kinasih-grey" aria-pressed="false"><img src="image/kebaya/thumb/kinasih-grey.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Kinasih Grey</span><small>Rp 300.000</small></button>
+        <button class="bk-opt" type="button" data-key="kinasih-ice-blue" aria-pressed="false"><img src="image/kebaya/thumb/kinasih-ice-blue.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Kinasih Ice Blue</span><small>Rp 350.000</small></button>
+        <button class="bk-opt" type="button" data-key="kinasih-maroon" aria-pressed="false"><img src="image/kebaya/thumb/kinasih-maroon.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Kinasih Maroon</span><small>Rp 350.000</small></button>
+        <button class="bk-opt" type="button" data-key="niskala-ice-blue" aria-pressed="false"><img src="image/kebaya/thumb/niskala-ice-blue.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Niskala Ice Blue</span><small>Rp 350.000</small></button>
+        <button class="bk-opt" type="button" data-key="puspa-mahogany" aria-pressed="false"><img src="image/kebaya/thumb/puspa-mahogany.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Puspa Mahogany</span><small>Rp 350.000</small></button>
+        <button class="bk-opt" type="button" data-key="geulis-baby-pink" aria-pressed="false"><img src="image/kebaya/thumb/geulis-baby-pink.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Geulis Baby Pink</span><small>Rp 390.000</small></button>
+        <button class="bk-opt" type="button" data-key="geulis-rose-gold" aria-pressed="false"><img src="image/kebaya/thumb/geulis-rose-gold.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Geulis Rose Gold</span><small>Rp 400.000</small></button>
+        <button class="bk-opt" type="button" data-key="geulis-butter-yellow" aria-pressed="false"><img src="image/kebaya/thumb/geulis-butter-yellow.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Geulis Butter Yellow</span><small>Rp 390.000</small></button>
+        <button class="bk-opt" type="button" data-key="geulis-creamy-nude" aria-pressed="false"><img src="image/kebaya/thumb/geulis-creamy-nude.jpg" alt="" width="480" height="640" loading="lazy" decoding="async"><span>Geulis Creamy Nude</span><small>Rp 390.000</small></button>
+      </div>
+      <label class="label" for="bKebaya">Kebaya terpilih</label>
       <select id="bKebaya" required>
         <option value="">Pilih kebaya</option>
         <option value="geulis-burgundy">Geulis Burgundy · Rp 400.000</option>
@@ -186,6 +204,6 @@
 <a class="fab js-wa" href="https://wa.me/628985555506" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg width="22" height="22" aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <script src="assets/js/data.js?v=5cc88185"></script>
-<script src="assets/js/site.js?v=f23065f5"></script>
+<script src="assets/js/site.js?v=4726e058"></script>
 </body>
 </html>

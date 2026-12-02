@@ -31,7 +31,7 @@ Mojang.Kebaya adalah usaha sewa kebaya di Kota Sukabumi dengan 15 pilihan kebaya
 1. Pilih kebaya: Lihat katalog dan cek tanggal di kalender ketersediaan.
 2. Chat WhatsApp: Tekan “Booking via WhatsApp”, pesan sudah terisi otomatis.
 3. Bayar DP: Rp100.000 ke BCA. Booking terkonfirmasi setelah DP masuk. DP ini menjadi deposit (jaminan) dan dikembalikan setelah kebaya kembali.
-4. Pelunasan: Harga sewa dibayar penuh paling lambat H-1 pengambilan, sertakan foto KTP asli.
+4. Pelunasan: Harga sewa dibayar penuh paling lambat H-3 sebelum acara, sertakan foto KTP asli.
 5. Ambil atau kirim: Ambil di Sukabumi H-1, atau dikirim dan tiba H-1.
 
 ## Tanya jawab

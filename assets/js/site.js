@@ -450,6 +450,25 @@ if ($('#bookForm') && FORM_BOOKING) {
   if (/^\d{4}-\d{2}-\d{2}$/.test(q.get('t') || '') && q.get('t') >= todayISO) inTgl.value = q.get('t');
   const pilihan = () => ({ item: ITEMS.find(i => i.key === selKebaya.value), tgl: inTgl.value });
 
+  /* ── Pilih kebaya lewat foto: kartu foto & daftar pilihan selalu sama ── */
+  const pickBox = $('#bPick');
+  const syncPick = () => {
+    if (!pickBox) return;
+    pickBox.querySelectorAll('.bk-opt').forEach(b => {
+      const on = b.dataset.key === selKebaya.value;
+      b.setAttribute('aria-pressed', on);
+      if (on) pickBox.scrollTo({ left: b.offsetLeft - (pickBox.clientWidth - b.offsetWidth) / 2, behavior: 'smooth' });
+    });
+  };
+  pickBox?.addEventListener('click', e => {
+    const b = e.target.closest('.bk-opt');
+    if (!b) return;
+    selKebaya.value = b.dataset.key;
+    selKebaya.dispatchEvent(new Event('change'));
+  });
+  selKebaya.addEventListener('change', syncPick);
+  syncPick();
+
   /* ── Cek tanggal: tanya web app ketersediaan (hanya tanggal terisi, tanpa nama) ──
      Aturannya sama dengan Apps Script booking (cariBentrok): bentrok bila jarak tanggal acara dengan
      booking lain ≤ jarak minimal (Sukabumi 3 hari, luar kota 5 hari; dipakai yang terbesar dari keduanya).
@@ -522,7 +541,7 @@ if ($('#bookForm') && FORM_BOOKING) {
   form.addEventListener('change', e => { if (e.target.name === 'bAmbil' && pilihan().item && pilihan().tgl) cekTanggal(); });   // jeda beda Sukabumi / luar kota
   boxCek.addEventListener('click', e => {
     const b = e.target.closest('[data-kebaya]');
-    if (b) { selKebaya.value = b.dataset.kebaya; cekTanggal(); selKebaya.focus(); }
+    if (b) { selKebaya.value = b.dataset.kebaya; syncPick(); cekTanggal(); selKebaya.focus(); }
     if (e.target.closest('[data-cekulang]')) cekTanggal();
   });
   if (pilihan().item && pilihan().tgl) cekTanggal();

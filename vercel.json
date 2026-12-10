@@ -1,11 +1,4 @@
 {
-  "redirects": [
-    {
-      "source": "/",
-      "destination": "/katalog.html",
-      "permanent": false
-    }
-  ],
   "rewrites": [
     {
       "source": "/favicon.ico",

@@ -7,6 +7,7 @@
    Menambah artikel: salin satu blok { slug, judul, … } di bawah,
    ubah isinya, lalu jalankan  node tools/buat-halaman.mjs
    ============================================================= */
+import { ILUS, ilus, banding, siapkan } from './ilustrasi-ukur.mjs';
 
 export function daftarArtikel({ ITEMS, SERIES, FAMILIES, esc }) {
   const rp = n => 'Rp' + (n * 1000).toLocaleString('id-ID');
@@ -37,47 +38,6 @@ ${perWarna.map(([k, nama, list]) => `      <li><a class="art-fam" href="../katal
   const pkg = ITEMS[0].pkg.filter(p => !/^Free /.test(p));
   const ldSeries = seriesKeys.filter(s => SERIES[s].ld).map(s => `${SERIES[s].name}: ${fmtLD(SERIES[s].ld)}`);
 
-
-  /* ── Ilustrasi cara mengukur (SVG): perempuan berhijab, meteran marun di titik ukur ──
-     depan = garis utuh, belakang badan = garis putus-putus. */
-  const W = '#5A1426', HIJAU = '#1E7A4C';
-  const sosok = (meteran, lengan = '') => `<svg viewBox="0 0 200 270" aria-hidden="true">
-        <g stroke="#1C1C1C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M70 80 Q100 70 130 80 L140 92 Q143 130 135 150 Q129 168 125 182 Q139 212 143 262 L57 262 Q61 212 75 182 Q71 168 65 150 Q57 130 60 92 Z" fill="#F4F3F1"/>
-          <path d="M76 46 Q76 14 100 14 Q124 14 124 46 L132 76 Q100 88 68 76 Z" fill="#D9C8BE"/>
-          <ellipse cx="100" cy="44" rx="13" ry="16" fill="#EFE0D5"/>
-        </g>
-        ${meteran}
-        <g stroke="#1C1C1C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" fill="#F4F3F1">
-          <path d="M62 86 Q48 128 42 186 L53 188 Q58 140 67 112 Z"/>
-          <path d="M138 86 Q152 128 158 186 L147 188 Q142 140 133 112 Z"/>
-          <circle cx="47" cy="193" r="6" fill="#EFE0D5"/><circle cx="153" cy="193" r="6" fill="#EFE0D5"/>
-        </g>
-        ${lengan}
-      </svg>`;
-  const pita = (y, rx, warna = W, miring = 0) => `<g fill="none" stroke="${warna}" stroke-linecap="round">
-          <path d="M${100 - rx} ${y - miring} Q100 ${y - 9 + miring / 2} ${100 + rx} ${y - miring}" stroke-width="2" stroke-dasharray="4 4"/>
-          <path d="M${100 - rx} ${y - miring} Q100 ${y + 10 + miring} ${100 + rx} ${y - miring}" stroke-width="4"/>
-        </g>`;
-  const ILUS = {
-    dada: sosok(pita(120, 42)),
-    pinggang: sosok(pita(166, 31)),
-    pinggul: sosok(pita(214, 36)),
-    lengan: sosok('', `<g fill="none" stroke="${W}" stroke-linecap="round"><path d="M50 124 Q57 129 65 125" stroke-width="4"/><path d="M50 124 Q57 119 65 125" stroke-width="2" stroke-dasharray="3 3"/></g>`),
-    panjang: sosok('', `<g fill="none" stroke="${W}" stroke-width="2.5" stroke-linecap="round"><path d="M56 80 L35 188"/><path d="M50 78 L62 82 M29 186 L41 190"/></g>`),
-    benar: sosok(pita(120, 42, HIJAU)),
-    salah: sosok(pita(128, 42, W, 22)),
-  };
-  const ilus = (k, teks) => `<figure class="art-ilus">${ILUS[k]}<figcaption>${teks}</figcaption></figure>`;
-  const banding = (kiri, kanan) => `<div class="art-banding">
-      <figure class="art-ilus ok">${kiri[0]}<figcaption><b>✓ Benar</b> ${kiri[1]}</figcaption></figure>
-      <figure class="art-ilus no">${kanan[0]}<figcaption><b>✕ Salah</b> ${kanan[1]}</figcaption></figure>
-    </div>`;
-  const jari = (pas) => `<svg viewBox="0 0 200 150" aria-hidden="true">
-        <rect x="10" y="20" width="180" height="110" rx="10" fill="#F4F3F1" stroke="#1C1C1C" stroke-width="1.2"/>
-        <path d="M10 ${pas ? 66 : 70} Q100 ${pas ? 66 : 84} 190 ${pas ? 66 : 70}" fill="none" stroke="${pas ? HIJAU : W}" stroke-width="12" stroke-linecap="butt"/>
-        ${pas ? '<rect x="88" y="40" width="22" height="62" rx="11" fill="#EFE0D5" stroke="#1C1C1C" stroke-width="1.2"/><path d="M10 66 H86 M112 66 H190" stroke="' + HIJAU + '" stroke-width="12"/>' : '<path d="M60 58 Q66 70 60 82 M140 58 Q134 70 140 82" fill="none" stroke="#1C1C1C" stroke-width="1.2"/>'}
-      </svg>`;
 
   return [
     {
@@ -271,36 +231,9 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
     <p class="art-lead">Kebaya full payet terlihat paling cantik kalau ukurannya pas di badan. Kabar baiknya, kamu bisa mengukur badan sendiri di rumah dalam lima menit. Berikut caranya, langkah demi langkah.</p>
 
     <h2>Yang perlu disiapkan</h2>
-    <ul>
-      <li><strong>Meteran jahit</strong> (meteran kain yang lentur), bukan meteran besi.</li>
-      <li><strong>Cermin</strong>, untuk mengecek meteran tetap lurus di bagian punggung.</li>
-      <li><strong>Teman atau keluarga</strong> yang membantu, supaya hasilnya lebih tepat.</li>
-      <li>Pakai <strong>dalaman yang akan dipakai di hari acara</strong>, atau kaus tipis yang pas badan.</li>
-    </ul>
+    ${siapkan}
 
-    <figure class="art-diagram">
-      <svg viewBox="0 0 320 360" role="img" aria-labelledby="ukurJudul">
-        <title id="ukurJudul">Titik ukur badan: 1 lingkar dada, 2 lingkar pinggang, 3 lingkar pinggul, 4 lingkar lengan atas, 5 panjang lengan</title>
-        <g fill="none" stroke="#1C1C1C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
-          <path d="M146 30 V52 Q120 60 96 74 Q84 86 88 118 L92 140 Q100 178 112 212 Q98 248 90 290 L98 330 H222 L230 290 Q222 248 208 212 Q220 178 228 140 L232 118 Q236 86 224 74 Q200 60 174 52 V30"/>
-          <path d="M224 74 Q246 84 252 126 L268 300 L254 303 L238 142 Q236 130 232 118"/>
-        </g>
-        <g fill="none" stroke="#5A1426" stroke-width="1.6" stroke-dasharray="5 4">
-          <ellipse cx="160" cy="145" rx="70" ry="9"/>
-          <ellipse cx="160" cy="214" rx="49" ry="7"/>
-          <ellipse cx="160" cy="292" rx="70" ry="9"/>
-          <ellipse cx="245" cy="138" rx="13" ry="5" transform="rotate(-8 245 138)"/>
-          <path d="M238 66 L284 300" stroke-dasharray="none"/>
-          <path d="M232 70 L244 62 M278 304 L290 296" stroke-dasharray="none"/>
-        </g>
-        <g font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" text-anchor="middle">
-          <g fill="#5A1426"><circle cx="40" cy="145" r="12"/><circle cx="40" cy="214" r="12"/><circle cx="40" cy="292" r="12"/><circle cx="294" cy="138" r="12"/><circle cx="302" cy="214" r="12"/></g>
-          <g stroke="#5A1426" stroke-width="1"><path d="M52 145 H88 M52 214 H109 M52 292 H88 M282 138 H260 M290 214 H272"/></g>
-          <g fill="#fff"><text x="40" y="149.5">1</text><text x="40" y="218.5">2</text><text x="40" y="296.5">3</text><text x="294" y="142.5">4</text><text x="302" y="218.5">5</text></g>
-        </g>
-      </svg>
-      <figcaption>1 Lingkar dada (LD) · 2 Lingkar pinggang · 3 Lingkar pinggul · 4 Lingkar lengan atas · 5 Panjang lengan</figcaption>
-    </figure>
+    <figure class="art-ilus art-ilus-besar">${ILUS.ringkas}<figcaption>1 Lingkar dada (LD) · 2 Lingkar pinggang · 3 Lingkar pinggul · 4 Lingkar lengan atas · 5 Panjang lengan</figcaption></figure>
 
     <h2>1. Lingkar dada (LD): ukuran paling penting</h2>
     <p>Ukuran kebaya kami mengacu pada lingkar dada, jadi ukur bagian ini dengan teliti.</p>
@@ -331,7 +264,7 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
 
     <h2>Kesalahan yang sering terjadi</h2>
     ${banding([ILUS.benar, 'meteran lurus sejajar lantai, depan dan belakang sama tinggi.'], [ILUS.salah, 'meteran turun di depan dan naik di samping/punggung, angkanya jadi lebih besar.'])}
-    ${banding([jari(true), 'meteran menempel, satu jari masih bisa masuk.'], [jari(false), 'meteran terlalu kencang sampai menekan badan.'])}
+    ${banding([ILUS.pas, 'meteran menempel, satu jari masih bisa masuk.'], [ILUS.kencang, 'meteran terlalu kencang sampai menekan badan.'])}
     <ul>
       <li>Meteran <strong>miring</strong> di punggung, sehingga angkanya lebih besar dari aslinya.</li>
       <li>Meteran <strong>terlalu kencang atau terlalu longgar</strong>.</li>

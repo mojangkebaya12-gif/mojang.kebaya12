@@ -170,3 +170,9 @@ export const siapkan = `<div class="art-siap">
       <figure><svg viewBox="0 0 80 80" aria-hidden="true">${IKON.teman}</svg><figcaption><b>Teman atau keluarga</b>supaya hasil ukurnya lebih tepat</figcaption></figure>
       <figure><svg viewBox="0 0 80 80" aria-hidden="true">${IKON.dalaman}</svg><figcaption><b>Dalaman hari acara</b>atau kaus tipis yang pas badan</figcaption></figure>
     </div>`;
+
+/* Gambar ilustrasi (file webp di image/panduan/, tampak depan & samping). */
+export const gambarUkur = (nama, alt, teks) => `<figure class="art-gambar">
+      <img src="../image/panduan/ukur-${nama}.webp" srcset="../image/panduan/ukur-${nama}-800.webp 800w, ../image/panduan/ukur-${nama}.webp 1536w" sizes="(min-width: 760px) 720px, 100vw" width="1536" height="1024" alt="${alt}" loading="lazy" decoding="async">
+      <figcaption>${teks}</figcaption>
+    </figure>`;

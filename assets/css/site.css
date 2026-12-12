@@ -474,6 +474,11 @@ img { transition: opacity .6s var(--ease); }
 .art-banding .art-ilus { margin: 0; max-width: none; padding: 8px 6px 12px; }
 .art-banding .art-ilus.ok { border: 2px solid #1E7A4C; }
 .art-banding .art-ilus.no { border: 2px solid #B3261E; }
+.art-gambar { margin: 16px calc(var(--gut) * -1) 22px; }
+.art-gambar img { display: block; width: 100%; height: auto; background: #F4ECE4; }
+.art-gambar figcaption { margin: 8px var(--gut) 0; font-size: 13px; line-height: 1.55; color: var(--tx-2); }
+.art-gambar b { color: var(--tx); font-weight: 600; }
+@media (min-width: 760px) { .art-gambar { margin: 18px 0 26px; } .art-gambar img { border-radius: 14px; } .art-gambar figcaption { margin: 8px 0 0; } }
 .art-siap { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 14px 0 20px; }
 .art-siap figure { margin: 0; padding: 14px 10px 12px; background: #FBF7F3; border: 1px solid #EFE4DA; border-radius: 16px; text-align: center; }
 .art-siap svg { display: block; width: 64px; height: 64px; margin: 0 auto 6px; }

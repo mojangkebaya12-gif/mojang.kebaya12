@@ -7,7 +7,7 @@
    Menambah artikel: salin satu blok { slug, judul, … } di bawah,
    ubah isinya, lalu jalankan  node tools/buat-halaman.mjs
    ============================================================= */
-import { ILUS, ilus, banding, siapkan } from './ilustrasi-ukur.mjs';
+import { siapkan, gambarUkur } from './ilustrasi-ukur.mjs';
 
 export function daftarArtikel({ ITEMS, SERIES, FAMILIES, esc }) {
   const rp = n => 'Rp' + (n * 1000).toLocaleString('id-ID');
@@ -172,7 +172,7 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
 
     <h2>Langkah 1: Ukur lingkar dada (LD) sendiri</h2>
     <p>Ukuran kebaya kami mengacu pada lingkar dada (LD). Siapkan meteran jahit, dan kalau bisa minta tolong orang lain supaya hasilnya lebih tepat. Panduan lengkap dengan gambar titik ukurnya ada di <a href="cara-mengukur-badan-sewa-kebaya.html">cara mengukur badan sendiri</a>.</p>
-    ${ilus('dada', 'Meteran melingkar di bagian dada paling penuh, lurus sampai ke punggung.')}
+    ${gambarUkur('dada', 'Cara mengukur lingkar dada, tampak depan dan samping: meteran lurus di bagian dada paling penuh', 'Meteran melingkar di bagian dada paling penuh, lurus sejajar lantai sampai ke punggung.')}
     <ol class="art-steps">
       <li><strong>Pakai dalaman yang akan dipakai di hari acara</strong>, atau kaus tipis yang pas badan. Jangan mengukur di atas baju tebal.</li>
       <li><strong>Lingkarkan meteran di bagian dada yang paling penuh</strong>, melewati ketiak dan punggung.</li>
@@ -233,11 +233,10 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
     <h2>Yang perlu disiapkan</h2>
     ${siapkan}
 
-    <figure class="art-ilus art-ilus-besar">${ILUS.ringkas}<figcaption>1 Lingkar dada (LD) · 2 Lingkar pinggang · 3 Lingkar pinggul · 4 Lingkar lengan atas · 5 Panjang lengan</figcaption></figure>
 
     <h2>1. Lingkar dada (LD): ukuran paling penting</h2>
     <p>Ukuran kebaya kami mengacu pada lingkar dada, jadi ukur bagian ini dengan teliti.</p>
-    ${ilus('dada', 'Meteran melingkar di bagian dada paling penuh, lurus sampai ke punggung.')}
+    ${gambarUkur('dada', 'Cara mengukur lingkar dada, tampak depan dan samping: meteran lurus di bagian dada paling penuh', 'Meteran melingkar di bagian dada paling penuh, lurus sejajar lantai sampai ke punggung.')}
     <ol class="art-steps">
       <li><strong>Berdiri tegak</strong> dengan tangan di samping badan.</li>
       <li><strong>Lingkarkan meteran di bagian dada yang paling penuh</strong>, melewati ketiak dan punggung.</li>
@@ -247,24 +246,24 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
     </ol>
 
     <h2>2. Lingkar pinggang</h2>
-    ${ilus('pinggang', 'Meteran di bagian pinggang paling kecil, sedikit di atas pusar.')}
+    ${gambarUkur('pinggang', 'Cara mengukur lingkar pinggang, tampak depan dan samping', 'Meteran di bagian pinggang paling kecil, sedikit di atas pusar.')}
     <p>Ukur bagian pinggang yang paling kecil, biasanya sedikit di atas pusar. Cara mudah menemukannya: tekuk badan sedikit ke samping, lipatan yang muncul adalah garis pinggangmu. Jangan mengempiskan perut.</p>
 
     <h2>3. Lingkar pinggul</h2>
-    ${ilus('pinggul', 'Meteran di bagian pinggul dan bokong paling lebar, kaki rapat.')}
+    ${gambarUkur('pinggul', 'Cara mengukur lingkar pinggul, tampak depan dan samping', 'Meteran di bagian pinggul dan bokong paling lebar, kaki rapat.')}
     <p>Berdiri dengan kaki rapat, lalu lingkarkan meteran di bagian pinggul dan bokong yang paling lebar. Cek di cermin dari samping supaya meteran tetap lurus.</p>
 
     <h2>4. Lingkar lengan atas</h2>
-    ${ilus('lengan', 'Meteran di bagian lengan atas paling besar, lengan lemas.')}
+    ${gambarUkur('lengan-atas', 'Cara mengukur lingkar lengan atas, tampak depan dan samping', 'Meteran di bagian lengan atas paling besar, lengan lemas di samping badan.')}
     <p>Biarkan lengan lemas di samping badan, lalu ukur bagian lengan atas yang paling besar, biasanya di tengah antara bahu dan siku. Ukuran ini membantu kalau kamu ragu lengan kebaya terlalu ketat.</p>
 
     <h2>5. Panjang lengan</h2>
-    ${ilus('panjang', 'Dari ujung bahu sampai pergelangan tangan.')}
+    ${gambarUkur('panjang-lengan', 'Cara mengukur panjang lengan, dari ujung bahu sampai pergelangan tangan', 'Dari ujung bahu, melewati siku, sampai pergelangan tangan.')}
     <p>Ukur dari ujung bahu, melewati siku yang sedikit ditekuk, sampai pergelangan tangan.</p>
 
     <h2>Kesalahan yang sering terjadi</h2>
-    ${banding([ILUS.benar, 'meteran lurus sejajar lantai, depan dan belakang sama tinggi.'], [ILUS.salah, 'meteran turun di depan dan naik di samping/punggung, angkanya jadi lebih besar.'])}
-    ${banding([ILUS.pas, 'meteran menempel, satu jari masih bisa masuk.'], [ILUS.kencang, 'meteran terlalu kencang sampai menekan badan.'])}
+    ${gambarUkur('posisi', 'Posisi meteran benar dan salah: meteran lurus sejajar lantai dibanding meteran miring naik di punggung', '<b>Benar:</b> meteran lurus sejajar lantai, depan dan belakang sama tinggi. <b>Salah:</b> meteran naik di punggung, hasilnya jadi lebih besar.')}
+    ${gambarUkur('kekencangan', 'Kekencangan meteran benar dan salah: satu jari masih bisa masuk dibanding meteran ditarik terlalu kencang', '<b>Benar:</b> meteran menempel, satu jari masih bisa masuk. <b>Salah:</b> meteran ditarik terlalu kencang sampai kain berkerut.')}
     <ul>
       <li>Meteran <strong>miring</strong> di punggung, sehingga angkanya lebih besar dari aslinya.</li>
       <li>Meteran <strong>terlalu kencang atau terlalu longgar</strong>.</li>

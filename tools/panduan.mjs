@@ -78,7 +78,7 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
     <h2>Tips supaya tidak kehabisan</h2>
     <ul>
       <li>Booking begitu jadwal wisuda keluar — tanggal wisuda satu kampus biasanya sama, jadi kebaya favorit cepat terisi.</li>
-      <li>Ukur lingkar dada sebelum memilih, lalu bandingkan dengan ukuran LD tiap series.</li>
+      <li>Ukur lingkar dada sebelum memilih (lihat <a href="cara-mengukur-badan-sewa-kebaya.html">cara mengukur badan sendiri</a>), lalu bandingkan dengan ukuran LD tiap series.</li>
       <li>Lihat semua foto di halaman tiap kebaya untuk melihat detail payet dan potongannya.</li>
       <li>Bingung memilih warna? Baca <a href="tips-memilih-warna-kebaya-wisuda.html">tips memilih warna kebaya wisuda</a>.</li>
     </ul>`,
@@ -169,7 +169,7 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
     <p>Fitting online untuk penyewa dari luar Sukabumi, karena kebaya dikirim ke rumah dan baru tiba sehari sebelum acara. Lakukan fitting <strong>paling lambat H-3 sebelum acara</strong>, supaya masih ada waktu untuk resize sebelum kebaya dikirim. Kalau kamu di Sukabumi, kamu juga bisa datang fitting langsung dengan janji temu (by appointment).</p>
 
     <h2>Langkah 1: Ukur lingkar dada (LD) sendiri</h2>
-    <p>Ukuran kebaya kami mengacu pada lingkar dada (LD). Siapkan meteran jahit, dan kalau bisa minta tolong orang lain supaya hasilnya lebih tepat.</p>
+    <p>Ukuran kebaya kami mengacu pada lingkar dada (LD). Siapkan meteran jahit, dan kalau bisa minta tolong orang lain supaya hasilnya lebih tepat. Panduan lengkap dengan gambar titik ukurnya ada di <a href="cara-mengukur-badan-sewa-kebaya.html">cara mengukur badan sendiri</a>.</p>
     <ol class="art-steps">
       <li><strong>Pakai dalaman yang akan dipakai di hari acara</strong>, atau kaus tipis yang pas badan. Jangan mengukur di atas baju tebal.</li>
       <li><strong>Lingkarkan meteran di bagian dada yang paling penuh</strong>, melewati ketiak dan punggung.</li>
@@ -217,6 +217,83 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
       <li>Booking begitu jadwal acara keluar, karena kebaya favorit cepat terisi di musim wisuda.</li>
     </ul>
     <p>Harga lengkap dan isi paket ada di <a href="sewa-kebaya-wisuda-sukabumi.html">panduan harga & cara booking</a>.</p>`,
+    },
+    {
+      slug: 'cara-mengukur-badan-sewa-kebaya',
+      judul: 'Cara Mengukur Badan Sendiri untuk Sewa Kebaya: Lingkar Dada, Pinggang, Pinggul & Lengan',
+      ringkas: `Cara mengukur lingkar dada (LD), pinggang, pinggul dan lengan sendiri di rumah dengan meteran jahit, kesalahan yang sering terjadi, dan cara mencocokkan dengan ukuran kebaya sewa.`,
+      foto: 'image/editorial/manekin-kinasih-maroon.jpg',
+      fotoAlt: 'Kebaya Kinasih Maroon pada manekin',
+      isi: `
+    <p class="art-lead">Kebaya full payet terlihat paling cantik kalau ukurannya pas di badan. Kabar baiknya, kamu bisa mengukur badan sendiri di rumah dalam lima menit. Berikut caranya, langkah demi langkah.</p>
+
+    <h2>Yang perlu disiapkan</h2>
+    <ul>
+      <li><strong>Meteran jahit</strong> (meteran kain yang lentur), bukan meteran besi.</li>
+      <li><strong>Cermin</strong>, untuk mengecek meteran tetap lurus di bagian punggung.</li>
+      <li><strong>Teman atau keluarga</strong> yang membantu, supaya hasilnya lebih tepat.</li>
+      <li>Pakai <strong>dalaman yang akan dipakai di hari acara</strong>, atau kaus tipis yang pas badan.</li>
+    </ul>
+
+    <figure class="art-diagram">
+      <svg viewBox="0 0 320 360" role="img" aria-labelledby="ukurJudul">
+        <title id="ukurJudul">Titik ukur badan: 1 lingkar dada, 2 lingkar pinggang, 3 lingkar pinggul, 4 lingkar lengan atas, 5 panjang lengan</title>
+        <g fill="none" stroke="#1C1C1C" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M146 30 V52 Q120 60 96 74 Q84 86 88 118 L92 140 Q100 178 112 212 Q98 248 90 290 L98 330 H222 L230 290 Q222 248 208 212 Q220 178 228 140 L232 118 Q236 86 224 74 Q200 60 174 52 V30"/>
+          <path d="M224 74 Q246 84 252 126 L268 300 L254 303 L238 142 Q236 130 232 118"/>
+        </g>
+        <g fill="none" stroke="#5A1426" stroke-width="1.6" stroke-dasharray="5 4">
+          <ellipse cx="160" cy="145" rx="70" ry="9"/>
+          <ellipse cx="160" cy="214" rx="49" ry="7"/>
+          <ellipse cx="160" cy="292" rx="70" ry="9"/>
+          <ellipse cx="245" cy="138" rx="13" ry="5" transform="rotate(-8 245 138)"/>
+          <path d="M238 66 L284 300" stroke-dasharray="none"/>
+          <path d="M232 70 L244 62 M278 304 L290 296" stroke-dasharray="none"/>
+        </g>
+        <g font-family="Hanken Grotesk, Arial, sans-serif" font-size="13" text-anchor="middle">
+          <g fill="#5A1426"><circle cx="40" cy="145" r="12"/><circle cx="40" cy="214" r="12"/><circle cx="40" cy="292" r="12"/><circle cx="294" cy="138" r="12"/><circle cx="302" cy="214" r="12"/></g>
+          <g stroke="#5A1426" stroke-width="1"><path d="M52 145 H88 M52 214 H109 M52 292 H88 M282 138 H260 M290 214 H272"/></g>
+          <g fill="#fff"><text x="40" y="149.5">1</text><text x="40" y="218.5">2</text><text x="40" y="296.5">3</text><text x="294" y="142.5">4</text><text x="302" y="218.5">5</text></g>
+        </g>
+      </svg>
+      <figcaption>1 Lingkar dada (LD) · 2 Lingkar pinggang · 3 Lingkar pinggul · 4 Lingkar lengan atas · 5 Panjang lengan</figcaption>
+    </figure>
+
+    <h2>1. Lingkar dada (LD): ukuran paling penting</h2>
+    <p>Ukuran kebaya kami mengacu pada lingkar dada, jadi ukur bagian ini dengan teliti.</p>
+    <ol class="art-steps">
+      <li><strong>Berdiri tegak</strong> dengan tangan di samping badan.</li>
+      <li><strong>Lingkarkan meteran di bagian dada yang paling penuh</strong>, melewati ketiak dan punggung.</li>
+      <li><strong>Pastikan meteran lurus sejajar lantai</strong>, jangan naik di punggung.</li>
+      <li><strong>Jangan terlalu kencang:</strong> meteran menempel, tapi satu jari masih bisa masuk.</li>
+      <li><strong>Bernapas normal</strong>, jangan menahan napas, lalu catat angkanya dalam cm.</li>
+    </ol>
+
+    <h2>2. Lingkar pinggang</h2>
+    <p>Ukur bagian pinggang yang paling kecil, biasanya sedikit di atas pusar. Cara mudah menemukannya: tekuk badan sedikit ke samping, lipatan yang muncul adalah garis pinggangmu. Jangan mengempiskan perut.</p>
+
+    <h2>3. Lingkar pinggul</h2>
+    <p>Berdiri dengan kaki rapat, lalu lingkarkan meteran di bagian pinggul dan bokong yang paling lebar. Cek di cermin dari samping supaya meteran tetap lurus.</p>
+
+    <h2>4. Lingkar lengan atas</h2>
+    <p>Biarkan lengan lemas di samping badan, lalu ukur bagian lengan atas yang paling besar, biasanya di tengah antara bahu dan siku. Ukuran ini membantu kalau kamu ragu lengan kebaya terlalu ketat.</p>
+
+    <h2>5. Panjang lengan</h2>
+    <p>Ukur dari ujung bahu, melewati siku yang sedikit ditekuk, sampai pergelangan tangan.</p>
+
+    <h2>Kesalahan yang sering terjadi</h2>
+    <ul>
+      <li>Meteran <strong>miring</strong> di punggung, sehingga angkanya lebih besar dari aslinya.</li>
+      <li>Meteran <strong>terlalu kencang atau terlalu longgar</strong>.</li>
+      <li>Mengukur <strong>di atas baju tebal</strong> atau jaket.</li>
+      <li><strong>Menahan napas</strong> atau mengempiskan perut saat diukur.</li>
+      <li>Memakai <strong>ukuran baju lama</strong> (S/M/L) tanpa mengukur ulang. Ukuran S/M/L tiap toko berbeda, jadi selalu pakai angka cm.</li>
+    </ul>
+
+    <h2>Cocokkan dengan ukuran kebaya</h2>
+    <p>Ukuran LD tiap series: ${ldSeries.join('; ')}. Untuk series lain, tanyakan ukurannya lewat WhatsApp. Ukuran tiap kebaya juga tercantum di halaman masing-masing di <a href="../katalog.html">katalog</a>.</p>
+    <p>Kirim hasil ukuranmu lewat WhatsApp: lingkar dada adalah yang utama, ukuran lain membantu kami mengecek apakah kebaya sudah pas. Kalau perlu disesuaikan, resize <strong>gratis</strong>; konfirmasikan paling lambat 3 hari sebelum tanggal sewa.</p>
+    <p>Tinggal di luar Sukabumi? Baca juga <a href="fitting-kebaya-online.html">cara fitting kebaya online dari luar kota</a>.</p>`,
     },
   ];
 }

@@ -462,6 +462,9 @@ img { transition: opacity .6s var(--ease); }
 .art-table th { padding: 10px 12px 10px 0; font-size: 12px; font-weight: 400; letter-spacing: .06em; text-transform: uppercase; text-align: left; color: var(--tx-2); white-space: nowrap; }
 .art-table td { padding: 11px 12px 11px 0; border-top: 1px solid var(--line); vertical-align: top; }
 .art-table td:nth-child(2) { white-space: nowrap; }
+.art-diagram { margin: 24px 0 8px; padding: 20px 16px 14px; background: var(--prod); text-align: center; }
+.art-diagram svg { display: block; width: 100%; max-width: 300px; height: auto; margin: 0 auto; }
+.art-diagram figcaption { margin-top: 10px; font-size: 13px; line-height: 1.6; color: var(--tx-2); }
 .art-steps { counter-reset: s; list-style: none; padding-left: 0 !important; }
 .art-steps li { counter-increment: s; position: relative; padding-left: 40px; margin-bottom: 14px; }
 .art-steps li::before { content: counter(s); position: absolute; left: 0; top: 2px; width: 26px; height: 26px; border: 1px solid var(--tx); border-radius: 50%; display: grid; place-items: center; font-size: 12px; line-height: 1; }

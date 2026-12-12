@@ -195,22 +195,75 @@ figure { margin: 0; }
 .catalog-head { padding: 0 var(--gut) 24px; }
 .catalog-head .small { margin: 6px 0 0; }
 /* cari kebaya kosong di tanggal acara */
-.tgl-cari { margin: 0 var(--gut) 24px; padding: 16px; border: 1px solid var(--line); background: var(--prod); }
-.tgl-judul { margin: 0 0 12px; font-family: var(--serif); font-size: 20px; line-height: 1.2; }
-.tgl-in { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; align-items: end; }
-.tgl-in .btn { grid-column: 1 / -1; }
-.tgl-f { display: block; min-width: 0; }
-.tgl-f input, .tgl-f select { display: block; width: 100%; min-width: 0; min-height: 46px; margin-bottom: 10px; padding: 0 10px; border: 1px solid var(--line); border-radius: 0; background: #fff; font-size: 16px; color: var(--tx); -webkit-appearance: none; appearance: none; }
-.tgl-f input:focus, .tgl-f select:focus { outline: none; border-color: var(--tx); }
-.tgl-cari #tStatus { margin: 12px 0 0; font-size: 13px; line-height: 1.5; }
-.tgl-cari #tStatus.ok { color: var(--wa); }
-.tgl-cari #tStatus.warn { color: var(--wine); }
-.tgl-cari #tStatus .ulink { margin-left: 6px; padding: 0; color: var(--tx); font-size: 13px; }
-.tgl-cari #tStatus a { border-bottom: 1px solid currentColor; }
-.tgl-cari.loading .btn { opacity: .6; pointer-events: none; }
-@media (min-width: 760px) {
-  .tgl-in { grid-template-columns: 1fr 1fr auto; }
-  .tgl-in .btn { grid-column: auto; width: auto; margin-bottom: 10px; }
+.tgl-bar { margin: 0 var(--gut) 24px; }
+.tgl-pilih { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 520px; min-height: 60px; padding: 10px 16px; border: 1px solid var(--tx); background: #fff; text-align: left; color: var(--tx); }
+.tgl-pilih.on { border-color: var(--wine); color: var(--wine); }
+.tgl-teks { flex: 1; min-width: 0; }
+.tgl-teks .label { margin: 0 0 2px; }
+.tgl-val { display: block; font-size: 15px; }
+.tgl-bar #tStatus { margin: 10px 0 0; max-width: 640px; font-size: 13px; line-height: 1.5; }
+.tgl-bar #tStatus:empty { display: none; }
+.tgl-bar #tStatus.ok { color: var(--wa); }
+.tgl-bar #tStatus.warn { color: var(--wine); }
+.tgl-bar #tStatus .ulink { margin-left: 6px; padding: 0; color: var(--tx); font-size: 13px; }
+.tgl-bar #tStatus a { border-bottom: 1px solid currentColor; }
+.tgl-bar.loading .tgl-pilih { opacity: .6; }
+
+/* panel "Pesan Tanggal Acara" (dari kanan; di HP dari bawah) */
+.tgl-panel { position: fixed; inset: 0 0 0 auto; width: min(460px, 100%); max-width: 100%; height: 100%; max-height: 100%; margin: 0 0 0 auto; padding: 0; border: 0; background: #fff; color: var(--tx); overflow-y: auto; overscroll-behavior: contain; }
+.tgl-panel::backdrop { background: rgba(0,0,0,.4); }
+.tgl-panel[open] { animation: tglKanan .4s var(--ease); }
+@keyframes tglKanan { from { transform: translateX(48px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes tglNaik { from { transform: translateY(48px); opacity: 0; } to { transform: none; opacity: 1; } }
+.tgl-panel-in { position: relative; padding: 32px 24px 0; }
+.tgl-x { position: absolute; top: 10px; right: 10px; width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; font-size: 26px; font-weight: 300; line-height: 1; }
+.tgl-x:hover { background: var(--prod); }
+.tgl-h { margin: 6px 0 8px; text-align: center; font-family: var(--serif); font-size: 32px; font-weight: 500; line-height: 1.1; color: var(--wine); }
+.tgl-sub { margin: 0 auto 20px; max-width: 34ch; text-align: center; font-size: 13px; line-height: 1.55; color: var(--tx-2); }
+.tgl-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 16px 0 6px; border-top: 1px solid var(--line); }
+.tgl-lbl { margin: 10px 0 0; font-size: 15px; font-weight: 500; }
+.tgl-row .tgl-lbl { margin: 0; }
+.tgl-seg { display: inline-flex; padding: 3px; border: 1px solid var(--line); border-radius: 999px; }
+.tgl-seg button { padding: 6px 14px; border: 0; border-radius: 999px; background: none; font-size: 13px; color: var(--tx-2); transition: background-color .25s, color .25s; }
+.tgl-seg button[aria-pressed="true"] { background: var(--wine); color: #fff; }
+.tgl-masa { display: grid; grid-template-columns: repeat(3, 1fr); margin: 8px 0 0; border: 1px solid var(--line); }
+.tgl-masa div { padding: 10px 12px; min-width: 0; }
+.tgl-masa div + div { border-left: 1px solid var(--line); }
+.tgl-masa small { display: block; font-size: 11px; color: var(--tx-2); }
+.tgl-masa b { display: block; font-size: 13px; font-weight: 500; white-space: nowrap; }
+.tgl-tip { margin: 10px 0 14px; font-size: 12px; line-height: 1.5; color: var(--tx-2); }
+.tgl-tip b { font-weight: 600; color: var(--wine); }
+.cal { padding: 14px 10px 10px; border: 1px solid var(--line); border-radius: 12px; }
+.cal-head { display: flex; align-items: center; justify-content: space-between; margin: 0 4px 8px; }
+.cal-head b { font-size: 16px; font-weight: 500; text-transform: capitalize; }
+.cal-nav { display: grid; place-items: center; width: 36px; height: 36px; border: 0; border-radius: 50%; background: none; color: var(--tx); }
+.cal-nav:hover:not(:disabled) { background: var(--prod); }
+.cal-nav:disabled { opacity: .2; }
+.cal-nav.prev svg { transform: rotate(180deg); }
+.cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); row-gap: 4px; text-align: center; }
+.cal-grid .dow { padding: 6px 0; font-size: 12px; color: var(--tx-2); }
+.cal-grid button { position: relative; z-index: 0; height: 42px; border: 0; background: none; font-size: 14px; color: var(--tx); }
+.cal-grid button:disabled { color: #C9C5BF; }
+.cal-grid button:not(:disabled):not(.pilih):hover::before { content: ''; position: absolute; inset: 0; z-index: -1; width: 40px; height: 40px; margin: auto; border: 1px solid var(--tx); border-radius: 50%; }
+.cal-grid button.kini { font-weight: 600; }
+.cal-grid button.masa { background: #F4E8EB; }
+.cal-grid button.awal { border-radius: 21px 0 0 21px; }
+.cal-grid button.akhir { border-radius: 0 21px 21px 0; }
+.cal-grid button.pilih { color: #fff; font-weight: 500; }
+.cal-grid button.pilih::before { content: ''; position: absolute; inset: 0; z-index: -1; width: 40px; height: 40px; margin: auto; border-radius: 50%; background: var(--wine); }
+.tgl-aksi { position: sticky; bottom: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 16px -24px 0; padding: 14px 24px calc(14px + env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: #fff; }
+.tgl-btn { border-radius: 999px; letter-spacing: .04em; background: #fff; color: var(--tx); }
+.tgl-btn:hover { background: var(--prod); }
+.btn-wine { border-color: var(--wine); background: var(--wine); color: #fff; }
+.btn-wine:hover { background: #fff; color: var(--wine); }
+@media (max-width: 599px) {
+  .tgl-panel { inset: auto 0 0 0; width: 100%; height: auto; max-height: 94%; margin: auto 0 0; border-radius: 16px 16px 0 0; }
+  .tgl-panel[open] { animation-name: tglNaik; }
+  .tgl-panel-in { padding: 26px 16px 0; }
+  .tgl-h { font-size: 28px; }
+  .tgl-sub { margin-bottom: 14px; }
+  .tgl-aksi { margin: 14px -16px 0; padding-left: 16px; padding-right: 16px; }
+  .cal-grid button { height: 40px; }
 }
 .filters { position: sticky; top: var(--top-h); z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .filters-in { display: grid; gap: 8px; padding: 10px var(--gut); }

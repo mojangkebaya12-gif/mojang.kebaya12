@@ -246,14 +246,18 @@ if (grid) {
 
 /* ── Cari kebaya yang kosong di tanggal acara (katalog.html) ── */
 const tglForm = $('#tCari');
+const fmtPendek = iso => new Date(iso + 'T00:00').toLocaleDateString('id-ID', { weekday: 'short', day: 'numeric', month: 'short' });
+const tglLabel = () => state.tgl ? `${fmtPendek(state.tgl)} · ${state.kirim ? 'Luar kota' : 'Sukabumi'}` : 'Pilih tanggal, lihat kebaya yang kosong';
 let cariNo = 0;
 const tglStatus = (html, cls = '') => { const el = $('#tStatus'); el.className = 'tiny' + (cls ? ' ' + cls : ''); el.innerHTML = html; };
 async function cariTanggal() {
   if (!tglForm) return;
   const id = ++cariNo;
   avail = null;
+  $('#tVal').textContent = tglLabel();
+  $('#tOpen').classList.toggle('on', !!state.tgl);
   if (!state.tgl) {
-    tglStatus('Pilih tanggal acara, nanti kebaya yang masih kosong ditandai <b>✓ Tersedia</b>.');
+    tglStatus('');
     update(); return;
   }
   const jeda = JARAK[state.kirim ? 'kirim' : 'ambil'];
@@ -267,7 +271,7 @@ async function cariTanggal() {
   tglForm.classList.remove('loading');
   const hapus = ' <button class="ulink" type="button" data-hapus>Hapus tanggal</button>';
   if (hasil.every(x => x === null)) {
-    tglStatus('Ketersediaan belum bisa dicek (koneksi). <button class="ulink" type="submit">Cek lagi</button>' + hapus, 'warn');
+    tglStatus('Ketersediaan belum bisa dicek (koneksi). <button class="ulink" type="button" data-cekulang>Cek lagi</button>' + hapus, 'warn');
     update(); return;
   }
   avail = Object.fromEntries(ITEMS.map((i, n) => [i.key, hasil[n]]));
@@ -277,16 +281,77 @@ async function cariTanggal() {
   else tglStatus(`Semua kebaya sudah dipesan di sekitar ${fmtDate(state.tgl)}. <a href="${waLink(`Halo Mojang.Kebaya, saya cari kebaya untuk ${fmtDate(state.tgl)}. Apakah ada pilihan lain?`)}" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>` + hapus, 'warn');
   update();
 }
-if (tglForm) {
-  const inT = $('#tDate'), selA = $('#tAmbil');
-  inT.min = todayISO;
-  inT.value = state.tgl;
-  selA.value = state.kirim ? 'kirim' : 'ambil';
-  const ambil = () => { state.tgl = inT.value >= todayISO ? inT.value : ''; state.kirim = selA.value === 'kirim'; cariTanggal(); };
-  inT.addEventListener('change', ambil);
-  selA.addEventListener('change', () => { if (inT.value) ambil(); });
-  tglForm.addEventListener('submit', e => { e.preventDefault(); if (!inT.value) { inT.focus(); inT.showPicker?.(); return; } ambil(); });
-  tglForm.addEventListener('click', e => { if (e.target.closest('[data-hapus]')) { inT.value = ''; ambil(); } });
+/* Panel "Pesan Tanggal Acara": kalender bulanan, pilihan Sukabumi / luar kota */
+const panel = $('#tPanel');
+if (tglForm && panel) {
+  const pick = { tgl: '', kirim: false };
+  let bulan;   // [tahun, bulan 0-11] yang sedang tampil
+  const pad = n => String(n).padStart(2, '0');
+  const isoDari = (y, m, d) => `${y}-${pad(m + 1)}-${pad(d)}`;
+  const [ty, tm] = todayISO.split('-').map(Number);
+  const BATAS = 12;   // kalender bisa digeser sampai 12 bulan ke depan
+  function gambar() {
+    const [y, m] = bulan;
+    const awal = (new Date(y, m, 1).getDay() + 6) % 7;          // Senin = 0
+    const jml = new Date(y, m + 1, 0).getDate();
+    const nama = new Date(y, m, 1).toLocaleDateString('id-ID', { month: 'long', year: 'numeric' });
+    const ke = (y - ty) * 12 + (m - (tm - 1));
+    const masa = pick.tgl ? [tambahHari(pick.tgl, -1), pick.tgl, tambahHari(pick.tgl, 1)] : [];
+    let sel = ['Sen', 'Sel', 'Rab', 'Kam', 'Jum', 'Sab', 'Min'].map(h => `<span class="dow">${h}</span>`).join('');
+    sel += '<span></span>'.repeat(awal);
+    for (let d = 1; d <= jml; d++) {
+      const iso = isoDari(y, m, d), n = masa.indexOf(iso);
+      const cls = [n >= 0 && 'masa', n === 0 && 'awal', n === 1 && 'pilih', n === 2 && 'akhir', iso === todayISO && 'kini'].filter(Boolean).join(' ');
+      sel += `<button type="button" data-tgl="${iso}"${cls ? ` class="${cls}"` : ''}${iso < todayISO ? ' disabled' : ''}${n === 1 ? ' aria-pressed="true"' : ''} aria-label="${fmtDate(iso)}">${d}</button>`;
+    }
+    $('#tCal').innerHTML = `<div class="cal-head">
+        <button class="cal-nav prev" type="button" data-geser="-1" aria-label="Bulan sebelumnya"${ke <= 0 ? ' disabled' : ''}><svg width="18" height="18" aria-hidden="true"><use href="#i-chev"/></svg></button>
+        <b>${nama}</b>
+        <button class="cal-nav" type="button" data-geser="1" aria-label="Bulan berikutnya"${ke >= BATAS ? ' disabled' : ''}><svg width="18" height="18" aria-hidden="true"><use href="#i-chev"/></svg></button>
+      </div><div class="cal-grid">${sel}</div>`;
+    panel.querySelectorAll('[data-ambil]').forEach(b => b.setAttribute('aria-pressed', (b.dataset.ambil === 'kirim') === pick.kirim));
+    $('#tLblAmbil').textContent = pick.kirim ? 'Tiba' : 'Ambil';
+    $('#tTip').textContent = pick.kirim ? 'kebaya dikirim dan tiba H-1, dipakai di hari acara, lalu dikirim kembali H+1.' : 'kebaya diambil H-1, dipakai di hari acara, dan dikembalikan H+1.';
+    $('#tAmbilTgl').textContent = pick.tgl ? fmtPendek(masa[0]) : '–';
+    $('#tAcara').textContent = pick.tgl ? fmtPendek(pick.tgl) : '–';
+    $('#tKembali').textContent = pick.tgl ? fmtPendek(masa[2]) : '–';
+    $('#tDone').textContent = pick.tgl ? 'Tampilkan' : 'Lihat semua';
+  }
+  const buka = () => {
+    Object.assign(pick, { tgl: state.tgl, kirim: state.kirim });
+    const dasar = (pick.tgl || todayISO).split('-').map(Number);
+    bulan = [dasar[0], dasar[1] - 1];
+    gambar();
+    if (!panel.open) { panel.showModal(); document.body.classList.add('lock'); }
+  };
+  const tutup = () => { if (panel.open) panel.close(); };
+  panel.addEventListener('close', () => document.body.classList.remove('lock'));
+  panel.addEventListener('click', e => {
+    if (e.target === panel) return tutup();   // klik di luar panel
+    const t = e.target.closest('[data-tgl]'), g = e.target.closest('[data-geser]'), a = e.target.closest('[data-ambil]');
+    if (t && !t.disabled) { pick.tgl = t.dataset.tgl; gambar(); }
+    if (g && !g.disabled) { const d = new Date(bulan[0], bulan[1] + Number(g.dataset.geser), 1); bulan = [d.getFullYear(), d.getMonth()]; gambar(); }
+    if (a) { pick.kirim = a.dataset.ambil === 'kirim'; gambar(); }
+  });
+  $('#tClose').addEventListener('click', tutup);
+  $('#tReset').addEventListener('click', () => { pick.tgl = ''; gambar(); });
+  $('#tDone').addEventListener('click', () => {
+    const ganti = pick.tgl !== state.tgl || (pick.tgl && pick.kirim !== state.kirim);
+    Object.assign(state, { tgl: pick.tgl, kirim: pick.kirim });
+    tutup();
+    if (ganti || (state.tgl && !avail)) cariTanggal();
+    if (state.tgl) scrollToEl(tglForm);
+  });
+  $('#tOpen').addEventListener('click', buka);
+  tglForm.addEventListener('click', e => {
+    if (e.target.closest('[data-hapus]')) { state.tgl = ''; cariTanggal(); }
+    if (e.target.closest('[data-cekulang]')) cariTanggal();
+  });
+  $('#tVal').textContent = tglLabel();
+  // panel langsung muncul saat customer membuka katalog (sekali per kunjungan, bukan dari link kebaya/tanggal)
+  let sudah = false;
+  try { sudah = sessionStorage.getItem('mk-tgl-panel') === '1'; sessionStorage.setItem('mk-tgl-panel', '1'); } catch (e) { /* mode privat */ }
+  if (!sudah && !state.tgl && !q.has('k')) setTimeout(() => { if (!sheet?.open) buka(); }, 350);
 }
 
 /* ── Detail kebaya (katalog.html) ── */

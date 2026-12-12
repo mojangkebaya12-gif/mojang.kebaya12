@@ -1,17 +1,4 @@
 {
-  "redirects": [
-    {
-      "source": "/:path*",
-      "has": [
-        {
-          "type": "host",
-          "value": "www.mojangkebaya.id"
-        }
-      ],
-      "destination": "https://www.mojangkebaya.id/:path*",
-      "permanent": true
-    }
-  ],
   "rewrites": [
     {
       "source": "/favicon.ico",

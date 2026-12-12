@@ -51,5 +51,12 @@
         }
       ]
     }
+  ],
+  "redirects": [
+    {
+      "source": "/panduan/fitting-kebaya-online",
+      "destination": "/panduan/cara-mengukur-badan-sewa-kebaya",
+      "permanent": true
+    }
   ]
 }

@@ -75,7 +75,7 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
     </ol>
 
     <h2>Sewa dari luar Sukabumi</h2>
-    <p>Kami mengirim ke Banten, DKI Jakarta, Jawa Barat, Jawa Tengah, DI Yogyakarta dan Jawa Timur. Kebaya tiba sehari sebelum acara; ongkos kirim ditanggung penyewa. Fitting dilakukan jarak jauh lewat foto dan ukuran LD, paling lambat H-3. Caranya ada di <a href="fitting-kebaya-online.html">panduan fitting kebaya online</a>.</p>
+    <p>Kami mengirim ke Banten, DKI Jakarta, Jawa Barat, Jawa Tengah, DI Yogyakarta dan Jawa Timur. Kebaya tiba sehari sebelum acara; ongkos kirim ditanggung penyewa. Fitting dilakukan jarak jauh lewat foto dan ukuran LD, paling lambat H-3. Cara mengukurnya ada di <a href="cara-mengukur-badan-sewa-kebaya.html">panduan cara mengukur badan</a>.</p>
 
     <h2>Tips supaya tidak kehabisan</h2>
     <ul>
@@ -152,74 +152,11 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
     <p>Laundry dan resize gratis, dan kebaya tidak perlu dicuci setelah dipakai.</p>
 
     <h2>6. Siapkan ukuran sejak awal</h2>
-    <p>Ukuran kebaya mengacu pada lingkar dada (LD) — ${ldSeries.join('; ')}. Untuk series lain, tanyakan ukurannya lewat WhatsApp. Resize gratis, konfirmasikan paling lambat 3 hari sebelum tanggal sewa. Kalau bisa, datang fitting ke Sukabumi; dari luar kota, kirim foto dan ukuran LD lewat WhatsApp (lihat <a href="fitting-kebaya-online.html">cara fitting kebaya online</a>).</p>
+    <p>Ukuran kebaya mengacu pada lingkar dada (LD) — ${ldSeries.join('; ')}. Untuk series lain, tanyakan ukurannya lewat WhatsApp. Resize gratis, konfirmasikan paling lambat 3 hari sebelum tanggal sewa. Kalau bisa, datang fitting ke Sukabumi; dari luar kota, kirim foto dan ukuran LD lewat WhatsApp (lihat <a href="cara-mengukur-badan-sewa-kebaya.html">cara mengukur badan sendiri</a>).</p>
 
     <h2>7. Booking begitu tanggal lamaran disepakati</h2>
     <p>Tanggal lamaran biasanya sudah ditentukan jauh hari, jadi booking secepatnya supaya kebaya pilihanmu belum dipesan orang lain. Masa sewa 3 hari (ambil H-1, pakai hari H, kembali H+1) juga memberi waktu untuk mencoba kebaya di rumah sebelum acara.</p>
     <p>Cara booking, harga lengkap dan pengiriman ke luar kota ada di <a href="sewa-kebaya-wisuda-sukabumi.html">panduan harga & cara booking</a>. Kamu juga bisa melihat semua pilihan di <a href="../katalog.html">katalog</a>.</p>`,
-    },
-    {
-      slug: 'fitting-kebaya-online',
-      judul: 'Cara Fitting Kebaya Online dari Luar Kota: Ukur LD, Kirim Foto & Resize Gratis',
-      ringkas: `Panduan fitting kebaya online lewat WhatsApp: cara mengukur lingkar dada (LD) sendiri, mencocokkan ukuran tiap kebaya, foto yang perlu dikirim, batas H-3, resize gratis dan pengiriman ke seluruh Pulau Jawa.`,
-      foto: 'image/editorial/manekin-kinasih-ice-blue.jpg',
-      fotoAlt: 'Kebaya Kinasih Ice Blue pada manekin',
-      isi: `
-    <p class="art-lead">Tinggal di luar Sukabumi tapi ingin menyewa kebaya di Mojang.Kebaya? Kamu tidak perlu datang untuk mencoba. Fitting bisa dilakukan online lewat WhatsApp: cukup ukur lingkar dada, kirim foto, dan kalau perlu kebaya kami sesuaikan dulu sebelum dikirim, gratis.</p>
-
-    <h2>Kapan perlu fitting online?</h2>
-    <p>Fitting online untuk penyewa dari luar Sukabumi, karena kebaya dikirim ke rumah dan baru tiba sehari sebelum acara. Lakukan fitting <strong>paling lambat H-3 sebelum acara</strong>, supaya masih ada waktu untuk resize sebelum kebaya dikirim. Kalau kamu di Sukabumi, kamu juga bisa datang fitting langsung dengan janji temu (by appointment).</p>
-
-    <h2>Langkah 1: Ukur lingkar dada (LD) sendiri</h2>
-    <p>Ukuran kebaya kami mengacu pada lingkar dada (LD). Siapkan meteran jahit, dan kalau bisa minta tolong orang lain supaya hasilnya lebih tepat. Panduan lengkap dengan gambar titik ukurnya ada di <a href="cara-mengukur-badan-sewa-kebaya.html">cara mengukur badan sendiri</a>.</p>
-    ${gambarUkur('dada', 'Cara mengukur lingkar dada, tampak depan dan samping: meteran lurus di bagian dada paling penuh', 'Meteran melingkar di bagian dada paling penuh, lurus sejajar lantai sampai ke punggung.')}
-    <ol class="art-steps">
-      <li><strong>Pakai dalaman yang akan dipakai di hari acara</strong>, atau kaus tipis yang pas badan. Jangan mengukur di atas baju tebal.</li>
-      <li><strong>Lingkarkan meteran di bagian dada yang paling penuh</strong>, melewati ketiak dan punggung.</li>
-      <li><strong>Pastikan meteran lurus sejajar lantai</strong>, termasuk di bagian punggung. Cek di cermin.</li>
-      <li><strong>Jangan terlalu kencang:</strong> meteran menempel di badan, tapi satu jari masih bisa masuk.</li>
-      <li><strong>Berdiri tegak dan bernapas normal</strong>, lalu catat angkanya dalam cm. Ukur dua kali supaya yakin.</li>
-    </ol>
-
-    <h2>Langkah 2: Cocokkan dengan ukuran kebaya</h2>
-    <p>Ukuran LD tiap series: ${ldSeries.join('; ')}. Untuk series lain, tanyakan ukurannya lewat WhatsApp. Ukuran tiap kebaya juga tercantum di tabel ini:</p>
-    ${tabelHarga}
-    <p class="art-note">Kalau lingkar dadamu di luar angka tersebut, atau ukurannya belum tercantum, tanyakan dulu lewat WhatsApp sebelum booking.</p>
-
-    <h2>Langkah 3: Kirim ukuran & foto lewat WhatsApp</h2>
-    <p>Kirim pesan ke WhatsApp Mojang.Kebaya berisi:</p>
-    <ul>
-      <li>Nama kebaya pilihan dan tanggal acara</li>
-      <li>Ukuran lingkar dada (LD) dalam cm</li>
-      <li>Foto badan berdiri tegak, tampak depan dan samping, memakai baju yang pas badan</li>
-    </ul>
-    <p>Dari ukuran dan foto itu kami cek apakah kebaya sudah pas atau perlu disesuaikan.</p>
-
-    <h2>Langkah 4: Resize gratis</h2>
-    <p>Kalau ukurannya perlu disesuaikan, resize <strong>gratis</strong>. Konfirmasikan paling lambat 3 hari sebelum tanggal sewa, supaya kebaya sudah pas saat tiba di rumahmu.</p>
-
-    <h2>Langkah 5: Booking & pelunasan</h2>
-    <ol class="art-steps">
-      <li><strong>Cek tanggal & isi form booking.</strong> Pilih kebaya dan tanggal acara di <a href="../katalog.html">katalog</a> (kebaya yang masih kosong langsung ditandai), lalu isi <a href="../booking.html">form booking</a> dan pilih pengambilan <strong>Luar kota</strong>.</li>
-      <li><strong>Bayar DP Rp100.000.</strong> Booking terkonfirmasi setelah DP diterima. DP ini menjadi deposit (jaminan) dan dikembalikan setelah kebaya kembali.</li>
-      <li><strong>Pelunasan paling lambat H-3 sebelum acara:</strong> harga sewa dibayar penuh, dengan menyertakan foto KTP asli.</li>
-    </ol>
-
-    <h2>Langkah 6: Kebaya dikirim, dipakai, lalu dikembalikan</h2>
-    <p>Kami mengirim ke Banten, DKI Jakarta, Jawa Barat, Jawa Tengah, DI Yogyakarta dan Jawa Timur. Ongkos kirim ditanggung penyewa.</p>
-    <ul>
-      <li><strong>H-1:</strong> kebaya tiba di rumahmu, lengkap satu paket. Langsung coba begitu tiba.</li>
-      <li><strong>Hari H:</strong> pakai di acaramu.</li>
-      <li><strong>H+1:</strong> kirim kembali paling lambat pukul 12.00 WIB. Kebaya tidak perlu dicuci.</li>
-    </ul>
-
-    <h2>Tips supaya ukurannya pas</h2>
-    <ul>
-      <li>Ukur ulang di hari yang berbeda kalau hasilnya ragu-ragu.</li>
-      <li>Fitting jangan mepet: kirim ukuran begitu tanggal acara pasti, jangan menunggu H-3.</li>
-      <li>Booking begitu jadwal acara keluar, karena kebaya favorit cepat terisi di musim wisuda.</li>
-    </ul>
-    <p>Harga lengkap dan isi paket ada di <a href="sewa-kebaya-wisuda-sukabumi.html">panduan harga & cara booking</a>.</p>`,
     },
     {
       slug: 'cara-mengukur-badan-sewa-kebaya',
@@ -274,8 +211,7 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
 
     <h2>Cocokkan dengan ukuran kebaya</h2>
     <p>Ukuran LD tiap series: ${ldSeries.join('; ')}. Untuk series lain, tanyakan ukurannya lewat WhatsApp. Ukuran tiap kebaya juga tercantum di halaman masing-masing di <a href="../katalog.html">katalog</a>.</p>
-    <p>Kirim hasil ukuranmu lewat WhatsApp: lingkar dada adalah yang utama, ukuran lain membantu kami mengecek apakah kebaya sudah pas. Kalau perlu disesuaikan, resize <strong>gratis</strong>; konfirmasikan paling lambat 3 hari sebelum tanggal sewa.</p>
-    <p>Tinggal di luar Sukabumi? Baca juga <a href="fitting-kebaya-online.html">cara fitting kebaya online dari luar kota</a>.</p>`,
+    <p>Kirim hasil ukuranmu lewat WhatsApp: lingkar dada adalah yang utama, ukuran lain membantu kami mengecek apakah kebaya sudah pas. Kalau perlu disesuaikan, resize <strong>gratis</strong>; konfirmasikan paling lambat 3 hari sebelum tanggal sewa.</p>`,
     },
   ];
 }

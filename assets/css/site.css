@@ -172,6 +172,10 @@ figure { margin: 0; }
 }
 .card-flag { position: absolute; top: 10px; left: 10px; z-index: 2; padding: 3px 8px; background: rgba(255,255,255,.88); font-size: 12px; color: var(--tx); }
 .card-flag.deal { color: var(--wine); }
+.card-flag.ok { color: var(--wa); }
+.card-flag.off { color: var(--tx-2); }
+.card-off .card-img img { opacity: .45; filter: grayscale(.5); }
+.card-off .card-name, .card-off .card-price { color: var(--tx-2); }
 .card-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 10px; font-size: 13px; }
 .card-name { min-width: 0; }
 .card-price { white-space: nowrap; }
@@ -190,6 +194,24 @@ figure { margin: 0; }
 .catalog { padding: 96px 0 40px; }
 .catalog-head { padding: 0 var(--gut) 24px; }
 .catalog-head .small { margin: 6px 0 0; }
+/* cari kebaya kosong di tanggal acara */
+.tgl-cari { margin: 0 var(--gut) 24px; padding: 16px; border: 1px solid var(--line); background: var(--prod); }
+.tgl-judul { margin: 0 0 12px; font-family: var(--serif); font-size: 20px; line-height: 1.2; }
+.tgl-in { display: grid; grid-template-columns: 1fr 1fr; gap: 0 10px; align-items: end; }
+.tgl-in .btn { grid-column: 1 / -1; }
+.tgl-f { display: block; min-width: 0; }
+.tgl-f input, .tgl-f select { display: block; width: 100%; min-width: 0; min-height: 46px; margin-bottom: 10px; padding: 0 10px; border: 1px solid var(--line); border-radius: 0; background: #fff; font-size: 16px; color: var(--tx); -webkit-appearance: none; appearance: none; }
+.tgl-f input:focus, .tgl-f select:focus { outline: none; border-color: var(--tx); }
+.tgl-cari #tStatus { margin: 12px 0 0; font-size: 13px; line-height: 1.5; }
+.tgl-cari #tStatus.ok { color: var(--wa); }
+.tgl-cari #tStatus.warn { color: var(--wine); }
+.tgl-cari #tStatus .ulink { margin-left: 6px; padding: 0; color: var(--tx); font-size: 13px; }
+.tgl-cari #tStatus a { border-bottom: 1px solid currentColor; }
+.tgl-cari.loading .btn { opacity: .6; pointer-events: none; }
+@media (min-width: 760px) {
+  .tgl-in { grid-template-columns: 1fr 1fr auto; }
+  .tgl-in .btn { grid-column: auto; width: auto; margin-bottom: 10px; }
+}
 .filters { position: sticky; top: var(--top-h); z-index: 20; background: rgba(255,255,255,.96); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .filters-in { display: grid; gap: 8px; padding: 10px var(--gut); }
 @media (min-width: 900px) { .filters-in { grid-template-columns: 1fr auto; align-items: center; } }

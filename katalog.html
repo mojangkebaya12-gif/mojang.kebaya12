@@ -22,7 +22,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=b518363c">
+  <link rel="stylesheet" href="assets/css/site.css?v=18f900bd">
 
   <link rel="icon" type="image/svg+xml" href="image/logo/favicon.svg?v=3">
   <link rel="icon" type="image/png" sizes="32x32" href="image/logo/favicon-32.png?v=3">
@@ -200,6 +200,17 @@
       <h1 class="ital" id="katalogTitle">Semua kebaya</h1>
       <p class="small muted">Ketuk kebaya untuk melihat foto, ukuran, cek tanggal dan booking.</p>
     </div>
+    <form class="tgl-cari" id="tCari" novalidate>
+      <p class="tgl-judul">Cari kebaya yang kosong di tanggal acaramu</p>
+      <div class="tgl-in">
+        <label class="tgl-f"><span class="label">Tanggal acara</span><input type="date" id="tDate"></label>
+        <label class="tgl-f"><span class="label">Pengambilan</span>
+          <select id="tAmbil"><option value="ambil">Sukabumi</option><option value="kirim">Luar kota (dikirim)</option></select>
+        </label>
+        <button class="btn btn-dark" type="submit">Cek kebaya kosong</button>
+      </div>
+      <p class="tiny" id="tStatus" aria-live="polite">Pilih tanggal acara, nanti kebaya yang masih kosong ditandai <b>✓ Tersedia</b>.</p>
+    </form>
     <div class="filters">
       <div class="filters-in">
         <div class="chips" id="fSeries" role="group" aria-label="Filter series"></div>
@@ -326,6 +337,6 @@
 </dialog>
 
 <script src="assets/js/data.js?v=5cc88185"></script>
-<script src="assets/js/site.js?v=4726e058"></script>
+<script src="assets/js/site.js?v=62bd31da"></script>
 </body>
 </html>

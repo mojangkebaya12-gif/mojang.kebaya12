@@ -38,6 +38,29 @@ const today = new Date(); today.setMinutes(today.getMinutes() - today.getTimezon
 const todayISO = today.toISOString().slice(0, 10);
 const fmtDate = v => v ? new Date(v + 'T00:00').toLocaleDateString('id-ID', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '...';
 
+/* ── Ketersediaan tanggal (dipakai katalog.html & booking.html): penjelasan aturan ada di bagian booking ── */
+const JARAK = { ambil: 3, kirim: 5 };
+const hariKe = iso => Math.round(Date.parse(iso + 'T00:00:00Z') / 864e5);
+const tambahHari = (iso, n) => new Date((hariKe(iso) + n) * 864e5).toISOString().slice(0, 10);
+const cekSatu = async (it, tgl, jeda, sinyal) => {
+  const u = new URL(FORM_BOOKING.ketersediaan);
+  u.search = new URLSearchParams({ kebaya: it.name.toLowerCase(), dari: tambahHari(tgl, -8), sampai: tambahHari(tgl, 8) });
+  const r = await fetch(u, { signal: sinyal });
+  const d = await r.json();
+  if (!d.ok) throw new Error(d.error || 'gagal');
+  // kelompokkan hari terisi yang berurutan menjadi blok
+  const hari = [...new Set(d.dipesan)].map(hariKe).sort((a, b) => a - b), blok = [];
+  hari.forEach(h => { const b = blok[blok.length - 1]; if (b && h === b[1] + 1) b[1] = h; else blok.push([h, h]); });
+  const B = hariKe(tgl);
+  const bentrok = blok.some(([a, z]) => {
+    const n = z - a + 1;
+    if (n === 3 || n === 5) return Math.abs(B - (a + z) / 2) <= Math.max(jeda, n === 5 ? JARAK.kirim : JARAK.ambil);
+    for (let h = a; h <= z; h++) if (Math.abs(B - h) <= jeda - 1) return true;   // blok manual: hati-hati
+    return false;
+  });
+  return !bentrok;   // true = kosong
+};
+
 /* ── Lokasi HP penyewa luar kota (booking.html) ──
    Lokasi dideteksi sekali begitu penyewa memilih "Dikirim ke luar kota", dan hanya jika penyewa
    mengizinkan di browser. Tidak disimpan di website: hanya dikirim ke Google Form log. */
@@ -110,13 +133,15 @@ function lokasiForm(statusEl, teks = {}) {
 /* ── Kartu produk: foto asli kebaya, berganti ke foto customer saat disentuh ── */
 function cardHTML(i, eager) {
   const sibs = ITEMS.filter(x => x.s === i.s);
+  const av = avail ? avail[i.key] : undefined;
   const alt = i.cust[0] || (i.photos[1] ? i.photos[1].replace('image/kebaya/', 'image/kebaya/thumb/') : '');
-  return `<li class="card">
+  return `<li class="card${av === false ? ' card-off' : ''}">
     <button class="card-btn" type="button" data-key="${i.key}" aria-label="Lihat detail ${esc(i.name)}, ${i.priceTxt}">
       <span class="card-img">
         <img class="main" src="${i.thumb}" alt="Kebaya ${esc(i.name)}" ${eager ? '' : 'loading="lazy"'} decoding="async">
         ${alt ? `<img class="alt" src="${alt}" alt="" loading="lazy" decoding="async">` : ''}
-        ${i.isNew ? '<span class="card-flag">Baru</span>' : i.price === minPrice ? '<span class="card-flag deal">Harga terbaik</span>' : ''}
+        ${av === true ? '<span class="card-flag ok">✓ Tersedia</span>' : av === false ? '<span class="card-flag off">Sudah dipesan</span>'
+          : i.isNew ? '<span class="card-flag">Baru</span>' : i.price === minPrice ? '<span class="card-flag deal">Harga terbaik</span>' : ''}
       </span>
       <span class="card-row"><span class="card-name">${esc(i.name)}</span><span class="card-price">${i.priceTxt}</span></span>
       <span class="card-row sub"><span>${i.ld ? esc(i.ld) : 'Tanya ukuran LD'}</span><span class="card-dots">${sibs.map(x => `<i class="${x.key === i.key ? 'on' : ''}" style="background:${x.hex}"></i>`).join('')}</span></span>
@@ -133,7 +158,10 @@ const state = {
   fam: (q.get('warna') || '').split(',').filter(f => FAMILIES[f]),
   baru: q.get('baru') === '1',
   sort: ['new', 'low', 'high'].includes(q.get('urut')) ? q.get('urut') : 'new',
+  tgl: /^\d{4}-\d{2}-\d{2}$/.test(q.get('tgl') || '') && q.get('tgl') >= todayISO ? q.get('tgl') : '',
+  kirim: q.get('kirim') === '1',
 };
+let avail = null;   // hasil cek tanggal: { key: true (kosong) | false (sudah dipesan) | null (belum bisa dicek) }
 
 function syncUrl(extra) {
   const p = new URLSearchParams();
@@ -141,6 +169,8 @@ function syncUrl(extra) {
   if (state.fam.length) p.set('warna', state.fam.join(','));
   if (state.baru) p.set('baru', '1');
   if (state.sort !== 'new') p.set('urut', state.sort);
+  if (state.tgl) p.set('tgl', state.tgl);
+  if (state.tgl && state.kirim) p.set('kirim', '1');
   if (extra) p.set('k', extra);
   const s = p.toString();
   return location.pathname + (s ? '?' + s : '') + location.hash;
@@ -172,7 +202,9 @@ function filtered() {
   const by = { new: (a, b) => (top(b) - top(a)) || (b.isNew - a.isNew) || a.order - b.order,
                low: (a, b) => a.price - b.price || a.order - b.order,
                high: (a, b) => b.price - a.price || a.order - b.order };
-  return list.sort(by[state.sort]);
+  list.sort(by[state.sort]);
+  if (avail) { const r = i => avail[i.key] === true ? 0 : avail[i.key] === false ? 2 : 1; list.sort((a, b) => r(a) - r(b)); }
+  return list;
 }
 
 function renderGrid() {
@@ -182,7 +214,8 @@ function renderGrid() {
   const label = state.baru ? 'kebaya baru'
     : state.series ? `kebaya series ${SERIES[state.series].name}` : 'kebaya';
   $('#result').innerHTML = `Menampilkan <b>${list.length}</b> ${label}` +
-    (state.fam.length ? ` · warna ${state.fam.map(f => FAMILIES[f][0].toLowerCase()).join(', ')}` : '');
+    (state.fam.length ? ` · warna ${state.fam.map(f => FAMILIES[f][0].toLowerCase()).join(', ')}` : '') +
+    (avail ? ` · <b>${list.filter(i => avail[i.key] === true).length}</b> kosong di tanggal acaramu` : '');
   $('#empty').hidden = list.length > 0;
 }
 
@@ -211,6 +244,51 @@ if (grid) {
   $('#reset').addEventListener('click', () => { Object.assign(state, { series: '', fam: [], baru: false }); update(); });
 }
 
+/* ── Cari kebaya yang kosong di tanggal acara (katalog.html) ── */
+const tglForm = $('#tCari');
+let cariNo = 0;
+const tglStatus = (html, cls = '') => { const el = $('#tStatus'); el.className = 'tiny' + (cls ? ' ' + cls : ''); el.innerHTML = html; };
+async function cariTanggal() {
+  if (!tglForm) return;
+  const id = ++cariNo;
+  avail = null;
+  if (!state.tgl) {
+    tglStatus('Pilih tanggal acara, nanti kebaya yang masih kosong ditandai <b>✓ Tersedia</b>.');
+    update(); return;
+  }
+  const jeda = JARAK[state.kirim ? 'kirim' : 'ambil'];
+  tglStatus(`Mengecek semua kebaya untuk ${fmtDate(state.tgl)}…`);
+  tglForm.classList.add('loading');
+  update();
+  const batas = new AbortController(); setTimeout(() => batas.abort(), 20000);
+  const hasil = await Promise.all(ITEMS.map(i => FORM_BOOKING.ketersediaan && i.cal
+    ? cekSatu(i, state.tgl, jeda, batas.signal).catch(() => null) : Promise.resolve(null)));
+  if (id !== cariNo) return;   // tanggal sudah diganti
+  tglForm.classList.remove('loading');
+  const hapus = ' <button class="ulink" type="button" data-hapus>Hapus tanggal</button>';
+  if (hasil.every(x => x === null)) {
+    tglStatus('Ketersediaan belum bisa dicek (koneksi). <button class="ulink" type="submit">Cek lagi</button>' + hapus, 'warn');
+    update(); return;
+  }
+  avail = Object.fromEntries(ITEMS.map((i, n) => [i.key, hasil[n]]));
+  const n = hasil.filter(x => x === true).length;
+  track('Cari tanggal', { kosong: n });
+  if (n) tglStatus(`✓ <b>${n} kebaya</b> masih kosong untuk ${fmtDate(state.tgl)}${state.kirim ? ' (dikirim luar kota)' : ''}. Yang sudah dipesan ditaruh paling bawah.` + hapus, 'ok');
+  else tglStatus(`Semua kebaya sudah dipesan di sekitar ${fmtDate(state.tgl)}. <a href="${waLink(`Halo Mojang.Kebaya, saya cari kebaya untuk ${fmtDate(state.tgl)}. Apakah ada pilihan lain?`)}" target="_blank" rel="noopener">Tanya lewat WhatsApp</a>` + hapus, 'warn');
+  update();
+}
+if (tglForm) {
+  const inT = $('#tDate'), selA = $('#tAmbil');
+  inT.min = todayISO;
+  inT.value = state.tgl;
+  selA.value = state.kirim ? 'kirim' : 'ambil';
+  const ambil = () => { state.tgl = inT.value >= todayISO ? inT.value : ''; state.kirim = selA.value === 'kirim'; cariTanggal(); };
+  inT.addEventListener('change', ambil);
+  selA.addEventListener('change', () => { if (inT.value) ambil(); });
+  tglForm.addEventListener('submit', e => { e.preventDefault(); if (!inT.value) { inT.focus(); inT.showPicker?.(); return; } ambil(); });
+  tglForm.addEventListener('click', e => { if (e.target.closest('[data-hapus]')) { inT.value = ''; ambil(); } });
+}
+
 /* ── Detail kebaya (katalog.html) ── */
 let current = null;
 
@@ -236,6 +314,7 @@ function openDetail(key, push = true) {
   $('#dSlides').scrollLeft = 0;
 
   $('#dPkg').innerHTML = i.pkg.map(p => `<li>${esc(p)}</li>`).join('');
+  if (state.tgl) $('#dDate').value = state.tgl;   // tanggal dari pencarian di katalog
 
   $('#dCustWrap').hidden = !i.cust.length;
   $('#dCust').innerHTML = i.cust.map((src, n) =>
@@ -475,27 +554,6 @@ if ($('#bookForm') && FORM_BOOKING) {
      Tanggal acara booking lain ditebak dari blok kalendernya: blok 3 hari (H-1..H+1) = Sukabumi,
      blok 5 hari (H-2..H+2) = luar kota, acara = hari tengah. Blok dengan panjang lain (dibuat manual)
      dihitung hati-hati: setiap harinya dianggap terisi. Apps Script tetap mengecek ulang setelah form masuk. */
-  const JARAK = { ambil: 3, kirim: 5 };
-  const hariKe = iso => Math.round(Date.parse(iso + 'T00:00:00Z') / 864e5);
-  const tambahHari = (iso, n) => new Date((hariKe(iso) + n) * 864e5).toISOString().slice(0, 10);
-  const cekSatu = async (it, tgl, jeda, sinyal) => {
-    const u = new URL(FORM_BOOKING.ketersediaan);
-    u.search = new URLSearchParams({ kebaya: it.name.toLowerCase(), dari: tambahHari(tgl, -8), sampai: tambahHari(tgl, 8) });
-    const r = await fetch(u, { signal: sinyal });
-    const d = await r.json();
-    if (!d.ok) throw new Error(d.error || 'gagal');
-    // kelompokkan hari terisi yang berurutan menjadi blok
-    const hari = [...new Set(d.dipesan)].map(hariKe).sort((a, b) => a - b), blok = [];
-    hari.forEach(h => { const b = blok[blok.length - 1]; if (b && h === b[1] + 1) b[1] = h; else blok.push([h, h]); });
-    const B = hariKe(tgl);
-    const bentrok = blok.some(([a, z]) => {
-      const n = z - a + 1;
-      if (n === 3 || n === 5) return Math.abs(B - (a + z) / 2) <= Math.max(jeda, n === 5 ? JARAK.kirim : JARAK.ambil);
-      for (let h = a; h <= z; h++) if (Math.abs(B - h) <= jeda - 1) return true;   // blok manual: hati-hati
-      return false;
-    });
-    return !bentrok;   // true = kosong
-  };
   let cek = { status: 'belum' }, nomorCek = 0;
   const setCek = (html, cls = '') => { boxCek.innerHTML = `<p class="vf-status${cls ? ' ' + cls : ''}">${html}</p>`; };
   async function cekTanggal() {
@@ -761,6 +819,7 @@ if (floatCta) {
 
 /* ── Mulai ── */
 update();
+if (state.tgl) cariTanggal();
 const startKey = q.get('k');
 if (sheet && startKey && ITEMS.some(i => i.key === startKey)) {
   history.replaceState(null, '', syncUrl());

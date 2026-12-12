@@ -37,6 +37,48 @@ ${perWarna.map(([k, nama, list]) => `      <li><a class="art-fam" href="../katal
   const pkg = ITEMS[0].pkg.filter(p => !/^Free /.test(p));
   const ldSeries = seriesKeys.filter(s => SERIES[s].ld).map(s => `${SERIES[s].name}: ${fmtLD(SERIES[s].ld)}`);
 
+
+  /* ── Ilustrasi cara mengukur (SVG): perempuan berhijab, meteran marun di titik ukur ──
+     depan = garis utuh, belakang badan = garis putus-putus. */
+  const W = '#5A1426', HIJAU = '#1E7A4C';
+  const sosok = (meteran, lengan = '') => `<svg viewBox="0 0 200 270" aria-hidden="true">
+        <g stroke="#1C1C1C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round">
+          <path d="M70 80 Q100 70 130 80 L140 92 Q143 130 135 150 Q129 168 125 182 Q139 212 143 262 L57 262 Q61 212 75 182 Q71 168 65 150 Q57 130 60 92 Z" fill="#F4F3F1"/>
+          <path d="M76 46 Q76 14 100 14 Q124 14 124 46 L132 76 Q100 88 68 76 Z" fill="#D9C8BE"/>
+          <ellipse cx="100" cy="44" rx="13" ry="16" fill="#EFE0D5"/>
+        </g>
+        ${meteran}
+        <g stroke="#1C1C1C" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round" fill="#F4F3F1">
+          <path d="M62 86 Q48 128 42 186 L53 188 Q58 140 67 112 Z"/>
+          <path d="M138 86 Q152 128 158 186 L147 188 Q142 140 133 112 Z"/>
+          <circle cx="47" cy="193" r="6" fill="#EFE0D5"/><circle cx="153" cy="193" r="6" fill="#EFE0D5"/>
+        </g>
+        ${lengan}
+      </svg>`;
+  const pita = (y, rx, warna = W, miring = 0) => `<g fill="none" stroke="${warna}" stroke-linecap="round">
+          <path d="M${100 - rx} ${y - miring} Q100 ${y - 9 + miring / 2} ${100 + rx} ${y - miring}" stroke-width="2" stroke-dasharray="4 4"/>
+          <path d="M${100 - rx} ${y - miring} Q100 ${y + 10 + miring} ${100 + rx} ${y - miring}" stroke-width="4"/>
+        </g>`;
+  const ILUS = {
+    dada: sosok(pita(120, 42)),
+    pinggang: sosok(pita(166, 31)),
+    pinggul: sosok(pita(214, 36)),
+    lengan: sosok('', `<g fill="none" stroke="${W}" stroke-linecap="round"><path d="M50 124 Q57 129 65 125" stroke-width="4"/><path d="M50 124 Q57 119 65 125" stroke-width="2" stroke-dasharray="3 3"/></g>`),
+    panjang: sosok('', `<g fill="none" stroke="${W}" stroke-width="2.5" stroke-linecap="round"><path d="M56 80 L35 188"/><path d="M50 78 L62 82 M29 186 L41 190"/></g>`),
+    benar: sosok(pita(120, 42, HIJAU)),
+    salah: sosok(pita(128, 42, W, 22)),
+  };
+  const ilus = (k, teks) => `<figure class="art-ilus">${ILUS[k]}<figcaption>${teks}</figcaption></figure>`;
+  const banding = (kiri, kanan) => `<div class="art-banding">
+      <figure class="art-ilus ok">${kiri[0]}<figcaption><b>✓ Benar</b> ${kiri[1]}</figcaption></figure>
+      <figure class="art-ilus no">${kanan[0]}<figcaption><b>✕ Salah</b> ${kanan[1]}</figcaption></figure>
+    </div>`;
+  const jari = (pas) => `<svg viewBox="0 0 200 150" aria-hidden="true">
+        <rect x="10" y="20" width="180" height="110" rx="10" fill="#F4F3F1" stroke="#1C1C1C" stroke-width="1.2"/>
+        <path d="M10 ${pas ? 66 : 70} Q100 ${pas ? 66 : 84} 190 ${pas ? 66 : 70}" fill="none" stroke="${pas ? HIJAU : W}" stroke-width="12" stroke-linecap="butt"/>
+        ${pas ? '<rect x="88" y="40" width="22" height="62" rx="11" fill="#EFE0D5" stroke="#1C1C1C" stroke-width="1.2"/><path d="M10 66 H86 M112 66 H190" stroke="' + HIJAU + '" stroke-width="12"/>' : '<path d="M60 58 Q66 70 60 82 M140 58 Q134 70 140 82" fill="none" stroke="#1C1C1C" stroke-width="1.2"/>'}
+      </svg>`;
+
   return [
     {
       slug: 'sewa-kebaya-wisuda-sukabumi',
@@ -170,6 +212,7 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
 
     <h2>Langkah 1: Ukur lingkar dada (LD) sendiri</h2>
     <p>Ukuran kebaya kami mengacu pada lingkar dada (LD). Siapkan meteran jahit, dan kalau bisa minta tolong orang lain supaya hasilnya lebih tepat. Panduan lengkap dengan gambar titik ukurnya ada di <a href="cara-mengukur-badan-sewa-kebaya.html">cara mengukur badan sendiri</a>.</p>
+    ${ilus('dada', 'Meteran melingkar di bagian dada paling penuh, lurus sampai ke punggung.')}
     <ol class="art-steps">
       <li><strong>Pakai dalaman yang akan dipakai di hari acara</strong>, atau kaus tipis yang pas badan. Jangan mengukur di atas baju tebal.</li>
       <li><strong>Lingkarkan meteran di bagian dada yang paling penuh</strong>, melewati ketiak dan punggung.</li>
@@ -261,6 +304,7 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
 
     <h2>1. Lingkar dada (LD): ukuran paling penting</h2>
     <p>Ukuran kebaya kami mengacu pada lingkar dada, jadi ukur bagian ini dengan teliti.</p>
+    ${ilus('dada', 'Meteran melingkar di bagian dada paling penuh, lurus sampai ke punggung.')}
     <ol class="art-steps">
       <li><strong>Berdiri tegak</strong> dengan tangan di samping badan.</li>
       <li><strong>Lingkarkan meteran di bagian dada yang paling penuh</strong>, melewati ketiak dan punggung.</li>
@@ -270,18 +314,24 @@ ${pkg.map(p => `      <li>${esc(p)}</li>`).join('\n')}
     </ol>
 
     <h2>2. Lingkar pinggang</h2>
+    ${ilus('pinggang', 'Meteran di bagian pinggang paling kecil, sedikit di atas pusar.')}
     <p>Ukur bagian pinggang yang paling kecil, biasanya sedikit di atas pusar. Cara mudah menemukannya: tekuk badan sedikit ke samping, lipatan yang muncul adalah garis pinggangmu. Jangan mengempiskan perut.</p>
 
     <h2>3. Lingkar pinggul</h2>
+    ${ilus('pinggul', 'Meteran di bagian pinggul dan bokong paling lebar, kaki rapat.')}
     <p>Berdiri dengan kaki rapat, lalu lingkarkan meteran di bagian pinggul dan bokong yang paling lebar. Cek di cermin dari samping supaya meteran tetap lurus.</p>
 
     <h2>4. Lingkar lengan atas</h2>
+    ${ilus('lengan', 'Meteran di bagian lengan atas paling besar, lengan lemas.')}
     <p>Biarkan lengan lemas di samping badan, lalu ukur bagian lengan atas yang paling besar, biasanya di tengah antara bahu dan siku. Ukuran ini membantu kalau kamu ragu lengan kebaya terlalu ketat.</p>
 
     <h2>5. Panjang lengan</h2>
+    ${ilus('panjang', 'Dari ujung bahu sampai pergelangan tangan.')}
     <p>Ukur dari ujung bahu, melewati siku yang sedikit ditekuk, sampai pergelangan tangan.</p>
 
     <h2>Kesalahan yang sering terjadi</h2>
+    ${banding([ILUS.benar, 'meteran lurus sejajar lantai, depan dan belakang sama tinggi.'], [ILUS.salah, 'meteran turun di depan dan naik di samping/punggung, angkanya jadi lebih besar.'])}
+    ${banding([jari(true), 'meteran menempel, satu jari masih bisa masuk.'], [jari(false), 'meteran terlalu kencang sampai menekan badan.'])}
     <ul>
       <li>Meteran <strong>miring</strong> di punggung, sehingga angkanya lebih besar dari aslinya.</li>
       <li>Meteran <strong>terlalu kencang atau terlalu longgar</strong>.</li>

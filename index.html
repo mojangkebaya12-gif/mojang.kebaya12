@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <!-- Link lama ke katalog (?series=, ?k=, #katalog, #koleksi) diteruskan ke katalog.html -->
-  <script>(function (l) { if (/[?&](k|series|warna|baru|urut)=/.test(l.search) || l.hash === '#katalog' || l.hash === '#koleksi') l.replace('katalog.html' + l.search); })(location);</script>
+  <!-- Link lama ke katalog (?series=, ?k=, #katalog, #koleksi) diteruskan ke katalog -->
+  <script>(function (l) { if (/[?&](k|series|warna|baru|urut)=/.test(l.search) || l.hash === '#katalog' || l.hash === '#koleksi') l.replace('katalog' + l.search); })(location);</script>
   <title>Mojang.Kebaya – Sewa Kebaya Full Payet Sukabumi, Kirim se-Pulau Jawa</title>
   <meta name="description" content="Sewa kebaya full payet Mojang.Kebaya Sukabumi: 15 pilihan warna mulai Rp300.000, free laundry & free resize. Ambil di Sukabumi atau kirim ke seluruh Pulau Jawa.">
   <link rel="canonical" href="https://www.mojangkebaya.id/">
@@ -134,7 +134,7 @@
     <div class="top-left">
       <button class="burger" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
       <nav class="nav" aria-label="Menu">
-        <a href="katalog.html">Koleksi</a>
+        <a href="katalog">Koleksi</a>
         <a href="#info-sewa" data-open="sewa">Cara sewa</a>
         <a href="#info-sewa" data-open="kirim">Kirim se-Jawa</a>
         <a class="js-maps" href="https://maps.app.goo.gl/3HWTA4Q6ufHqqMdx5" target="_blank" rel="noopener">Google Maps</a>
@@ -158,12 +158,12 @@
       <button class="drawer-x" type="button" data-close aria-label="Tutup menu">×</button>
     </div>
     <ul class="drawer-nav">
-      <li><a href="katalog.html?baru=1" data-close>Koleksi baru</a></li>
-      <li><a href="katalog.html" data-close>Semua kebaya</a></li>
+      <li><a href="katalog?baru=1" data-close>Koleksi baru</a></li>
+      <li><a href="katalog" data-close>Semua kebaya</a></li>
       <li><a href="#info-sewa" data-close data-open="sewa">Cara sewa</a></li>
       <li><a href="#info-sewa" data-close data-open="kirim">Kirim se-Pulau Jawa</a></li>
       <li><a href="#info-sewa" data-close data-open="faq">Tanya jawab</a></li>
-      <li><a href="panduan/index.html" data-close>Panduan</a></li>
+      <li><a href="panduan/" data-close>Panduan</a></li>
     </ul>
     <p class="label">Series</p>
     <ul class="drawer-series" id="drawerSeries"></ul>
@@ -180,13 +180,13 @@
        Desktop: berjajar, tanpa tulisan. HP/tablet: bisa digeser, tulisan tetap di atas foto. -->
   <section class="hero" aria-labelledby="heroTitle">
     <div class="hero-track" id="heroTrack" tabindex="0" aria-label="Foto kebaya, geser untuk melihat">
-      <a class="hero-half hero-side" href="katalog.html?warna=nude" aria-label="Lihat kebaya warna nude &amp; cream">
+      <a class="hero-half hero-side" href="katalog?warna=nude" aria-label="Lihat kebaya warna nude &amp; cream">
         <img src="image/editorial/manekin-geulis-creamy-nude-2.jpg" srcset="image/editorial/m/manekin-geulis-creamy-nude-2.jpg 600w, image/editorial/manekin-geulis-creamy-nude-2.jpg 800w" sizes="(min-width: 900px) 34vw, 100vw" alt="Kebaya Geulis Creamy Nude pada manekin" loading="lazy" decoding="async">
       </a>
-      <a class="hero-half hero-main" href="kebaya/geulis-burgundy.html" aria-label="Lihat kebaya Geulis Burgundy">
+      <a class="hero-half hero-main" href="kebaya/geulis-burgundy" aria-label="Lihat kebaya Geulis Burgundy">
         <img src="image/editorial/manekin-geulis-burgundy.jpg" srcset="image/editorial/m/manekin-geulis-burgundy.jpg 600w, image/editorial/manekin-geulis-burgundy.jpg 800w" sizes="(min-width: 900px) 34vw, 100vw" alt="Kebaya Geulis Burgundy pada manekin" fetchpriority="high">
       </a>
-      <a class="hero-half hero-side" href="kebaya/puspa-mahogany.html" aria-label="Lihat kebaya Puspa Mahogany">
+      <a class="hero-half hero-side" href="kebaya/puspa-mahogany" aria-label="Lihat kebaya Puspa Mahogany">
         <img src="image/editorial/manekin-puspa-mahogany.jpg" srcset="image/editorial/m/manekin-puspa-mahogany.jpg 600w, image/editorial/manekin-puspa-mahogany.jpg 800w" sizes="(min-width: 900px) 34vw, 100vw" alt="Kebaya Puspa Mahogany pada manekin" loading="lazy" decoding="async">
       </a>
     </div>
@@ -204,7 +204,7 @@
       <div class="sticky">
         <h2 class="ital">Hari yang hanya sekali</h2>
         <p>Mojang dalam bahasa Sunda berarti gadis. Kami menyewakan kebaya full payet untuk wisuda, lamaran dan hari istimewa Anda. Setiap paket sudah lengkap dengan rok songket, hijab dan veil, sudah dicuci, dan ukurannya disesuaikan gratis. Ambil di Sukabumi atau kami kirim ke seluruh Pulau Jawa.</p>
-        <a class="ulink" href="katalog.html">Lihat semua kebaya</a>
+        <a class="ulink" href="katalog">Lihat semua kebaya</a>
       </div>
     </div>
     <div class="story-photos">
@@ -215,11 +215,11 @@
 
   <!-- DUA SERIES -->
   <section class="duo" aria-label="Series pilihan">
-    <a class="duo-half" href="katalog.html?series=kinasih" data-go-series="kinasih">
+    <a class="duo-half" href="katalog?series=kinasih" data-go-series="kinasih">
       <img src="image/editorial/manekin-kinasih-ice-blue.jpg" srcset="image/editorial/m/manekin-kinasih-ice-blue.jpg 600w, image/editorial/manekin-kinasih-ice-blue.jpg 800w" sizes="(min-width: 900px) 50vw, 100vw" alt="Kebaya Kinasih Ice Blue pada manekin" loading="lazy">
       <span class="hero-cap"><em>Series Kinasih</em><u>Lihat series</u></span>
     </a>
-    <a class="duo-half" href="katalog.html?series=geulis" data-go-series="geulis">
+    <a class="duo-half" href="katalog?series=geulis" data-go-series="geulis">
       <img src="image/editorial/manekin-geulis-baby-pink-2.jpg" srcset="image/editorial/m/manekin-geulis-baby-pink-2.jpg 600w, image/editorial/manekin-geulis-baby-pink-2.jpg 800w" sizes="(min-width: 900px) 50vw, 100vw" alt="Kebaya Geulis Baby Pink pada manekin" loading="lazy">
       <span class="hero-cap"><em>Series Geulis</em><u>Lihat series</u></span>
     </a>
@@ -356,7 +356,7 @@
         <li><a href="#info-sewa" data-open="sewa">Cara sewa</a></li>
         <li><a href="#info-sewa" data-open="kirim">Kirim se-Pulau Jawa</a></li>
         <li><a href="#info-sewa" data-open="faq">Tanya jawab</a></li>
-        <li><a href="panduan/index.html">Panduan sewa</a></li>
+        <li><a href="panduan/">Panduan sewa</a></li>
         <li><a href="#syarat" id="footTerms">Syarat &amp; ketentuan</a></li>
       </ul>
     </div>
@@ -377,9 +377,9 @@
 <a class="fab js-wa" href="https://wa.me/628985555506" target="_blank" rel="noopener" aria-label="Chat WhatsApp"><svg width="22" height="22" aria-hidden="true"><use href="#i-wa"/></svg></a>
 
 <!-- Tombol melayang ke katalog (muncul setelah foto pembuka) -->
-<a class="float-cta hide" id="floatCta" href="katalog.html"><span class="float-txt">Lihat katalog</span><span class="float-ico" aria-hidden="true"><svg width="15" height="15"><use href="#i-chev"/></svg></span></a>
+<a class="float-cta hide" id="floatCta" href="katalog"><span class="float-txt">Lihat katalog</span><span class="float-ico" aria-hidden="true"><svg width="15" height="15"><use href="#i-chev"/></svg></span></a>
 
 <script src="assets/js/data.js?v=5cc88185"></script>
-<script src="assets/js/site.js?v=aa1b2e10"></script>
+<script src="assets/js/site.js?v=cc9fd4d2"></script>
 </body>
 </html>

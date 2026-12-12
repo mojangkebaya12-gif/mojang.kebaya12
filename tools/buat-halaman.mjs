@@ -30,11 +30,15 @@ import vm from 'node:vm';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { daftarArtikel } from './panduan.mjs';
+import { bersih } from './link-bersih.mjs';
 
 const SITE = 'https://www.mojangkebaya.id';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const wr = (f, txt) => { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), txt); };
+const wr = (f, txt) => {   // setiap halaman/sitemap/llms ditulis dengan link tanpa .html
+  fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, f), /\.(html|xml|txt)$/.test(f) ? bersih(txt, SITE) : txt);
+};
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const abs = p => `${SITE}/${p}`;
 

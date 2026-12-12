@@ -22,8 +22,8 @@ const grid = $('#grid');     // ada di katalog.html
 const sheet = $('#sheet');   // ada di katalog.html
 // halaman di subfolder (kebaya/…, 404) memberi tahu letak akar situs lewat <html data-root="../">
 const ROOT = document.documentElement.dataset.root || '';
-const KATALOG = ROOT + 'katalog.html';
-const pageUrl = key => new URL(`${ROOT}kebaya/${key}.html`, location.href).href;   // halaman khusus tiap kebaya
+const KATALOG = ROOT + 'katalog';
+const pageUrl = key => new URL(`${ROOT}kebaya/${key}`, location.href).href;   // halaman khusus tiap kebaya
 
 /* ── Statistik: catat klik penting (Vercel Analytics / Google Analytics bila terpasang) ── */
 function track(name, data) {

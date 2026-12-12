@@ -1,24 +1,9 @@
 {
+  "cleanUrls": true,
   "rewrites": [
     {
       "source": "/favicon.ico",
       "destination": "/image/logo/favicon-48.png"
-    },
-    {
-      "source": "/booking",
-      "destination": "/booking.html"
-    },
-    {
-      "source": "/katalog",
-      "destination": "/katalog.html"
-    },
-    {
-      "source": "/kebaya/:slug",
-      "destination": "/kebaya/:slug.html"
-    },
-    {
-      "source": "/panduan/:slug",
-      "destination": "/panduan/:slug.html"
     }
   ],
   "headers": [

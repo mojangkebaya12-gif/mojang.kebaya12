@@ -254,7 +254,7 @@ wr('panduan/index.html', page({
       <p>Harga, cara booking, ukuran, dan tips memilih kebaya untuk wisuda, lamaran dan hari istimewa.</p>
     </header>
     <ul class="pg-list">
-${ARTIKEL.map((a, n) => `      <li class="pg-card"><a href="${a.slug}.html">${imgTag(a.foto, a.fotoAlt, n ? ' loading="lazy"' : '').replace('sizes="(min-width: 760px) 720px, 100vw"', 'sizes="(min-width: 700px) 50vw, 100vw"')}<h2>${esc(a.judul)}</h2><p>${esc(a.ringkas)}</p></a></li>`).join('\n')}
+${ARTIKEL.map((a, n) => `      <li class="pg-card"><a href="../panduan/${a.slug}.html">${imgTag(a.foto, a.fotoAlt, n ? ' loading="lazy"' : '').replace('sizes="(min-width: 760px) 720px, 100vw"', 'sizes="(min-width: 700px) 50vw, 100vw"')}<h2>${esc(a.judul)}</h2><p>${esc(a.ringkas)}</p></a></li>`).join('\n')}
     </ul>
   </section>`,
 }));

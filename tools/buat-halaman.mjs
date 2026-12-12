@@ -31,7 +31,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { daftarArtikel } from './panduan.mjs';
 
-const SITE = 'https://mojangkebaya.vercel.app';
+const SITE = 'https://www.mojangkebaya.id';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const rd = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const wr = (f, txt) => { fs.mkdirSync(path.dirname(path.join(ROOT, f)), { recursive: true }); fs.writeFileSync(path.join(ROOT, f), txt); };

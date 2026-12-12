@@ -49,50 +49,50 @@ Mojang.Kebaya adalah usaha sewa kebaya di Kota Sukabumi dengan 15 pilihan kebaya
 
 Series terlengkap, dari baby pink dan butter yellow hingga burgundy. Ukuran: LD 94 max 98.
 
-- [Kebaya Geulis Burgundy](https://mojangkebaya.vercel.app/kebaya/geulis-burgundy.html): Rp 400.000 / 3 hari (baru)
-- [Kebaya Geulis Baby Pink](https://mojangkebaya.vercel.app/kebaya/geulis-baby-pink.html): Rp 390.000 / 3 hari
-- [Kebaya Geulis Rose Gold](https://mojangkebaya.vercel.app/kebaya/geulis-rose-gold.html): Rp 400.000 / 3 hari
-- [Kebaya Geulis Butter Yellow](https://mojangkebaya.vercel.app/kebaya/geulis-butter-yellow.html): Rp 390.000 / 3 hari
-- [Kebaya Geulis Creamy Nude](https://mojangkebaya.vercel.app/kebaya/geulis-creamy-nude.html): Rp 390.000 / 3 hari
+- [Kebaya Geulis Burgundy](https://www.mojangkebaya.id/kebaya/geulis-burgundy.html): Rp 400.000 / 3 hari (baru)
+- [Kebaya Geulis Baby Pink](https://www.mojangkebaya.id/kebaya/geulis-baby-pink.html): Rp 390.000 / 3 hari
+- [Kebaya Geulis Rose Gold](https://www.mojangkebaya.id/kebaya/geulis-rose-gold.html): Rp 400.000 / 3 hari
+- [Kebaya Geulis Butter Yellow](https://www.mojangkebaya.id/kebaya/geulis-butter-yellow.html): Rp 390.000 / 3 hari
+- [Kebaya Geulis Creamy Nude](https://www.mojangkebaya.id/kebaya/geulis-creamy-nude.html): Rp 390.000 / 3 hari
 
 ### Series Aruni
 
 Siluet klasik dengan payet rapat dan veil/ceruti lepas pasang. Ukuran: LD 98 max 105.
 
-- [Kebaya Aruni Blush Pink](https://mojangkebaya.vercel.app/kebaya/aruni-blush-pink.html): Rp 350.000 / 3 hari (baru)
-- [Kebaya Aruni Creamy Nude](https://mojangkebaya.vercel.app/kebaya/aruni-creamy-nude.html): Rp 350.000 / 3 hari
-- [Kebaya Aruni Navy](https://mojangkebaya.vercel.app/kebaya/aruni-navy.html): Rp 350.000 / 3 hari
-- [Kebaya Aruni Nude Pink](https://mojangkebaya.vercel.app/kebaya/aruni-nude-pink.html): Rp 350.000 / 3 hari
-- [Kebaya Aruni Emerald](https://mojangkebaya.vercel.app/kebaya/aruni-emerald.html): Rp 350.000 / 3 hari
+- [Kebaya Aruni Blush Pink](https://www.mojangkebaya.id/kebaya/aruni-blush-pink.html): Rp 350.000 / 3 hari (baru)
+- [Kebaya Aruni Creamy Nude](https://www.mojangkebaya.id/kebaya/aruni-creamy-nude.html): Rp 350.000 / 3 hari
+- [Kebaya Aruni Navy](https://www.mojangkebaya.id/kebaya/aruni-navy.html): Rp 350.000 / 3 hari
+- [Kebaya Aruni Nude Pink](https://www.mojangkebaya.id/kebaya/aruni-nude-pink.html): Rp 350.000 / 3 hari
+- [Kebaya Aruni Emerald](https://www.mojangkebaya.id/kebaya/aruni-emerald.html): Rp 350.000 / 3 hari
 
 ### Series Kinasih
 
 Palet kalem: grey, ice blue dan maroon. Cocok untuk wisuda dan lamaran. Ukuran: LD 98 max 105.
 
-- [Kebaya Kinasih Grey](https://mojangkebaya.vercel.app/kebaya/kinasih-grey.html): Rp 300.000 / 3 hari
-- [Kebaya Kinasih Ice Blue](https://mojangkebaya.vercel.app/kebaya/kinasih-ice-blue.html): Rp 350.000 / 3 hari
-- [Kebaya Kinasih Maroon](https://mojangkebaya.vercel.app/kebaya/kinasih-maroon.html): Rp 350.000 / 3 hari
+- [Kebaya Kinasih Grey](https://www.mojangkebaya.id/kebaya/kinasih-grey.html): Rp 300.000 / 3 hari
+- [Kebaya Kinasih Ice Blue](https://www.mojangkebaya.id/kebaya/kinasih-ice-blue.html): Rp 350.000 / 3 hari
+- [Kebaya Kinasih Maroon](https://www.mojangkebaya.id/kebaya/kinasih-maroon.html): Rp 350.000 / 3 hari
 
 ### Series Niskala
 
 Detail payet berlapis dalam warna ice blue yang lembut.
 
-- [Kebaya Niskala Ice Blue](https://mojangkebaya.vercel.app/kebaya/niskala-ice-blue.html): Rp 350.000 / 3 hari
+- [Kebaya Niskala Ice Blue](https://www.mojangkebaya.id/kebaya/niskala-ice-blue.html): Rp 350.000 / 3 hari
 
 ### Series Puspa
 
 Satu warna mahogany yang dalam dan berkarakter.
 
-- [Kebaya Puspa Mahogany](https://mojangkebaya.vercel.app/kebaya/puspa-mahogany.html): Rp 350.000 / 3 hari
+- [Kebaya Puspa Mahogany](https://www.mojangkebaya.id/kebaya/puspa-mahogany.html): Rp 350.000 / 3 hari
 
 ## Panduan
 
-- [Sewa Kebaya Wisuda di Sukabumi: Harga, Isi Paket & Cara Booking](https://mojangkebaya.vercel.app/panduan/sewa-kebaya-wisuda-sukabumi.html): Daftar harga sewa kebaya wisuda di Sukabumi (Rp300.000–Rp400.000 untuk 3 hari), isi paket, ukuran, cara booking dan pengiriman ke seluruh Pulau Jawa.
-- [Tips Memilih Warna Kebaya Wisuda yang Cocok untuk Kulit, Toga & Foto](https://mojangkebaya.vercel.app/panduan/tips-memilih-warna-kebaya-wisuda.html): Cara memilih warna kebaya wisuda: menyesuaikan warna kulit, toga dan selempang, suasana foto, serta acara setelah wisuda — lengkap dengan pilihan warna kebaya sewa di Sukabumi.
-- [Tips Memilih Kebaya Lamaran: Warna, Serasi dengan Pasangan & Persiapan](https://mojangkebaya.vercel.app/panduan/tips-memilih-kebaya-lamaran.html): Cara memilih kebaya lamaran yang anggun: warna lembut atau elegan, menyerasikan dengan pasangan dan dekorasi, ukuran, serta kapan sebaiknya booking. Sewa kebaya lamaran di Sukabumi mulai Rp300.000.
+- [Sewa Kebaya Wisuda di Sukabumi: Harga, Isi Paket & Cara Booking](https://www.mojangkebaya.id/panduan/sewa-kebaya-wisuda-sukabumi.html): Daftar harga sewa kebaya wisuda di Sukabumi (Rp300.000–Rp400.000 untuk 3 hari), isi paket, ukuran, cara booking dan pengiriman ke seluruh Pulau Jawa.
+- [Tips Memilih Warna Kebaya Wisuda yang Cocok untuk Kulit, Toga & Foto](https://www.mojangkebaya.id/panduan/tips-memilih-warna-kebaya-wisuda.html): Cara memilih warna kebaya wisuda: menyesuaikan warna kulit, toga dan selempang, suasana foto, serta acara setelah wisuda — lengkap dengan pilihan warna kebaya sewa di Sukabumi.
+- [Tips Memilih Kebaya Lamaran: Warna, Serasi dengan Pasangan & Persiapan](https://www.mojangkebaya.id/panduan/tips-memilih-kebaya-lamaran.html): Cara memilih kebaya lamaran yang anggun: warna lembut atau elegan, menyerasikan dengan pasangan dan dekorasi, ukuran, serta kapan sebaiknya booking. Sewa kebaya lamaran di Sukabumi mulai Rp300.000.
 
 ## Halaman lain
 
-- [Beranda](https://mojangkebaya.vercel.app/): info sewa, cara sewa, pengiriman dan tanya jawab
-- [Katalog](https://mojangkebaya.vercel.app/katalog.html): semua kebaya dengan filter series, warna dan harga
-- [Booking](https://mojangkebaya.vercel.app/booking.html): form booking online
+- [Beranda](https://www.mojangkebaya.id/): info sewa, cara sewa, pengiriman dan tanya jawab
+- [Katalog](https://www.mojangkebaya.id/katalog.html): semua kebaya dengan filter series, warna dan harga
+- [Booking](https://www.mojangkebaya.id/booking.html): form booking online

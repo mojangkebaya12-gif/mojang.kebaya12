@@ -1,7 +1,7 @@
 # Mojang.Kebaya — panduan website
 
 Website statis (HTML + CSS + JavaScript, tanpa build). Setiap push ke branch
-`main` di GitHub otomatis tayang di https://mojangkebaya.vercel.app lewat Vercel.
+`main` di GitHub otomatis tayang di https://www.mojangkebaya.id lewat Vercel.
 
 ## Isi folder
 | File / folder | Fungsi |
@@ -48,7 +48,7 @@ proyek → **Analytics** → **Enable**. Klik WhatsApp & booking dicatat sebagai
 (event khusus butuh paket Vercel Pro; jumlah pengunjung tetap tercatat di paket gratis).
 
 ## Form booking + lokasi HP (`booking.html`)
-Bagikan **https://mojangkebaya.vercel.app/booking.html** ke penyewa, **menggantikan link Google Form**
+Bagikan **https://www.mojangkebaya.id/booking.html** ke penyewa, **menggantikan link Google Form**
 booking yang lama (di balasan WhatsApp, bio Instagram, dll.).
 
 1. Penyewa memilih **Ambil di Sukabumi** atau **Dikirim ke luar kota**, lalu mengisi nama (sesuai KTP)
@@ -102,5 +102,5 @@ booking yang lama (di balasan WhatsApp, bio Instagram, dll.).
 
 ## Domain sendiri
 Jika nanti memakai domain sendiri (mis. mojangkebaya.com), tambahkan di Vercel →
-Settings → Domains, lalu ganti alamat `mojangkebaya.vercel.app` di `index.html`,
+Settings → Domains, lalu ganti alamat `www.mojangkebaya.id` di `index.html`,
 `katalog.html` dan `tools/buat-halaman.mjs` (konstanta `SITE`), dan jalankan pembuat halaman lagi.

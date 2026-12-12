@@ -380,7 +380,7 @@ ${ARTIKEL.map(a => `- [${strip(a.judul)}](${abs(`panduan/${a.slug}.html`)}): ${s
 wr('llms.txt', llms);
 
 /* ── 4. Daftar statis di katalog.html (Google & tanpa JavaScript) ── */
-const grid = ITEMS.map(i => `      <li class="card"><a class="card-btn" href="kebaya/${i.key}.html"><span class="card-img"><img class="main" src="${i.thumb}" alt="Kebaya ${esc(i.name)}" loading="lazy"></span><span class="card-row"><span class="card-name">${esc(i.name)}</span><span class="card-price">${i.priceTxt}</span></span></a></li>`).join('\n');
+const grid = ITEMS.map(i => `      <li class="card"><a class="card-btn" href="kebaya/${i.key}.html"><span class="card-img"><img class="main" src="${i.thumb}" alt="Kebaya ${esc(i.name)}" loading="lazy"></span><span class="card-info"><span class="card-ser">${esc(i.series)}</span><span class="card-name">${esc(i.color)}</span><span class="card-row"><span class="card-sub">Sewa 3 hari</span><span class="card-price">${i.priceTxt}</span></span></span></a></li>`).join('\n');
 const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: 'Katalog sewa kebaya Mojang.Kebaya',
   itemListElement: ITEMS.map((i, n) => ({ '@type': 'ListItem', position: n + 1, name: `Kebaya ${i.name}`, url: abs(`kebaya/${i.key}.html`) })) };
 let kat = katalog

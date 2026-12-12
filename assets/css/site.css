@@ -164,26 +164,24 @@ figure { margin: 0; }
 
 /* ── Kartu produk ── */
 .card-btn { display: block; width: 100%; padding: 0; border: 0; background: none; text-align: left; color: var(--tx); }
-.card-img { position: relative; display: block; aspect-ratio: 3 / 4; overflow: hidden; background: var(--prod); }
+.card-img { position: relative; display: block; aspect-ratio: 2 / 3; overflow: hidden; border-radius: 16px; background: #F4F3F1; isolation: isolate; }
 .card-img .main { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .5s var(--ease), transform 1.2s var(--ease); }
 .card-img .alt { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ease); }
 @media (hover: hover) {
   .card-btn:hover .card-img .alt { opacity: 1; }
 }
-.card-flag { position: absolute; top: 10px; left: 10px; z-index: 2; padding: 3px 8px; background: rgba(255,255,255,.88); font-size: 12px; color: var(--tx); }
+.card-flag { position: absolute; top: 12px; left: 12px; z-index: 2; padding: 4px 10px; border-radius: 999px; background: rgba(255,255,255,.94); font-size: 12px; color: var(--tx); box-shadow: 0 1px 4px rgba(0,0,0,.06); }
 .card-flag.deal { color: var(--wine); }
 .card-flag.ok { color: var(--wa); }
 .card-flag.off { color: var(--tx-2); }
 .card-off .card-img img { opacity: .45; filter: grayscale(.5); }
 .card-off .card-name, .card-off .card-price { color: var(--tx-2); }
-.card-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 10px; font-size: 13px; }
-.card-name { min-width: 0; }
-.card-price { white-space: nowrap; }
-.card-row.sub { padding-top: 2px; color: var(--tx-2); font-size: 12px; }
-.card-dots { display: flex; gap: 5px; }
-.card-dots i { width: 8px; height: 8px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.15); }
-.card-dots i.on { box-shadow: 0 0 0 1px #fff, 0 0 0 2px var(--tx); }
-.card-mat { display: block; padding-top: 2px; font-size: 12px; color: var(--tx-3); }
+.card-info { display: block; padding: 12px 6px 0; font-size: 14px; line-height: 1.45; }
+.card-ser, .card-name { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.card-ser { color: var(--tx); }
+.card-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding-top: 8px; font-size: 13px; }
+.card-sub { color: var(--tx-2); }
+.card-price { white-space: nowrap; color: var(--tx); }
 
 /* ── Dua series ── */
 .duo { display: grid; grid-template-columns: 1fr; }
@@ -192,10 +190,11 @@ figure { margin: 0; }
 
 /* ── Semua kebaya ── */
 .catalog { padding: 96px 0 40px; }
-.catalog-head { padding: 0 var(--gut) 24px; }
+.catalog-head { padding: 0 var(--gut) 20px; text-align: center; }
+.catalog-head .ital { font-size: clamp(30px, 3.4vw, 44px); font-style: normal; color: var(--wine); }
 .catalog-head .small { margin: 6px 0 0; }
 /* cari kebaya kosong di tanggal acara */
-.tgl-bar { margin: 0 var(--gut) 24px; }
+.tgl-bar { display: flex; flex-direction: column; align-items: center; margin: 0 var(--gut) 24px; text-align: center; }
 .tgl-pilih { display: flex; align-items: center; gap: 14px; width: 100%; max-width: 520px; min-height: 60px; padding: 10px 16px; border: 1px solid var(--tx); background: #fff; text-align: left; color: var(--tx); }
 .tgl-pilih.on { border-color: var(--wine); color: var(--wine); }
 .tgl-teks { flex: 1; min-width: 0; }
@@ -269,14 +268,15 @@ figure { margin: 0; }
 .filters-in { display: grid; gap: 8px; padding: 10px var(--gut); }
 @media (min-width: 900px) { .filters-in { grid-template-columns: 1fr auto; align-items: center; } }
 .filters-right { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-width: 0; }
-.chips, .swatches { display: flex; gap: 18px; overflow-x: auto; scrollbar-width: none; }
+.chips, .swatches { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
 .swatches { gap: 4px; }
 .chips::-webkit-scrollbar, .swatches::-webkit-scrollbar { display: none; }
 .swatches { gap: 8px; }
-.chip { flex: none; min-height: 32px; padding: 0; border: 0; border-bottom: 1px solid transparent; background: none; color: var(--tx-2); font-size: 13px; transition: color .3s, border-color .3s; }
-.chip:hover { color: var(--tx); }
+.chip { flex: none; min-height: 34px; padding: 0 14px; border: 1px solid var(--line); border-radius: 999px; background: #fff; color: var(--tx); font-size: 13px; transition: color .3s, border-color .3s, background-color .3s; }
+.chip:hover { border-color: var(--tx); }
 .chip small { margin-left: 3px; font-size: 12px; color: var(--tx-3); vertical-align: super; }
-.chip[aria-pressed="true"] { color: var(--tx); border-bottom-color: var(--tx); }
+.chip[aria-pressed="true"] { border-color: var(--wine); background: var(--wine); color: #fff; }
+.chip[aria-pressed="true"] small { color: rgba(255,255,255,.75); }
 .sw { flex: none; display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 0; border-radius: 50%; background: none; font-size: 0; }
 .sw i { width: 18px; height: 18px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0,0,0,.12); transition: box-shadow .3s; }
 .sw:hover i { box-shadow: inset 0 0 0 1px rgba(0,0,0,.12), 0 0 0 1px #fff, 0 0 0 2px var(--tx-3); }
@@ -284,10 +284,10 @@ figure { margin: 0; }
 .sort select { appearance: none; -webkit-appearance: none; min-height: 32px; padding: 0 18px 0 0; border: 0; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='9' height='6'%3E%3Cpath d='M1 1l3.5 3.5L8 1' fill='none' stroke='%231C1C1C' stroke-width='1.1'/%3E%3C/svg%3E") no-repeat right center; font-size: 13px; color: var(--tx); }
 .result { margin: 16px var(--gut); font-size: 12px; color: var(--tx-2); }
 .result b { font-weight: 400; color: var(--tx); }
-.grid { list-style: none; margin: 0 0 40px; padding: 0 var(--gut); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 32px 8px; }
-@media (min-width: 700px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px 12px; } }
-@media (min-width: 1100px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-@media (max-width: 420px) { .card-row { flex-direction: column; gap: 0; } .card-row.sub .card-dots { margin-top: 4px; } }
+.grid { list-style: none; margin: 0 0 40px; padding: 0 var(--gut); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 10px; }
+@media (min-width: 700px) { .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px 16px; } }
+@media (min-width: 1000px) { .grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 48px 18px; } }
+@media (max-width: 360px) { .card-row { flex-direction: column; gap: 0; } }
 .empty { padding: 40px var(--gut) 80px; text-align: center; color: var(--tx-2); }
 
 /* ── Booking cepat ── */

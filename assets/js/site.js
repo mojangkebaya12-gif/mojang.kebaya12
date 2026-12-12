@@ -132,7 +132,6 @@ function lokasiForm(statusEl, teks = {}) {
 
 /* ── Kartu produk: foto asli kebaya, berganti ke foto customer saat disentuh ── */
 function cardHTML(i, eager) {
-  const sibs = ITEMS.filter(x => x.s === i.s);
   const av = avail ? avail[i.key] : undefined;
   const alt = i.cust[0] || (i.photos[1] ? i.photos[1].replace('image/kebaya/', 'image/kebaya/thumb/') : '');
   return `<li class="card${av === false ? ' card-off' : ''}">
@@ -143,9 +142,11 @@ function cardHTML(i, eager) {
         ${av === true ? '<span class="card-flag ok">✓ Tersedia</span>' : av === false ? '<span class="card-flag off">Sudah dipesan</span>'
           : i.isNew ? '<span class="card-flag">Baru</span>' : i.price === minPrice ? '<span class="card-flag deal">Harga terbaik</span>' : ''}
       </span>
-      <span class="card-row"><span class="card-name">${esc(i.name)}</span><span class="card-price">${i.priceTxt}</span></span>
-      <span class="card-row sub"><span>${i.ld ? esc(i.ld) : 'Tanya ukuran LD'}</span><span class="card-dots">${sibs.map(x => `<i class="${x.key === i.key ? 'on' : ''}" style="background:${x.hex}"></i>`).join('')}</span></span>
-      <span class="card-mat">Full payet · sewa 3 hari</span>
+      <span class="card-info">
+        <span class="card-ser">${esc(i.series)}</span>
+        <span class="card-name">${esc(i.color)}</span>
+        <span class="card-row"><span class="card-sub">Sewa 3 hari</span><span class="card-price">${i.priceTxt}</span></span>
+      </span>
     </button>
   </li>`;
 }

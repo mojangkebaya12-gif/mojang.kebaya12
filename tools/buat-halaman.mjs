@@ -344,7 +344,7 @@ Mojang.Kebaya adalah usaha sewa kebaya di Kota Sukabumi dengan ${ITEMS.length} p
 ## Info toko
 
 - Alamat: ${ad.streetAddress}, ${ad.addressLocality}, ${ad.addressRegion} ${ad.postalCode} (Google Maps: ${KONTAK.maps})
-- Jam buka: kunjungan & fitting dengan janji temu (by appointment) lewat WhatsApp
+- Jam buka: buka 24 jam; kunjungan & fitting dengan janji temu lewat WhatsApp
 - WhatsApp: ${KONTAK.waTxt} (https://wa.me/${KONTAK.wa})
 - Instagram: https://instagram.com/${KONTAK.ig}
 - TikTok: https://www.tiktok.com/@${KONTAK.tiktok}

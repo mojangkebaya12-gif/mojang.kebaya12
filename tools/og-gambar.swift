@@ -7,8 +7,8 @@
 //   samping : logo besar di kiri, judul dua baris di kanan
 //   palet   : logo kecil di atas judul (kiri), 15 contoh warna kebaya (per series) di kanan
 //   form    : logo kecil di atas judul (kiri), sketsa form bergaris emas di kanan
-//   undangan: semua di tengah seperti kartu undangan: logo di atas, judul miring satu baris,
-//             MOJANG.KEBAYA di antara dua garis, keterangan  ← DIPAKAI SEKARANG
+//   undangan: semua di tengah seperti kartu undangan: logo di atas, MOJANG.KEBAYA tepat di bawah logo,
+//             judul miring satu baris, garis emas, keterangan  ← DIPAKAI SEKARANG
 //
 // Buat ulang (mis. jumlah kebaya, warna atau harga berubah), dari folder proyek:
 //   swift tools/og-gambar.swift undangan image/og/booking.jpg "Form" "Booking" "Sewa kebaya · Sukabumi & se-Pulau Jawa"
@@ -90,18 +90,19 @@ if mode == "palet" || mode == "form" {
 }
 if mode == "undangan" {
   for y in [CGFloat(35), H - 35] { diamond(W / 2, y, 9) }
-  let lw: CGFloat = 150
-  c.draw(logo, in: R(W / 2 - lw / 2, 78, lw, lw * ratio))
+  // logo, langsung di bawahnya MOJANG.KEBAYA (seperti logo bertumpuk), lalu judul, garis, keterangan
+  let lw: CGFloat = 136
+  c.draw(logo, in: R(W / 2 - lw / 2, 62, lw, lw * ratio))
+  let (_, mw) = line(EYEBROW, "HoeflerText-Regular", 26, GOLD, 9)
+  text(EYEBROW, x: W / 2 - mw / 2, baseline: 262, font: "HoeflerText-Regular", size: 26, color: GOLD, kern: 9)
   let t = "\(T1) \(T2)"
-  var size: CGFloat = 118
+  var size: CGFloat = 112
   while line(t, "HoeflerText-Italic", size, IVORY, 0).1 > 1000 { size -= 1 }
   let (_, tw) = line(t, "HoeflerText-Italic", size, IVORY, 0)
   text(t, x: W / 2 - tw / 2, baseline: 392, font: "HoeflerText-Italic", size: size, color: IVORY)
-  let (_, mw) = line(EYEBROW, "HoeflerText-Regular", 27, GOLD, 9)
-  text(EYEBROW, x: W / 2 - mw / 2, baseline: 460, font: "HoeflerText-Regular", size: 27, color: GOLD, kern: 9)
-  c.setFillColor(GOLD); c.fill(R(W / 2 - mw / 2 - 86, 450, 64, 1.4)); c.fill(R(W / 2 + mw / 2 + 22, 450, 64, 1.4))
+  c.setFillColor(GOLD); c.fill(R(W / 2 - 40, 440, 80, 1.4))
   let (_, sw) = line(SUB, "AvenirNext-Regular", 25, IVORY, 0.6)
-  text(SUB, x: W / 2 - sw / 2, baseline: 520, font: "AvenirNext-Regular", size: 25, color: hex(0xFBEFD3, 0.82), kern: 0.6)
+  text(SUB, x: W / 2 - sw / 2, baseline: 500, font: "AvenirNext-Regular", size: 25, color: hex(0xFBEFD3, 0.82), kern: 0.6)
 } else if mode == "form" {
   // sketsa form bergaris emas: dua kolom isian, pilihan Sukabumi / Luar kota, tombol lanjut
   let fx: CGFloat = 640, fw: CGFloat = 458

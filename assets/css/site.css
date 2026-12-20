@@ -703,17 +703,6 @@ img { transition: opacity .6s var(--ease); }
 .gr-card.open blockquote { display: block; }
 .gr-more { margin: 10px 0 0; padding: 0; border: 0; background: none; color: var(--tx-2); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 
-/* ── Instagram: panel krem, foto koleksi digeser, tombol gelap ── */
-.ig { padding: 56px 0 40px; background: #F2EBE6; text-align: center; }
-.ig-title { margin: 0; padding: 0 var(--gut); font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 3.6vw, 54px); line-height: 1.1; letter-spacing: -.01em; text-transform: uppercase; }
-.ig-lead { max-width: 420px; margin: 10px auto 28px; padding: 0 var(--gut); font-size: 14px; line-height: 1.45; }
-.ig-track { display: flex; gap: 12px; margin: 0; padding: 0 var(--gut); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); scrollbar-width: none; text-align: left; }
-.ig-track::-webkit-scrollbar { display: none; }
-.ig-track li { flex: 0 0 64%; scroll-snap-align: start; }
-.ig-track img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
-.ig-btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; margin-top: 28px; padding: 0 28px; background: var(--wine); color: #fff; font-size: 12px; font-weight: 500; text-transform: uppercase; transition: opacity .3s; }
-.ig-btn:hover { opacity: .85; }
-@media (min-width: 900px) { .ig { padding: 96px 0 72px; } .ig-track { gap: 16px; } .ig-track li { flex-basis: calc((100% - 64px) / 4.5); } }
 
 
 /* ── Footer: tagline + ikon sosial bulat hitam ── */

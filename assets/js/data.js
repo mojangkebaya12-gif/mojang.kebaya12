@@ -79,7 +79,7 @@ const KEBAYA = [
   ['geulis',  'Creamy Nude',   390, '#E6D2BC', 'nude',   { extra: 1 }],
 ];
 
-/* ── PALING LARIS BULAN INI (beranda) ──────────
+/* ── FAVORIT MOJANG BULAN INI (beranda) ──────────
    Ganti tiap bulan dari Sheet booking → "Kebaya terpopuler bulan ini".
    Tulis nama series + warna persis seperti di atas, urut dari yang terlaris.
    Kosongkan [] untuk menampilkan semua kebaya. */

@@ -751,6 +751,18 @@ document.addEventListener('click', e => {
   track('Klik WhatsApp', { tombol: a.dataset.where || (a.classList.contains('fab') ? 'tombol melayang' : 'link'), halaman: location.pathname });
 });
 
+/* ── Katalog geser di beranda: semua kebaya (yang "Baru" paling depan), klik → halaman kebaya ── */
+const bestBox = $('#bestTrack');
+if (bestBox) {
+  bestBox.innerHTML = ITEMS.map(i => `<li><a class="best-card" href="kebaya/${i.key}">
+    <img src="${i.thumb}" alt="Kebaya ${esc(i.name)}" loading="lazy" decoding="async">
+    <span class="best-ser">Series ${esc(i.series)}${i.isNew ? ' · Baru' : ''}</span>
+    <span class="best-name">${esc(i.name)}</span>
+    <span class="best-price">${i.priceTxt}</span>
+  </a></li>`).join('');
+  $('.best').hidden = false;
+}
+
 /* ── Ulasan customer (isi di data.js → ULASAN; bagian ini tersembunyi selama masih kosong) ── */
 const reviewsBox = $('#reviews');
 if (reviewsBox && ULASAN.length) {

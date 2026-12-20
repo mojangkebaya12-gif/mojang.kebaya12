@@ -761,6 +761,22 @@ if (bestBox) {
     <span class="best-price">${i.priceTxt}</span>
   </a></li>`).join('');
   $('.best').hidden = false;
+  // garis posisi (bagian gelap = yang sedang terlihat) + panah geser
+  const bar = $('#bestBar'), arrows = document.querySelectorAll('.best-arrow');
+  const posisi = () => {
+    const { scrollLeft: x, scrollWidth: w, clientWidth: c } = bestBox;
+    bar.style.width = (c / w * 100) + '%';
+    bar.style.marginLeft = (x / w * 100) + '%';
+    arrows[0].disabled = x < 4;
+    arrows[1].disabled = x + c > w - 4;
+  };
+  bestBox.addEventListener('scroll', posisi, { passive: true });
+  addEventListener('resize', posisi);
+  posisi();
+  arrows.forEach(b => b.addEventListener('click', () => {
+    const langkah = bestBox.querySelector('li').offsetWidth + 16; // satu kartu
+    bestBox.scrollBy({ left: (b.dataset.dir === 'prev' ? -1 : 1) * langkah * (innerWidth >= 900 ? 2 : 1), behavior: 'smooth' });
+  }));
 }
 
 /* ── Ulasan customer (isi di data.js → ULASAN; bagian ini tersembunyi selama masih kosong) ── */

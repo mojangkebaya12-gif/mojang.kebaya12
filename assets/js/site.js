@@ -795,6 +795,13 @@ if (reviewsBox && ULASAN.length) {
     $('#grScore').textContent = ULASAN_GOOGLE.nilai;
     $('#grCount').textContent = `${ULASAN_GOOGLE.jumlah} ulasan di`;
   }
+  // ulasan panjang dipotong; tombol "Selengkapnya" membukanya (dicek setelah bagian ini tampil)
+  setTimeout(() => reviewsBox.querySelectorAll('.gr-card').forEach(c => {
+    const q = c.querySelector('blockquote');
+    if (q.scrollHeight <= q.clientHeight + 2) return;
+    c.insertAdjacentHTML('beforeend', '<button class="gr-more" type="button">Selengkapnya</button>');
+    c.lastChild.addEventListener('click', e => { e.target.textContent = c.classList.toggle('open') ? 'Tutup' : 'Selengkapnya'; });
+  }), 0);
   // panah geser (desktop); di HP cukup digeser dengan jari
   document.querySelectorAll('.gr-arrow').forEach(b => b.addEventListener('click', () => {
     reviewsBox.scrollBy({ left: (b.dataset.dir === 'prev' ? -1 : 1) * reviewsBox.clientWidth * 0.8, behavior: 'smooth' });

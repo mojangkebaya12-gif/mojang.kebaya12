@@ -690,3 +690,62 @@ img { transition: opacity .6s var(--ease); }
   .gr-track { order: -1; flex: 0 0 100%; }
   .gr-arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #E9E9EC; color: var(--tx); }
 }
+
+/* ── Ulasan: teks panjang dipotong 6 baris + tombol "Selengkapnya" ── */
+.gr-card blockquote { display: -webkit-box; -webkit-line-clamp: 6; -webkit-box-orient: vertical; overflow: hidden; }
+.gr-card.open blockquote { display: block; }
+.gr-more { margin: 10px 0 0; padding: 0; border: 0; background: none; color: var(--tx-2); font-size: 13px; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* ── Instagram: panel krem, foto koleksi digeser, tombol gelap ── */
+.ig { padding: 56px 0 40px; background: #F2EBE6; text-align: center; }
+.ig-title { margin: 0; padding: 0 var(--gut); font-family: var(--serif); font-weight: 300; font-size: clamp(32px, 3.6vw, 54px); line-height: 1.1; letter-spacing: -.01em; text-transform: uppercase; }
+.ig-lead { max-width: 420px; margin: 10px auto 28px; padding: 0 var(--gut); font-size: 14px; line-height: 1.45; }
+.ig-track { display: flex; gap: 12px; margin: 0; padding: 0 var(--gut); list-style: none; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding: 0 var(--gut); scrollbar-width: none; text-align: left; }
+.ig-track::-webkit-scrollbar { display: none; }
+.ig-track li { flex: 0 0 64%; scroll-snap-align: start; }
+.ig-track img { display: block; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+.ig-btn { display: inline-flex; align-items: center; justify-content: center; height: 40px; margin-top: 28px; padding: 0 28px; background: var(--wine); color: #fff; font-size: 12px; font-weight: 500; text-transform: uppercase; transition: opacity .3s; }
+.ig-btn:hover { opacity: .85; }
+@media (min-width: 900px) { .ig { padding: 96px 0 72px; } .ig-track { gap: 16px; } .ig-track li { flex-basis: calc((100% - 64px) / 4.5); } }
+
+/* ── Pita tulisan berjalan (berhenti jika pengguna memilih kurangi gerakan) ── */
+.marquee { overflow: hidden; border-top: 1px solid var(--tx); border-bottom: 1px solid var(--tx); padding: 12px 0; }
+.marquee-in { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+.marquee span { white-space: nowrap; font-size: 14px; font-weight: 500; text-transform: uppercase; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .marquee-in { animation: none; } }
+
+/* ── Footer: tagline + ikon sosial bulat hitam ── */
+.foot-tag { max-width: 360px; margin: 10px 0 14px !important; line-height: 1.5; }
+.foot .foot-soc { display: flex; gap: 10px; margin-bottom: 18px; }
+.foot-soc a { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; background: var(--tx); color: #fff; transition: opacity .3s; }
+.foot-soc a:hover { opacity: .8; }
+
+/* ── HP: sisa detail gaya clairamor.com ── */
+@media (max-width: 899px) {
+  :root { --bar: 44px; }
+  /* pita atas gelap, huruf kapital, boleh dua baris */
+  .topbar { padding: 4px var(--gut); background: var(--wine); color: #fff; font-size: 12px; line-height: 1.4; text-transform: uppercase; white-space: normal; }
+  /* ikon menu tiga garis */
+  .burger { gap: 12px; }
+  .burger span:first-child { box-shadow: 0 6.5px 0 currentColor; transition: transform .2s, box-shadow .2s; }
+  .burger[aria-expanded="true"] span:first-child { box-shadow: none; transform: translateY(6.5px) rotate(45deg); }
+  .burger[aria-expanded="true"] span:last-child { transform: translateY(-6.5px) rotate(-45deg); }
+  /* judul tipis seperti referensi */
+  .hero-title, .best-title, .story-title, .how-title, .gr-title, .duo .hero-cap em { font-weight: 300; }
+  /* kotak ringkasan ulasan: tombol "Tulis ulasan" selebar kotak */
+  .gr-head { flex-wrap: wrap; }
+  .gr-btn { flex: 1 0 100%; margin: 6px 0 0; padding: 11px 16px; text-align: center; font-size: 14px; }
+  /* booking cepat: kotak isian bergaris + tombol gelap persegi */
+  .quick-field { border: 1px solid var(--tx); }
+  .quick-field input { padding: 0 14px; min-height: 52px; }
+  .quick-field button { width: 52px; height: 52px; background: var(--wine); color: #fff; }
+  /* footer: logo besar di kiri, judul kolom huruf serif, tanpa tulisan raksasa */
+  .foot { color: var(--tx); font-size: 14px; }
+  .foot-in > div:first-child { grid-column: 1 / -1; }
+  .foot-in > div:first-child > .caps { font-family: var(--serif); font-size: 30px; letter-spacing: .04em; text-transform: uppercase; }
+  .foot .caps { font-family: var(--serif); font-size: 19px; letter-spacing: 0; text-transform: none; margin-bottom: 10px; }
+  .foot-list { gap: 8px; }
+  .foot-logo { display: none; }
+  .copy { text-align: center; }
+}

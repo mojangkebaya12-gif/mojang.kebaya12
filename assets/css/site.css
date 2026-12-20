@@ -145,11 +145,44 @@ figure { margin: 0; }
 .story { display: grid; grid-template-columns: 1fr; gap: 40px; padding: 72px var(--gut); }
 .story-text p { max-width: 520px; margin: 14px 0 18px; }
 .story-text .links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
-.reviews { display: grid; gap: 14px; max-width: 520px; margin: 0 0 22px; }
-.review { margin: 0; padding: 16px 18px; background: var(--film); }
-.review-stars { margin: 0 0 6px; color: var(--tx); font-size: 13px; letter-spacing: .1em; }
-.review blockquote { margin: 0 0 8px; font-family: var(--serif); font-style: italic; font-size: 19px; line-height: 1.35; }
-.review figcaption { font-size: 12px; color: var(--tx-2); }
+/* ── Ulasan Google ── */
+.gr { padding: 72px var(--gut); border-top: 1px solid var(--line); }
+.gr-title { margin: 0 0 36px; text-align: center; font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4vw, 52px); line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
+.gr-head { display: flex; align-items: center; gap: 14px; padding: 18px 20px; margin: 0 0 16px; border-radius: 18px; background: #F3F3F6; }
+.gr-head img { width: 48px; height: 48px; border-radius: 50%; flex: none; }
+.gr-head p { margin: 0; line-height: 1.35; }
+.gr-name { font-size: 14px; }
+.gr-rate { font-size: 18px; font-weight: 500; color: #E7A100; }
+.gr-src { font-size: 13px; color: var(--tx-2); }
+.gr-google { font-weight: 500; font-size: 15px; }
+.gr-google i { font-style: normal; }
+.gr-google i:nth-child(1), .gr-google i:nth-child(4) { color: #4285F4; }
+.gr-google i:nth-child(2), .gr-google i:nth-child(6) { color: #EA4335; }
+.gr-google i:nth-child(3) { color: #FBBC05; }
+.gr-google i:nth-child(5) { color: #34A853; }
+.gr-btn { margin-left: auto; padding: 10px 16px; border-radius: 10px; background: #fff; font-size: 13px; white-space: nowrap; box-shadow: 0 1px 2px rgba(0,0,0,.06); transition: opacity .3s; }
+.gr-btn:hover { opacity: .7; }
+.gr-stars { color: #FBBC05; letter-spacing: .08em; }
+.gr-wrap { position: relative; }
+.gr-track { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; outline: none; }
+.gr-track::-webkit-scrollbar { display: none; }
+.gr-card { flex: 0 0 min(86%, 340px); scroll-snap-align: start; margin: 0; padding: 22px; border-radius: 18px; background: #F3F3F6; }
+.gr-who { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.gr-who b { display: block; font-weight: 500; font-size: 14px; }
+.gr-who small { font-size: 13px; color: var(--tx-2); }
+.gr-who .gr-g { margin-left: auto; flex: none; align-self: flex-start; }
+.gr-ava { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; flex: none; color: #fff; font-size: 17px; }
+.gr-card .gr-stars { display: block; margin: 0 0 10px; font-size: 17px; }
+.gr-card blockquote { margin: 0; font-size: 14px; line-height: 1.6; }
+.gr-arrow { display: none; }
+.gr-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 20px; margin: 28px 0 0; }
+@media (min-width: 900px) {
+  .gr { padding: 110px var(--gut); }
+  .gr-card { flex-basis: calc((100% - 48px) / 4); }
+  .gr-arrow { position: absolute; top: 50%; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; margin-top: -22px; border: 1px solid var(--line); border-radius: 50%; background: #fff; color: var(--tx); cursor: pointer; }
+  .gr-arrow[data-dir="prev"] { left: -18px; }
+  .gr-arrow[data-dir="next"] { right: -18px; }
+}
 .story-photos { display: grid; gap: 24px; }
 .polaroid { background: var(--film); padding: 6% 6% 16%; }
 .polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
@@ -158,8 +191,6 @@ figure { margin: 0; }
   .story-text { height: 100%; }
   .sticky { position: sticky; top: calc(var(--top-h) + 40vh); }
   .story-photos { padding: 0 6% 0 10%; gap: 32px; }
-  .story-rev .story-photos { padding: 0 10% 0 6%; }
-  .story-rev .story-text { padding-left: 10%; }
 }
 
 /* ── Kartu produk ── */

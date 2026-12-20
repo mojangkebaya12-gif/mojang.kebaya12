@@ -82,11 +82,22 @@ const KEBAYA = [
 /* ── ULASAN CUSTOMER ──────────────────────────────────────────
    Salin ulasan ASLI dari Google Maps / WhatsApp (dengan izin customer).
    Bagian ulasan di beranda otomatis muncul begitu ada isinya.
+   Ulasan baru di Google: tambahkan di paling atas, lalu ubah jumlah & nilai
+   di ULASAN_GOOGLE (lihat angka di Google Maps).
    Contoh:
-     { nama: 'Nadia', kota: 'Bandung', kebaya: 'Aruni Navy', bintang: 5,
+     { nama: 'Nadia', waktu: 'Jan 2027', bintang: 5,
        teks: 'Kebayanya cantik banget, pas di badan, pengiriman tepat waktu.' },
 */
+const ULASAN_GOOGLE = { nilai: '5.0', jumlah: 6 };
 const ULASAN = [
+  { nama: 'Risa Rahmawati', waktu: 'Des 2026', bintang: 5,
+    teks: 'Kebayanya bagus bgt.. Detailnya, elegannya, cantik banget🥹💖 Kakaknya jga amat sangat ramah dan helpfull jadi ga canggung buat tanya2 dan coba bajunya🫶🏻 Terimakasih banyak Mojang Kebaya Sukabumi😍❤️' },
+  { nama: 'Lita Triana', waktu: 'Des 2026', bintang: 5,
+    teks: 'Terima kasih banyak ya, Kak, sudah menyewakan kebayanya. Kebayanya cantik banget, nyaman dipakai, dan bikin penampilan jadi lebih istimewa. Terima kasih juga atas pelayanan dan kebaikannya. Semoga usahanya semakin lancar, laris manis, dan selalu diberi banyak rezeki. ❤️' },
+  { nama: 'Ladyboss', waktu: 'Des 2026', bintang: 5,
+    teks: 'You made my day! Feeling beautiful and confident wearing this gorgeous kebaya by Mojang.Kebaya ❤️' },
+  { nama: 'Actrl ___', waktu: 'Des 2026', bintang: 5,
+    teks: 'Kebayanya lucu-lucu dan oke' },
 ];
 
 /* ── FORM BOOKING (Google Form) ───────────────────────────────
@@ -161,5 +172,5 @@ const ITEMS = KEBAYA.map(([s, color, price, hex, fam, o = {}], order) => {
   };
 });
 
-window.MOJANG_DATA = { KONTAK, SERIES, FAMILIES, ITEMS, ULASAN, FORM_BOOKING };
+window.MOJANG_DATA = { KONTAK, SERIES, FAMILIES, ITEMS, ULASAN, ULASAN_GOOGLE, FORM_BOOKING };
 })();

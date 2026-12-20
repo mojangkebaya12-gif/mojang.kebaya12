@@ -666,7 +666,7 @@ img { transition: opacity .6s var(--ease); }
   .hero-sub { display: block; margin: 10px 0 22px; font-size: 14px; line-height: 20px; }
   .hero-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; pointer-events: auto; }
   .hero-b { display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 8px; text-align: center; border: 1px solid #000; background: #fff; color: #000; font-size: 12px; font-weight: 500; text-transform: uppercase; }
-  .hero-b-dark { border-color: var(--wine); background: var(--wine); color: #fff; }
+  .hero-b-dark { border-color: #000; background: #000; color: #fff; }
 
   /* judul section sama besar: huruf kapital 32px */
   .best-title, .story-title, .how-title, .gr-title { font-size: 32px; line-height: 1.1; letter-spacing: -.01em; }

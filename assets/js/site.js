@@ -854,14 +854,14 @@ addEventListener('resize', revealCheck);
 addEventListener('load', revealCheck);
 
 if ('IntersectionObserver' in window) {
-  // tombol Chat melayang disembunyikan saat ajakan & footer terlihat (tombolnya sudah ada di sana)
+  // tombol Chat melayang disembunyikan saat ajakan, footer & tombol foto pembuka (HP) terlihat (tombolnya sudah ada di sana)
   const fab = $('.fab');
   const seen = new Set();
   const fo = new IntersectionObserver(entries => {
     entries.forEach(en => en.isIntersecting ? seen.add(en.target) : seen.delete(en.target));
     fab.classList.toggle('hide', seen.size > 0);
   });
-  document.querySelectorAll('.cta, .foot').forEach(el => fo.observe(el));
+  document.querySelectorAll('.cta, .foot, .hero-btns').forEach(el => fo.observe(el));
 }
 
 /* ── Foto pembuka di HP/tablet: titik penanda foto yang sedang tampil ── */

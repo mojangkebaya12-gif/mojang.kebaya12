@@ -627,3 +627,66 @@ img { transition: opacity .6s var(--ease); }
 .vf-note { margin: 36px 0 0; padding: 20px 0 0; border-top: 1px solid var(--line); font-size: 13px; line-height: 1.6; color: var(--tx-2); }
 .vf-note ul { margin: 8px 0 0; padding-left: 18px; }
 .vf-note li { margin: 0 0 6px; }
+
+/* =============================================================
+   HP & TABLET (< 900px): tata letak dan ukuran mengikuti clairamor.com versi HP
+   (menu: logo kiri + ikon kanan, judul huruf besar, tombol kotak 40px, kartu penuh)
+   ============================================================= */
+.hero-sub, .hero-btns { display: none; }
+@media (max-width: 899px) {
+  :root { --top-h: 70px; }
+
+  /* menu atas: logo mendatar di kiri, WhatsApp + menu di kanan */
+  .logo { position: static; transform: none; order: 0; margin-right: auto; grid-auto-flow: column; align-items: center; gap: 9px; }
+  .logo-mark { width: 22px; height: 25px; }
+  .logo-text { font-size: 16px; letter-spacing: .12em; padding-left: 0; }
+  .top-right { order: 1; gap: 12px; }
+  .top-right svg { width: 22px; height: 22px; }
+  .top-left { order: 2; margin-left: 10px; }
+  .burger { margin: 0 -8px 0 0; place-content: center end; }
+
+  /* menu samping: meluncur cepat (0,2 dtk), tombol × di kiri, daftar huruf biasa bergaris */
+  .drawer-bg { transition: opacity .2s; }
+  .drawer-panel { width: 95vw; transition: transform .2s ease; }
+  .drawer-head { justify-content: flex-start; height: 56px; margin-bottom: 8px; }
+  .drawer-head .logo { display: none; }
+  .drawer-x { margin: 0 0 0 -10px; }
+  .drawer-nav a { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: 20px; line-height: 1.2; }
+  .drawer-nav a::after { content: '›'; font-size: 22px; color: var(--tx-2); }
+  .drawer-nav a:hover { font-style: normal; }
+
+  /* foto pembuka: judul huruf besar, kalimat pendek, dua tombol lebar bertumpuk */
+  .hero-intro { left: var(--gut); right: var(--gut); bottom: calc(28px + env(safe-area-inset-bottom)); max-width: none; justify-items: stretch; gap: 0; }
+  .hero-eyebrow, .hero-occasion { display: none; }
+  .hero-dots { margin: 0 0 14px; }
+  .hero-title { font-style: normal; font-size: 40px; line-height: 1.05; letter-spacing: -.01em; text-transform: uppercase; }
+  .hero-title br { display: none; }
+  .hero-sub { display: block; margin: 10px 0 22px; font-size: 14px; line-height: 20px; }
+  .hero-btns { display: grid; gap: 10px; pointer-events: auto; }
+  .hero-b { display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border: 1px solid #000; background: #fff; color: #000; font-size: 12px; font-weight: 500; text-transform: uppercase; }
+  .hero-b-dark { border-color: var(--wine); background: var(--wine); color: #fff; }
+
+  /* judul section sama besar: huruf kapital 32px */
+  .best-title, .story-title, .how-title, .gr-title { font-size: 32px; line-height: 1.1; letter-spacing: -.01em; }
+  .gr-title { margin-bottom: 28px; }
+
+  /* katalog geser: tombol selebar layar, satu kartu penuh */
+  .best-head { flex-direction: column; align-items: stretch; gap: 14px; }
+  .best-btn { display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; font-size: 12px; letter-spacing: normal; }
+  .best-track li { flex-basis: 100%; }
+  .best-name { font-size: 16px; }
+
+  /* dua series: tulisan kapital di atas foto */
+  .duo .hero-cap em { font-style: normal; font-size: 32px; line-height: 1.05; letter-spacing: -.01em; text-transform: uppercase; }
+  .duo .hero-cap u { font-size: 12px; font-weight: 500; text-transform: uppercase; }
+
+  /* cara sewa: panel krem bermargin, foto di dalam panel */
+  .how { margin: 16px var(--gut); }
+  .how-text { padding: 28px 16px 16px; }
+  .how-photo { padding: 0 8px 8px; }
+
+  /* ulasan: panah bulat abu-abu di bawah kartu */
+  .gr-wrap { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 12px; }
+  .gr-track { order: -1; flex: 0 0 100%; }
+  .gr-arrow { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: #E9E9EC; color: var(--tx); }
+}

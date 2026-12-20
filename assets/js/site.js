@@ -8,7 +8,7 @@
 (function () {
 'use strict';
 
-const { KONTAK, SERIES, FAMILIES, ITEMS, ULASAN = [], ULASAN_GOOGLE, FORM_BOOKING } = window.MOJANG_DATA;
+const { KONTAK, SERIES, FAMILIES, ITEMS, TERLARIS = [], ULASAN = [], ULASAN_GOOGLE, FORM_BOOKING } = window.MOJANG_DATA;
 const $ = s => document.querySelector(s);
 const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const waLink = msg => `https://wa.me/${KONTAK.wa}?text=${encodeURIComponent(msg)}`;
@@ -751,12 +751,13 @@ document.addEventListener('click', e => {
   track('Klik WhatsApp', { tombol: a.dataset.where || (a.classList.contains('fab') ? 'tombol melayang' : 'link'), halaman: location.pathname });
 });
 
-/* ── Katalog geser di beranda: semua kebaya (yang "Baru" paling depan), klik → halaman kebaya ── */
+/* ── Katalog geser di beranda: paling laris bulan ini (TERLARIS di data.js; kosong = semua kebaya), klik → halaman kebaya ── */
 const bestBox = $('#bestTrack');
+const laris = TERLARIS.map(n => ITEMS.find(i => i.name.toLowerCase() === n.toLowerCase())).filter(Boolean);
 if (bestBox) {
-  bestBox.innerHTML = ITEMS.map(i => `<li><a class="best-card" href="kebaya/${i.key}">
+  bestBox.innerHTML = (laris.length ? laris : ITEMS).map(i => `<li><a class="best-card" href="kebaya/${i.key}">
     <img src="${i.thumb}" alt="Kebaya ${esc(i.name)}" loading="lazy" decoding="async">
-    <span class="best-ser">Series ${esc(i.series)}${i.isNew ? ' · Baru' : ''}</span>
+    <span class="best-ser">Series ${esc(i.series)}${!laris.length && i.isNew ? ' · Baru' : ''}</span>
     <span class="best-name">${esc(i.name)}</span>
     <span class="best-price">${i.priceTxt}</span>
   </a></li>`).join('');

@@ -79,6 +79,18 @@ const KEBAYA = [
   ['geulis',  'Creamy Nude',   390, '#E6D2BC', 'nude',   { extra: 1 }],
 ];
 
+/* ── PALING LARIS BULAN INI (beranda) ──────────
+   Ganti tiap bulan dari Sheet booking → "Kebaya terpopuler bulan ini".
+   Tulis nama series + warna persis seperti di atas, urut dari yang terlaris.
+   Kosongkan [] untuk menampilkan semua kebaya. */
+const TERLARIS = [
+  'Geulis Creamy Nude',
+  'Aruni Nude Pink',
+  'Aruni Creamy Nude',
+  'Geulis Burgundy',
+  'Aruni Blush Pink',
+];
+
 /* ── ULASAN CUSTOMER ──────────────────────────────────────────
    Salin ulasan ASLI dari Google Maps / WhatsApp (dengan izin customer).
    Bagian ulasan di beranda otomatis muncul begitu ada isinya.
@@ -172,5 +184,5 @@ const ITEMS = KEBAYA.map(([s, color, price, hex, fam, o = {}], order) => {
   };
 });
 
-window.MOJANG_DATA = { KONTAK, SERIES, FAMILIES, ITEMS, ULASAN, ULASAN_GOOGLE, FORM_BOOKING };
+window.MOJANG_DATA = { KONTAK, SERIES, FAMILIES, ITEMS, TERLARIS, ULASAN, ULASAN_GOOGLE, FORM_BOOKING };
 })();

@@ -673,7 +673,7 @@ img { transition: opacity .6s var(--ease); }
   /* katalog geser: tombol selebar layar, satu kartu penuh */
   .best-head { flex-direction: column; align-items: stretch; gap: 14px; }
   .best-btn { display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; font-size: 12px; letter-spacing: normal; }
-  .best-track li { flex-basis: 100%; }
+  .best-track li { flex-basis: 64%; }   /* foto katalog lebih kecil, kartu berikutnya mengintip */
   .best-name { font-size: 16px; }
 
   /* dua series: foto 3:4 (±500px di HP, seperti clairamor), tulisan kapital di atas foto */

@@ -682,6 +682,11 @@ img { transition: opacity .6s var(--ease); }
   .duo .hero-cap em { font-style: normal; font-size: 32px; line-height: 1.05; letter-spacing: -.01em; text-transform: uppercase; }
   .duo .hero-cap u { font-size: 12px; font-weight: 500; text-transform: uppercase; }
 
+  /* hari yang hanya sekali: foto selebar layar sampai tepi kiri, tepi atas memudar ke putih */
+  .story { gap: 8px; padding-bottom: 0; }
+  .story-photos { margin: 0 calc(-1 * var(--gut)) 0 calc(-1 * var(--gut)); }
+  .story-photos img { aspect-ratio: 6 / 5; -webkit-mask-image: linear-gradient(to bottom, transparent, #000 22%); mask-image: linear-gradient(to bottom, transparent, #000 22%); }
+
   /* cara sewa: panel krem bermargin, foto di dalam panel */
   .how { margin: 16px var(--gut); }
   .how-text { padding: 28px 16px 16px; }

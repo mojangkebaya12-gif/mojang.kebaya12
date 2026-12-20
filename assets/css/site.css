@@ -17,7 +17,7 @@
   --serif: 'Cormorant Garamond', Georgia, serif;
   --sans: 'Hanken Grotesk', 'Helvetica Neue', Arial, sans-serif;
   --gut: 16px;
-  --bar: 28px;
+  --bar: 0px;          /* pita atas dihapus (20 Des 2026) */
   --top-h: 64px;
   --ease: cubic-bezier(.25, .8, .25, 1);
 }
@@ -55,7 +55,7 @@ figure { margin: 0; }
 .btn-dark:hover { background: #fff; color: var(--tx); }
 
 /* ── Pita atas ── */
-.topbar { margin: 0; height: var(--bar); display: grid; place-items: center; font-size: 12px; text-align: center; background: #fff; color: var(--tx); padding: 0 var(--gut); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar { display: none; }
 
 /* ── Header ── */
 .top { position: fixed; left: 0; right: 0; top: var(--bar); z-index: 50; color: #fff; transition: top .3s var(--ease), background-color .3s, color .3s, border-color .3s; border-bottom: 1px solid transparent; }
@@ -662,8 +662,8 @@ img { transition: opacity .6s var(--ease); }
   .hero-title { font-style: normal; font-size: 40px; line-height: 1.05; letter-spacing: -.01em; text-transform: uppercase; }
   .hero-title br { display: none; }
   .hero-sub { display: block; margin: 10px 0 22px; font-size: 14px; line-height: 20px; }
-  .hero-btns { display: grid; gap: 10px; pointer-events: auto; }
-  .hero-b { display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 18px; border: 1px solid #000; background: #fff; color: #000; font-size: 12px; font-weight: 500; text-transform: uppercase; }
+  .hero-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; pointer-events: auto; }
+  .hero-b { display: flex; align-items: center; justify-content: center; height: 40px; padding: 0 8px; text-align: center; border: 1px solid #000; background: #fff; color: #000; font-size: 12px; font-weight: 500; text-transform: uppercase; }
   .hero-b-dark { border-color: var(--wine); background: var(--wine); color: #fff; }
 
   /* judul section sama besar: huruf kapital 32px */
@@ -710,12 +710,6 @@ img { transition: opacity .6s var(--ease); }
 .ig-btn:hover { opacity: .85; }
 @media (min-width: 900px) { .ig { padding: 96px 0 72px; } .ig-track { gap: 16px; } .ig-track li { flex-basis: calc((100% - 64px) / 4.5); } }
 
-/* ── Pita tulisan berjalan (berhenti jika pengguna memilih kurangi gerakan) ── */
-.marquee { overflow: hidden; border-top: 1px solid var(--tx); border-bottom: 1px solid var(--tx); padding: 12px 0; }
-.marquee-in { display: flex; width: max-content; animation: marquee 32s linear infinite; }
-.marquee span { white-space: nowrap; font-size: 14px; font-weight: 500; text-transform: uppercase; }
-@keyframes marquee { to { transform: translateX(-50%); } }
-@media (prefers-reduced-motion: reduce) { .marquee-in { animation: none; } }
 
 /* ── Footer: tagline + ikon sosial bulat hitam ── */
 .foot-tag { max-width: 360px; margin: 10px 0 14px !important; line-height: 1.5; }
@@ -725,9 +719,6 @@ img { transition: opacity .6s var(--ease); }
 
 /* ── HP: sisa detail gaya clairamor.com ── */
 @media (max-width: 899px) {
-  :root { --bar: 44px; }
-  /* pita atas gelap, huruf kapital, boleh dua baris */
-  .topbar { padding: 4px var(--gut); background: var(--wine); color: #fff; font-size: 12px; line-height: 1.4; text-transform: uppercase; white-space: normal; }
   /* ikon menu tiga garis */
   .burger { gap: 12px; }
   .burger span:first-child { box-shadow: 0 6.5px 0 currentColor; transition: transform .2s, box-shadow .2s; }

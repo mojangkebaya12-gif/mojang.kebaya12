@@ -141,10 +141,17 @@ figure { margin: 0; }
 .hero-btn:hover { background: var(--tx); color: #fff; }
 .hero-link { padding-bottom: 2px; border-bottom: 1px solid currentColor; font-size: 13px; }
 
-/* ── Cerita + polaroid ── */
-.story { display: grid; grid-template-columns: 1fr; gap: 40px; padding: 72px var(--gut); }
-.story-text p { max-width: 520px; margin: 14px 0 18px; }
-.story-text .links { display: flex; flex-wrap: wrap; gap: 12px 20px; }
+/* ── Cerita: teks kiri, foto detail payet kanan (dua foto bergantian pelan) ── */
+.story { display: grid; grid-template-columns: 1fr; gap: 32px; padding: 72px var(--gut); }
+.story-title { margin: 0; font-family: var(--serif); font-weight: 400; font-size: clamp(36px, 4vw, 60px); line-height: 1.05; letter-spacing: .01em; text-transform: uppercase; }
+.story-text p { max-width: 440px; margin: 24px 0 28px; font-size: 15px; line-height: 1.65; }
+.story-btn { display: inline-block; padding: 15px 34px; background: var(--tx); color: #fff; font-size: 12px; font-weight: 500; letter-spacing: .08em; text-transform: uppercase; transition: opacity .3s; }
+.story-btn:hover { opacity: .8; }
+.story-photo { position: relative; aspect-ratio: 3 / 2; overflow: hidden; background: #F4F3F1; }
+.story-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.story-fade { animation: storyFade 12s ease-in-out infinite; }
+@keyframes storyFade { 0%, 38% { opacity: 0; } 50%, 88% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .story-fade { animation: none; opacity: 0; } }
 /* ── Ulasan Google ── */
 .gr { padding: 72px var(--gut); border-top: 1px solid var(--line); }
 .gr-title { margin: 0 0 36px; text-align: center; font-family: var(--serif); font-weight: 400; font-size: clamp(32px, 4vw, 52px); line-height: 1; letter-spacing: .02em; text-transform: uppercase; }
@@ -183,14 +190,13 @@ figure { margin: 0; }
   .gr-arrow[data-dir="prev"] { left: -18px; }
   .gr-arrow[data-dir="next"] { right: -18px; }
 }
-.story-photos { display: grid; gap: 24px; }
-.polaroid { background: var(--film); padding: 6% 6% 16%; }
-.polaroid img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
 @media (min-width: 900px) {
-  .story { grid-template-columns: 1fr 1fr; gap: 24px; padding: 120px var(--gut); align-items: start; }
-  .story-text { height: 100%; }
-  .sticky { position: sticky; top: calc(var(--top-h) + 40vh); }
-  .story-photos { padding: 0 6% 0 10%; gap: 32px; }
+  /* seperti referensi: kolom teks ±28%, foto lebar hampir ke tepi kanan, tepi kiri foto memudar ke putih */
+  .story { grid-template-columns: 28% minmax(0, 1fr); gap: 0; padding: 16px var(--gut) 16px 0; align-items: stretch; }
+  .story-text { display: flex; flex-direction: column; align-items: flex-start; padding: 3vw 2vw 3vw 4vw; }
+  .story-title { font-size: clamp(36px, 3.1vw, 58px); }
+  .story-text p { margin: auto 0 28px; padding-top: 48px; font-size: 14px; }
+  .story-photo { aspect-ratio: auto; min-height: 31vw; -webkit-mask-image: linear-gradient(to right, transparent, #000 14%); mask-image: linear-gradient(to right, transparent, #000 14%); }
 }
 
 /* ── Kartu produk ── */

@@ -650,10 +650,10 @@ img { transition: opacity .6s var(--ease); }
 
   /* menu samping: meluncur cepat (0,2 dtk), tombol × di kiri, daftar huruf biasa bergaris */
   .drawer-bg { transition: opacity .2s; }
-  .drawer-panel { width: 95vw; transition: transform .2s ease; }
-  .drawer-head { justify-content: flex-start; height: 56px; margin-bottom: 8px; }
+  .drawer-panel { left: auto; right: 0; width: 95vw; transform: translateX(100%); transition: transform .2s ease; }   /* HP: muncul dari kanan, dekat tombol menu */
+  .drawer-head { justify-content: flex-end; height: 56px; margin-bottom: 8px; }
   .drawer-head .logo { display: none; }
-  .drawer-x { margin: 0 0 0 -10px; }
+  .drawer-x { margin: 0 -10px 0 0; }
   .drawer-nav a { display: flex; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--line); font-family: var(--sans); font-size: 20px; line-height: 1.2; }
   .drawer-nav a::after { content: '›'; font-size: 22px; color: var(--tx-2); }
   .drawer-nav a:hover { font-style: normal; }

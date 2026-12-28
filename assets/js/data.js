@@ -166,6 +166,13 @@ const CALENDAR_MAP = {
   'kinasih maroon': 'ac5552d818239d791b4211fa2ac24d8dfc1ce8f5a400d725d8e158493847ad56@group.calendar.google.com',
   'niskala ice blue': '00347b17b153a11d0d5308d72c7c0fdba9157340ab8ab6816a33a51f6ad0bfd6@group.calendar.google.com',
   'puspa mahogany': 'aca64fe3a5bd9df634a601ed471c1cecadd81b726796b7093ea0c396c77159bf@group.calendar.google.com',
+  'geulis blush pink': '49e21562170acc915e80e806e1ba5cee5ebaa321fa6d421fdb3e8a909e22b291@group.calendar.google.com',
+  'geulis terracotta': '9e1da19eb9189fc6a4d7e0580d0750ab81e1a8b5d59b59b2d2cce93c2dbaeecd@group.calendar.google.com',
+  'kirana mauve': '7f9fec2d9a6da130bce96df8e7bdef713c79f347a320be738bb0d89e967e5c55@group.calendar.google.com',
+  'kirana wine': '78baa626698bbd3b38c02bf7393662b905a837dad19fd4293161d2169b0759b8@group.calendar.google.com',
+  'ligar butter yellow': '1f6100631d028ebbbdda2b2bb42db48d5c42fecb7276d87c1cebac0c52ed00e2@group.calendar.google.com',
+  'ligar sage': 'bd00970c506fd08891a86685b750649553a7afbc953ced4bb1ca3bb56eed0a8b@group.calendar.google.com',
+  'ligar sweet pink': '107c100beaafe8f3dda4e1e245758ba0cb61352ff35e9f294a96dbd4c0a7e7fc@group.calendar.google.com',
 };
 
 

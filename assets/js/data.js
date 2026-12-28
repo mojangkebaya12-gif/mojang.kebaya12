@@ -33,6 +33,8 @@ const SERIES = {
   aruni:   { name: 'Aruni',   ld: 'LD 98 max 105', veil: 'Veil/Ceruti Lepas Pasang', desc: 'Siluet klasik dengan payet rapat dan veil/ceruti lepas pasang.' },
   kinasih: { name: 'Kinasih', ld: 'LD 98 max 105', veil: 'Veil/Ceruti Lepas Pasang', desc: 'Palet kalem: grey, ice blue dan maroon. Cocok untuk wisuda dan lamaran.' },
   niskala: { name: 'Niskala', ld: '',              veil: 'Veil Lepas Pasang',        desc: 'Detail payet berlapis dalam warna ice blue yang lembut.' },
+  ligar:   { name: 'Ligar',   ld: '',              veil: 'Veil/Ceruti Lepas Pasang', desc: 'Payet dan sulaman bunga warna-warni yang manis dan segar.' },
+  kirana:  { name: 'Kirana',  ld: '',              veil: 'Veil/Ceruti Lepas Pasang', desc: 'Payet permata di leher dengan untaian payet menjuntai di pinggang.' },
   puspa:   { name: 'Puspa',   ld: '',              veil: 'Veil Lepas Pasang',        desc: 'Satu warna mahogany yang dalam dan berkarakter.' },
 };
 
@@ -62,6 +64,13 @@ const FAMILIES = {
                       (dibuat dari foto utama dengan alat potong otomatis macOS)
    Kompres foto ke JPG lebar ±1200px (±250 KB) supaya cepat di HP. */
 const KEBAYA = [
+  ['ligar',   'Sweet Pink',    450, '#E3A3B4', 'pink',   { new: true, extra: 3 }],
+  ['ligar',   'Sage',          400, '#93AE7F', 'hijau',  { new: true, extra: 2 }],
+  ['ligar',   'Butter Yellow', 400, '#EFE2A6', 'kuning', { new: true, extra: 2 }],
+  ['geulis',  'Terracotta',    375, '#7F3524', 'netral', { new: true, extra: 2 }],
+  ['geulis',  'Blush Pink',    400, '#E2B0A8', 'pink',   { new: true, extra: 2 }],
+  ['kirana',  'Wine',          400, '#4F1631', 'merah',  { new: true, extra: 2 }],
+  ['kirana',  'Mauve',         400, '#9A7C80', 'pink',   { new: true, extra: 2 }],
   ['geulis',  'Burgundy',      400, '#6B1E2B', 'merah',  { new: true, extra: 3 }],
   ['aruni',   'Blush Pink',    350, '#E7B7BC', 'pink',   { new: true, extra: 3 }],
   ['aruni',   'Creamy Nude',   350, '#E3CDB5', 'nude',   { extra: 4 }],

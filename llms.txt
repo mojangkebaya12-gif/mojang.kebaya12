@@ -1,8 +1,8 @@
 # Mojang.Kebaya
 
-> Sewa kebaya full payet di Sukabumi, Jawa Barat, untuk wisuda, lamaran dan hari istimewa. Harga sewa Rp300.000–Rp400.000 untuk 3 hari, satu paket lengkap, free laundry & free resize, dan bisa dikirim ke seluruh Pulau Jawa.
+> Sewa kebaya full payet di Sukabumi, Jawa Barat, untuk wisuda, lamaran dan hari istimewa. Harga sewa Rp300.000–Rp450.000 untuk 3 hari, satu paket lengkap, free laundry & free resize, dan bisa dikirim ke seluruh Pulau Jawa.
 
-Mojang.Kebaya adalah usaha sewa kebaya di Kota Sukabumi dengan 15 pilihan kebaya dalam 5 series. Booking cukup lewat WhatsApp; ketersediaan tanggal bisa dicek di halaman setiap kebaya.
+Mojang.Kebaya adalah usaha sewa kebaya di Kota Sukabumi dengan 22 pilihan kebaya dalam 7 series. Booking cukup lewat WhatsApp; ketersediaan tanggal bisa dicek di halaman setiap kebaya.
 
 ## Info toko
 
@@ -22,7 +22,7 @@ Mojang.Kebaya adalah usaha sewa kebaya di Kota Sukabumi dengan 15 pilihan kebaya
 - Manset
 - Long Torso
 - Ciput Tile
-- Veil Lepas Pasang (Geulis, Niskala, Puspa) atau Veil/Ceruti Lepas Pasang (Aruni, Kinasih)
+- Veil Lepas Pasang (Geulis, Niskala, Puspa) atau Veil/Ceruti Lepas Pasang (Aruni, Kinasih, Ligar, Kirana)
 - Free Laundry
 - Free Resize
 
@@ -49,6 +49,8 @@ Mojang.Kebaya adalah usaha sewa kebaya di Kota Sukabumi dengan 15 pilihan kebaya
 
 Series terlengkap, dari baby pink dan butter yellow hingga burgundy. Ukuran: LD 94 max 98.
 
+- [Kebaya Geulis Terracotta](https://www.mojangkebaya.id/kebaya/geulis-terracotta): Rp 375.000 / 3 hari (baru)
+- [Kebaya Geulis Blush Pink](https://www.mojangkebaya.id/kebaya/geulis-blush-pink): Rp 400.000 / 3 hari (baru)
 - [Kebaya Geulis Burgundy](https://www.mojangkebaya.id/kebaya/geulis-burgundy): Rp 400.000 / 3 hari (baru)
 - [Kebaya Geulis Baby Pink](https://www.mojangkebaya.id/kebaya/geulis-baby-pink): Rp 390.000 / 3 hari
 - [Kebaya Geulis Rose Gold](https://www.mojangkebaya.id/kebaya/geulis-rose-gold): Rp 400.000 / 3 hari
@@ -79,6 +81,21 @@ Detail payet berlapis dalam warna ice blue yang lembut.
 
 - [Kebaya Niskala Ice Blue](https://www.mojangkebaya.id/kebaya/niskala-ice-blue): Rp 350.000 / 3 hari
 
+### Series Ligar
+
+Payet dan sulaman bunga warna-warni yang manis dan segar.
+
+- [Kebaya Ligar Sweet Pink](https://www.mojangkebaya.id/kebaya/ligar-sweet-pink): Rp 450.000 / 3 hari (baru)
+- [Kebaya Ligar Sage](https://www.mojangkebaya.id/kebaya/ligar-sage): Rp 400.000 / 3 hari (baru)
+- [Kebaya Ligar Butter Yellow](https://www.mojangkebaya.id/kebaya/ligar-butter-yellow): Rp 400.000 / 3 hari (baru)
+
+### Series Kirana
+
+Payet permata di leher dengan untaian payet menjuntai di pinggang.
+
+- [Kebaya Kirana Wine](https://www.mojangkebaya.id/kebaya/kirana-wine): Rp 400.000 / 3 hari (baru)
+- [Kebaya Kirana Mauve](https://www.mojangkebaya.id/kebaya/kirana-mauve): Rp 400.000 / 3 hari (baru)
+
 ### Series Puspa
 
 Satu warna mahogany yang dalam dan berkarakter.
@@ -87,7 +104,7 @@ Satu warna mahogany yang dalam dan berkarakter.
 
 ## Panduan
 
-- [Sewa Kebaya Wisuda di Sukabumi: Harga, Isi Paket & Cara Booking](https://www.mojangkebaya.id/panduan/sewa-kebaya-wisuda-sukabumi): Daftar harga sewa kebaya wisuda di Sukabumi (Rp300.000–Rp400.000 untuk 3 hari), isi paket, ukuran, cara booking dan pengiriman ke seluruh Pulau Jawa.
+- [Sewa Kebaya Wisuda di Sukabumi: Harga, Isi Paket & Cara Booking](https://www.mojangkebaya.id/panduan/sewa-kebaya-wisuda-sukabumi): Daftar harga sewa kebaya wisuda di Sukabumi (Rp300.000–Rp450.000 untuk 3 hari), isi paket, ukuran, cara booking dan pengiriman ke seluruh Pulau Jawa.
 - [Tips Memilih Warna Kebaya Wisuda yang Cocok untuk Kulit, Toga & Foto](https://www.mojangkebaya.id/panduan/tips-memilih-warna-kebaya-wisuda): Cara memilih warna kebaya wisuda: menyesuaikan warna kulit, toga dan selempang, suasana foto, serta acara setelah wisuda — lengkap dengan pilihan warna kebaya sewa di Sukabumi.
 - [Tips Memilih Kebaya Lamaran: Warna, Serasi dengan Pasangan & Persiapan](https://www.mojangkebaya.id/panduan/tips-memilih-kebaya-lamaran): Cara memilih kebaya lamaran yang anggun: warna lembut atau elegan, menyerasikan dengan pasangan dan dekorasi, ukuran, serta kapan sebaiknya booking. Sewa kebaya lamaran di Sukabumi mulai Rp300.000.
 - [Cara Mengukur Badan Sendiri untuk Sewa Kebaya: Lingkar Dada, Pinggang, Pinggul & Lengan](https://www.mojangkebaya.id/panduan/cara-mengukur-badan-sewa-kebaya): Cara mengukur lingkar dada (LD), pinggang, pinggul dan lengan sendiri di rumah dengan meteran jahit, kesalahan yang sering terjadi, dan cara mencocokkan dengan ukuran kebaya sewa.

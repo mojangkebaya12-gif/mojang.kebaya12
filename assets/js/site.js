@@ -922,6 +922,37 @@ if (heroTrack && heroDots) {
   startAuto();
 }
 
+/* ── Pembuka "Satu set, tiga hari": ganti kebaya, harga diambil dari data.js ── */
+const set = $('#set');
+if (set) {
+  const foto = $('#setFoto'), tombol = [...set.querySelectorAll('[data-k]')];
+  const alamat = k => `image/editorial/set-${k}.webp`;
+  const isi = b => {
+    const it = ITEMS.find(i => i.key === b.dataset.k), nama = b.getAttribute('aria-label');
+    $('#setNama').textContent = nama;
+    if (it) $('#setHarga').textContent = it.priceTxt;
+    $('#setLihat').href = `kebaya/${b.dataset.k}`;
+    return nama;
+  };
+  isi(tombol[0]);
+  let giliran = 0;
+  tombol.forEach(b => b.addEventListener('click', async () => {
+    if (b.getAttribute('aria-pressed') === 'true') return;
+    const g = ++giliran, baru = new Image();
+    tombol.forEach(t => t.setAttribute('aria-pressed', t === b));
+    const nama = isi(b);
+    set.classList.add('ganti');
+    baru.src = alamat(b.dataset.k);
+    await Promise.all([baru.decode().catch(() => {}), new Promise(r => setTimeout(r, 350))]);
+    if (g !== giliran) return;   // sudah menekan warna lain
+    foto.src = baru.src;
+    foto.alt = `Satu set ${nama}: hijab, veil, kebaya, dan rok songket`;
+    set.style.backgroundColor = b.dataset.bg;
+    set.classList.remove('ganti');
+  }));
+  addEventListener('load', () => setTimeout(() => tombol.forEach(b => { new Image().src = alamat(b.dataset.k); }), 1500));
+}
+
 /* ── Tombol melayang "Lihat katalog" (beranda): menyingkir sementara saat akan
    menutupi tulisan di foto (Koleksi Baru, Series …), sembunyi saat footer terlihat ── */
 const floatCta = $('#floatCta');

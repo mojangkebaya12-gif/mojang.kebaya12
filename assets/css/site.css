@@ -62,6 +62,8 @@ figure { margin: 0; }
 .top.scrolled { top: 0; background: #fff; color: var(--tx); border-bottom-color: var(--line); }
 /* halaman tanpa foto pembuka (katalog): header langsung putih */
 .top.solid { background: #fff; color: var(--tx); border-bottom-color: var(--line); }
+/* beranda: header krem menyatu dengan "Pilih warnamu", jadi putih saat digulir */
+.top.krem:not(.scrolled) { background: #FBF6EE; color: var(--wine); }
 .top-in { position: relative; height: var(--top-h); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gut); }
 .top-left, .top-right { display: flex; align-items: center; gap: 22px; font-size: 13px; }
 .top-right a:hover, .nav a:hover { opacity: .6; }
@@ -739,3 +741,29 @@ img { transition: opacity .6s var(--ease); }
   .foot-logo { display: none; }
   .copy { text-align: center; }
 }
+
+/* ── Pembuka beranda: "Pilih warnamu" ── */
+.kain { display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 540px; padding-top: var(--top-h); background: #FBF6EE; color: var(--wine); }
+.kain-baris { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 2px; }
+.kain-baris a { position: relative; min-height: 0; overflow: hidden; color: #fff; }
+.kain-baris a:focus-visible { outline: 3px solid var(--wine); outline-offset: -3px; }
+.kain-baris img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.6s var(--ease); }
+.kain-baris a:hover img { transform: scale(1.04); }
+.kain-baris span { display: none; }   /* HP: potongan terlalu sempit untuk nama */
+.kain-teks { padding: 28px var(--gut) calc(24px + env(safe-area-inset-bottom)); }
+.kain-judul { margin: 0 0 10px; font-family: var(--serif); font-weight: 300; font-size: clamp(44px, 15vw, 72px); line-height: 1; letter-spacing: -.02em; }
+.kain-teks p { margin: 0; max-width: 46ch; line-height: 1.5; }
+.kain-btns { display: flex; gap: 10px; margin-top: 18px; }
+.kain-b { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 10px; border: 1px solid var(--wine); font-size: 13px; font-weight: 500; text-align: center; transition: background-color .3s, color .3s; }
+.kain-b:first-child, .kain-b:hover { background: var(--wine); color: #FBF6EE; }
+.kain-b:first-child:hover { background: none; color: var(--wine); }
+@media (min-width: 900px) {
+  .kain-baris { gap: 3px; }
+  .kain-baris a::after { content: ''; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgba(30,8,14,.8)); pointer-events: none; }
+  .kain-baris span { display: block; position: absolute; left: 18px; right: 12px; bottom: 14px; z-index: 1; font-size: 14px; }
+  .kain-teks { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 48px var(--gut); }
+  .kain-judul { margin: 0; font-size: clamp(76px, 7.4vw, 132px); }
+  .kain-teks p { max-width: 38ch; font-size: 15px; }
+  .kain-b { flex: none; padding: 0 26px; }
+}
+@media (prefers-reduced-motion: reduce) { .kain-baris img { transition: none; } .kain-baris a:hover img { transform: none; } }

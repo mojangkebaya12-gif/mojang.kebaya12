@@ -103,12 +103,13 @@ const TERLARIS = [
 /* ── ULASAN CUSTOMER ──────────────────────────────────────────
    Salin ulasan ASLI dari Google Maps / WhatsApp (dengan izin customer).
    Bagian ulasan di beranda otomatis muncul begitu ada isinya.
-   Ulasan baru di Google: tambahkan di paling atas, lalu ubah jumlah & nilai
-   di ULASAN_GOOGLE (lihat angka di Google Maps).
+   Beranda membaca ulasan terbaru dari ULASAN_SHEET (diisi tugas harian dari Google Maps).
+   Daftar di bawah ini hanya cadangan kalau Sheet tidak bisa dibaca.
    Contoh:
      { nama: 'Nadia', waktu: 'Jan 2027', bintang: 5,
        teks: 'Kebayanya cantik banget, pas di badan, pengiriman tepat waktu.' },
 */
+const ULASAN_SHEET = '1UC8E3-5eMw_5Ylap4gDrdsGgsuClt98Klo2QHSzJXMM';
 const ULASAN_GOOGLE = { nilai: '5.0', jumlah: 13 };
 const ULASAN = [
   { nama: 'Susi Syaikhul wafa', waktu: 'Des 2026', bintang: 5,
@@ -214,5 +215,5 @@ const ITEMS = KEBAYA.map(([s, color, price, hex, fam, o = {}], order) => {
   };
 });
 
-window.MOJANG_DATA = { KONTAK, SERIES, FAMILIES, ITEMS, TERLARIS, ULASAN, ULASAN_GOOGLE, FORM_BOOKING };
+window.MOJANG_DATA = { KONTAK, SERIES, FAMILIES, ITEMS, TERLARIS, ULASAN, ULASAN_GOOGLE, ULASAN_SHEET, FORM_BOOKING };
 })();

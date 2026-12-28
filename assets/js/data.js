@@ -68,7 +68,7 @@ const KEBAYA = [
   ['ligar',   'Sage',          400, '#93AE7F', 'hijau',  { new: true, extra: 2 }],
   ['ligar',   'Butter Yellow', 400, '#EFE2A6', 'kuning', { new: true, extra: 2 }],
   ['geulis',  'Terracotta',    375, '#7F3524', 'netral', { new: true, extra: 2 }],
-  ['geulis',  'Blush Pink',    400, '#E2B0A8', 'pink',   { new: true, extra: 2 }],
+  ['geulis',  'Blush Pink',    375, '#E2B0A8', 'pink',   { new: true, extra: 2 }],
   ['kirana',  'Wine',          400, '#4F1631', 'merah',  { new: true, extra: 2 }],
   ['kirana',  'Mauve',         400, '#9A7C80', 'pink',   { new: true, extra: 2 }],
   ['geulis',  'Burgundy',      400, '#6B1E2B', 'merah',  { new: true, extra: 3 }],

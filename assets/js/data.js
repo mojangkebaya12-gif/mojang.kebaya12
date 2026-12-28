@@ -109,8 +109,22 @@ const TERLARIS = [
      { nama: 'Nadia', waktu: 'Jan 2027', bintang: 5,
        teks: 'Kebayanya cantik banget, pas di badan, pengiriman tepat waktu.' },
 */
-const ULASAN_GOOGLE = { nilai: '5.0', jumlah: 6 };
+const ULASAN_GOOGLE = { nilai: '5.0', jumlah: 13 };
 const ULASAN = [
+  { nama: 'Susi Syaikhul wafa', waktu: 'Des 2026', bintang: 5,
+    teks: 'kebayanya cantikkkk wangiii bersih rapi, fitting nya juga nyamann😍💗✨⭐️' },
+  { nama: 'Selpi Apriani', waktu: 'Des 2026', bintang: 5,
+    teks: 'sumpah sewa kebaya di mojang kebaya bagus bngett, dan yang paling wah nya tuh orang2 nya ramah bngt sama baik bngt klian hrus sewa di sini sii 🥰' },
+  { nama: 'Awa', waktu: 'Des 2026', bintang: 5,
+    teks: 'service dan attire yg sangatt topp memuaskan , thankyou✨✨' },
+  { nama: 'Shofi Siti Nursabila', waktu: 'Des 2026', bintang: 5,
+    teks: 'Fastrespon,puas,dilayani dengan ramah juga dibantu disaat fitting sampe selesai,pokoknya gaakan nyesel sewa disini😍' },
+  { nama: 'Ana Mulyasari', waktu: 'Des 2026', bintang: 5,
+    teks: 'so pretty bagus banget kebayaaa nyaa loppp💗' },
+  { nama: 'Vera Hedriana', waktu: 'Des 2026', bintang: 5,
+    teks: 'pake jasa kebaya di mojang kebaya sangat memuaskan, detail untuk pengukurannya sangat baik, pelayanannya juga sangat baik ditambah kebaya nya cantik bangett😍' },
+  { nama: 'Desshita indahh soewarna', waktu: 'Des 2026', bintang: 5,
+    teks: 'Bagussss banget kebayanya❤️❤️❤️' },
   { nama: 'Risa Rahmawati', waktu: 'Des 2026', bintang: 5,
     teks: 'Kebayanya bagus bgt.. Detailnya, elegannya, cantik banget🥹💖 Kakaknya jga amat sangat ramah dan helpfull jadi ga canggung buat tanya2 dan coba bajunya🫶🏻 Terimakasih banyak Mojang Kebaya Sukabumi😍❤️' },
   { nama: 'Lita Triana', waktu: 'Des 2026', bintang: 5,

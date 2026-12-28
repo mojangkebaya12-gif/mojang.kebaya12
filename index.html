@@ -24,7 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=65a41411">
+  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&text=Mojang&display=block" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css?v=92cb8ebc">
 
   <link rel="icon" type="image/svg+xml" href="image/logo/favicon.svg?v=5">
   <link rel="icon" type="image/png" sizes="32x32" href="image/logo/favicon-32.png?v=5">
@@ -176,35 +177,24 @@
 </div>
 
 <main id="konten">
-  <!-- PEMBUKA "Satu set, tiga hari": satu kebaya utuh, isi paket ditunjuk satu per satu, bisa ganti kebaya -->
-  <section class="set" id="set" aria-labelledby="heroTitle">
-    <div class="set-foto">
-      <img id="setFoto" src="image/editorial/set-geulis-terracotta.webp" width="760" height="1400" alt="Satu set Geulis Terracotta: hijab, veil, kebaya, dan rok songket" fetchpriority="high">
-      <ul class="set-isi" aria-label="Isi satu set">
-        <li style="--x:0.6;--y:0.143"><span>Hijab dan ciput</span></li>
-        <li style="--x:0.778;--y:0.403"><span>Veil lepas pasang</span></li>
-        <li style="--x:0.58;--y:0.62"><span>Kebaya full payet</span></li>
-        <li style="--x:0.55;--y:0.88"><span>Rok songket</span></li>
-      </ul>
+  <!-- PEMBUKA "Huruf payet": tiap huruf Mojang diisi payet satu kebaya (image/editorial/huruf-<kebaya>.webp) -->
+  <section class="payet" id="payet" aria-labelledby="heroTitle">
+    <div class="py-huruf" aria-hidden="true">
+      <a href="kebaya/kirana-wine" data-k="kirana-wine" tabindex="-1" style="--kain: url(../../image/editorial/huruf-kirana-wine.webp)">M</a><a href="kebaya/geulis-terracotta" data-k="geulis-terracotta" tabindex="-1" style="--kain: url(../../image/editorial/huruf-geulis-terracotta.webp)">o</a><a href="kebaya/ligar-sweet-pink" data-k="ligar-sweet-pink" tabindex="-1" style="--kain: url(../../image/editorial/huruf-ligar-sweet-pink.webp)">j</a><br><a href="kebaya/aruni-emerald" data-k="aruni-emerald" tabindex="-1" style="--kain: url(../../image/editorial/huruf-aruni-emerald.webp)">a</a><a href="kebaya/kirana-mauve" data-k="kirana-mauve" tabindex="-1" style="--kain: url(../../image/editorial/huruf-kirana-mauve.webp)">n</a><a href="kebaya/geulis-burgundy" data-k="geulis-burgundy" tabindex="-1" style="--kain: url(../../image/editorial/huruf-geulis-burgundy.webp)">g</a>
     </div>
-    <div class="set-teks">
-      <h1 class="set-judul" id="heroTitle">Satu set,<br> tiga hari.</h1>
-      <p>Manset dan long torso juga sudah termasuk. Laundry dan resize gratis.</p>
-      <div class="set-pilih">
-        <div class="set-warna" role="group" aria-label="Ganti kebaya">
-            <button type="button" data-k="geulis-terracotta" data-bg="#F1DDD0" aria-pressed="true" aria-label="Geulis Terracotta"><img src="image/editorial/set-geulis-terracotta-kain.jpg" width="96" height="96" alt=""></button>
-            <button type="button" data-k="kirana-wine" data-bg="#EBD9D8" aria-pressed="false" aria-label="Kirana Wine"><img src="image/editorial/set-kirana-wine-kain.jpg" width="96" height="96" alt=""></button>
-            <button type="button" data-k="ligar-sage" data-bg="#E2E6D5" aria-pressed="false" aria-label="Ligar Sage"><img src="image/editorial/set-ligar-sage-kain.jpg" width="96" height="96" alt=""></button>
-            <button type="button" data-k="kirana-mauve" data-bg="#E7DCD8" aria-pressed="false" aria-label="Kirana Mauve"><img src="image/editorial/set-kirana-mauve-kain.jpg" width="96" height="96" alt=""></button>
-            <button type="button" data-k="geulis-blush-pink" data-bg="#F5E6DD" aria-pressed="false" aria-label="Geulis Blush Pink"><img src="image/editorial/set-geulis-blush-pink-kain.jpg" width="96" height="96" alt=""></button>
-        </div>
-        <p class="set-harga" aria-live="polite"><b id="setNama">Geulis Terracotta</b><span id="setHarga">Rp 375.000</span> / 3 hari</p>
-      </div>
-      <div class="set-btns">
-        <a class="set-b" id="setLihat" href="kebaya/geulis-terracotta">Lihat kebaya ini</a>
-        <a class="set-b js-wa" href="https://wa.me/628985555506" target="_blank" rel="noopener">Booking via WhatsApp</a>
-      </div>
+    <h1 class="sr-only" id="heroTitle">Sewa kebaya Mojang.Kebaya Sukabumi</h1>
+    <div class="py-btns">
+      <a class="py-b" href="katalog#pilih-tanggal">Cek tanggal</a>
+      <a class="py-b" href="katalog">Lihat katalog</a>
     </div>
+    <ul class="py-nama">
+      <li><a href="kebaya/kirana-wine" data-k="kirana-wine"><b>Kirana Wine</b><span>Rp 400.000</span></a></li>
+      <li><a href="kebaya/geulis-terracotta" data-k="geulis-terracotta"><b>Geulis Terracotta</b><span>Rp 375.000</span></a></li>
+      <li><a href="kebaya/ligar-sweet-pink" data-k="ligar-sweet-pink"><b>Ligar Sweet Pink</b><span>Rp 450.000</span></a></li>
+      <li><a href="kebaya/aruni-emerald" data-k="aruni-emerald"><b>Aruni Emerald</b><span>Rp 350.000</span></a></li>
+      <li><a href="kebaya/kirana-mauve" data-k="kirana-mauve"><b>Kirana Mauve</b><span>Rp 400.000</span></a></li>
+      <li><a href="kebaya/geulis-burgundy" data-k="geulis-burgundy"><b>Geulis Burgundy</b><span>Rp 400.000</span></a></li>
+    </ul>
   </section>
 
   <!-- KATALOG GESER (diisi otomatis dari assets/js/data.js → KEBAYA) -->
@@ -427,6 +417,6 @@
 <a class="float-cta hide" id="floatCta" href="katalog"><span class="float-txt">Lihat katalog</span><span class="float-ico" aria-hidden="true"><svg width="15" height="15"><use href="#i-chev"/></svg></span></a>
 
 <script src="assets/js/data.js?v=e37ea2d1"></script>
-<script src="assets/js/site.js?v=a63f24f6"></script>
+<script src="assets/js/site.js?v=845bfabd"></script>
 </body>
 </html>

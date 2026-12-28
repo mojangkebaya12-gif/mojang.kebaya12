@@ -742,48 +742,30 @@ img { transition: opacity .6s var(--ease); }
   .copy { text-align: center; }
 }
 
-/* ── Pembuka beranda: "Satu set, tiga hari" ──
-   --fh = tinggi foto, --ft = jarak foto dari atas, --cx = titik tengah foto.
-   Titik penunjuk memakai --x/--y (0–1) dari foto; semua foto dipotong sejajar pada kerah. */
-.set { --fh: calc(100svh - 12px); --ft: calc(var(--top-h) - 12px); --cx: 57%; position: relative; height: 100vh; height: 100svh; min-height: 640px; overflow: hidden; background: #F1DDD0; color: var(--wine); transition: background-color .8s var(--ease); }
-.set-foto > img { position: absolute; left: var(--cx); top: var(--ft); height: var(--fh); width: auto; max-width: none; transform: translateX(-50%); transition: opacity .35s, transform .7s var(--ease); }
-.set.ganti .set-foto > img { opacity: 0; transform: translateX(-46%); }
-.set-isi { margin: 0; padding: 0; list-style: none; }
-.set-isi li { position: absolute; left: calc(var(--cx) + (var(--x) - .5) * var(--fh) * .543); right: 48px; top: calc(var(--ft) + var(--y) * var(--fh)); transform: translateY(-100%); padding-bottom: 8px; font: 400 27px/1.1 var(--serif); }
-.set-isi span { display: block; width: 250px; margin-left: auto; }
-.set-isi li::after { content: ''; position: absolute; inset: auto 0 0 0; border-top: 1px solid; transform-origin: 100% 0; transition: transform .7s .15s var(--ease); }
-.set-isi li::before { content: ''; position: absolute; left: -4px; bottom: -5px; width: 9px; height: 9px; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px #FBF6EE; transition: opacity .3s .6s; }
-.set.ganti .set-isi li::after { transform: scaleX(0); transition: none; }
-.set.ganti .set-isi li::before { opacity: 0; transition: none; }
-.set-teks { position: absolute; left: var(--gut); bottom: 44px; width: 37%; }
-.set-judul { margin: 0; font-family: var(--serif); font-weight: 300; font-size: clamp(84px, 9.4vw, 168px); line-height: .84; letter-spacing: -.03em; }
-.set-teks > p { margin: 26px 0 22px; max-width: 38ch; font-size: 15px; line-height: 1.5; }
-.set-pilih { display: flex; align-items: center; gap: 18px; margin-bottom: 22px; }
-.set-warna { display: flex; gap: 4px; margin-left: -4px; }
-.set-warna button { width: 44px; height: 44px; padding: 4px; border: 1px solid transparent; border-radius: 50%; background: none; cursor: pointer; transition: border-color .3s; }
-.set-warna img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
-.set-warna button:hover { border-color: rgba(90, 20, 38, .35); }
-.set-warna button[aria-pressed="true"] { border-color: var(--wine); }
-.set-warna button:focus-visible { outline: 2px solid var(--wine); outline-offset: 2px; }
-.set-harga { margin: 0; font-size: 13px; line-height: 1.35; }
-.set-harga b { display: block; font: 400 21px/1.1 var(--serif); }
-.set-btns { display: flex; gap: 10px; }
-.set-b { display: flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 26px; border: 1px solid var(--wine); font-size: 14px; font-weight: 500; text-align: center; transition: background-color .3s, color .3s; }
-.set-b:first-child, .set-b:hover { background: var(--wine); color: #FBF6EE; }
-.set-b:first-child:hover { background: none; color: var(--wine); }
+/* ── Pembuka beranda: "Huruf payet" ── */
+.payet { display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 600px; max-height: 1200px; padding: var(--top-h) var(--gut) 30px; background: #F8F1EA; color: var(--wine); overflow: hidden; overflow-anchor: none; }
+.py-huruf { flex: 1; display: flex; align-items: center; justify-content: center; margin: 0 calc(var(--gut) * -1); font: 400 min(28.4vw, 49vh)/1 'Abril Fatface', var(--serif); letter-spacing: -.015em; white-space: nowrap; }
+.py-huruf br { display: none; }
+/* bantalan menjaga ekor huruf tidak terpotong */
+.py-huruf a { padding: .12em .14em .3em; margin: -.12em -.14em -.3em; color: transparent; background: var(--kain) center / auto 124%; -webkit-background-clip: text; background-clip: text; }
+.py-btns { display: flex; justify-content: center; gap: 10px; }
+.py-b { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 28px; border: 1px solid var(--wine); font-size: 14px; font-weight: 500; }
+.py-b:first-child, .py-b:hover { background: var(--wine); color: #FBF6EE; }
+.py-b:first-child:hover { background: none; color: var(--wine); }
+.payet a:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
+.py-nama { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin: 26px 0 0; padding: 0; list-style: none; }
+.py-nama a { display: block; padding-top: 10px; border-top: 1px solid rgba(90, 20, 38, .2); font-size: 13px; }
+.py-nama a:hover { border-color: var(--wine); }
+.py-nama b { display: block; font: 400 20px/1.25 var(--serif); }
 @media (max-width: 899px) {
-  .set { --teks: 304px; --ft: calc(var(--top-h) - 14px); --fh: calc((100svh - var(--teks) - var(--ft)) * 1.1); --cx: 34%; min-height: 620px; }
-  .set-isi li { right: var(--gut); font-size: 19px; padding-bottom: 6px; }
-  .set-isi span { width: 108px; }
-  .set-teks { left: 0; right: 0; bottom: 0; width: auto; height: var(--teks); padding: 14px var(--gut) 0; background: inherit; }
-  .set-judul { font-size: 58px; line-height: .86; }
-  .set-teks > p { margin: 10px 0 12px; font-size: 14px; line-height: 1.4; }
-  .set-pilih { justify-content: space-between; gap: 8px; margin-bottom: 14px; }
-  .set-warna { gap: 0; }
-  .set-harga { white-space: nowrap; }
-  @media (max-width: 379px) { .set-warna button { width: 40px; height: 40px; } }
-  .set-harga b { font-size: 18px; }
-  .set-harga { font-size: 12px; }
-  .set-b { flex: 1; padding: 0 8px; font-size: 13px; }
+  .payet { height: auto; min-height: 100vh; min-height: 100svh; max-height: none; padding-bottom: 16px; }
+  .py-huruf { display: block; flex: 1 0 auto; padding: .04em 0 .16em; align-content: center; text-align: center; font-size: min(53vw, 31vh); line-height: .86; }
+  .py-huruf br { display: inline; }
+  .py-huruf a { display: inline-block; line-height: 1; margin-top: -.19em; margin-bottom: -.37em; }
+  .py-b { flex: 1; padding: 0 8px; }
+  .py-nama { grid-template-columns: repeat(3, 1fr); gap: 10px 12px; margin-top: 16px; }
+  .py-nama a { padding-top: 6px; }
+  .py-nama b { font-size: 16px; }
 }
-@media (prefers-reduced-motion: reduce) { .set, .set * , .set *::before, .set *::after { transition: none !important; } }
+@media (max-width: 899px) and (max-height: 700px) { .py-huruf { font-size: min(50vw, 26vh); } }
+@media (max-width: 380px) { .py-nama { column-gap: 8px; } .py-nama b { font-size: 14.5px; white-space: nowrap; } }

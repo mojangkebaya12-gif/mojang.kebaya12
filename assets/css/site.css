@@ -743,8 +743,8 @@ img { transition: opacity .6s var(--ease); }
 }
 
 /* ── Pembuka beranda: "Huruf payet" ── */
-.payet { display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 600px; max-height: 1200px; padding: var(--top-h) var(--gut) 30px; background: #F8F1EA; color: var(--wine); overflow: hidden; overflow-anchor: none; }
-.py-huruf { flex: 1; display: flex; align-items: center; justify-content: center; margin: 0 calc(var(--gut) * -1); font: 400 min(28.4vw, 49vh)/1 'Abril Fatface', var(--serif); letter-spacing: -.015em; white-space: nowrap; }
+.payet { display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 600px; max-height: 1200px; padding: var(--top-h) var(--gut) 48px; background: #F8F1EA; color: var(--wine); overflow: hidden; overflow-anchor: none; }
+.py-huruf { flex: 1; display: flex; align-items: center; justify-content: center; margin: 0 calc(var(--gut) * -1); font: 400 min(28.4vw, 56vh)/1 'Abril Fatface', var(--serif); letter-spacing: -.015em; white-space: nowrap; }
 .py-huruf br { display: none; }
 /* bantalan menjaga ekor huruf tidak terpotong */
 .py-huruf a { padding: .12em .14em .3em; margin: -.12em -.14em -.3em; color: transparent; background: var(--kain) center / auto 124%; -webkit-background-clip: text; background-clip: text; }
@@ -753,19 +753,10 @@ img { transition: opacity .6s var(--ease); }
 .py-b:first-child, .py-b:hover { background: var(--wine); color: #FBF6EE; }
 .py-b:first-child:hover { background: none; color: var(--wine); }
 .payet a:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
-.py-nama { display: grid; grid-template-columns: repeat(6, 1fr); gap: 16px; margin: 26px 0 0; padding: 0; list-style: none; }
-.py-nama a { display: block; padding-top: 10px; border-top: 1px solid rgba(90, 20, 38, .2); font-size: 13px; }
-.py-nama a:hover { border-color: var(--wine); }
-.py-nama b { display: block; font: 400 20px/1.25 var(--serif); }
 @media (max-width: 899px) {
-  .payet { height: auto; min-height: 100vh; min-height: 100svh; max-height: none; padding-bottom: 16px; }
-  .py-huruf { display: block; flex: 1 0 auto; padding: .04em 0 .16em; align-content: center; text-align: center; font-size: min(53vw, 31vh); line-height: .86; }
+  .payet { height: auto; min-height: 100vh; min-height: 100svh; max-height: none; padding-bottom: 24px; }
+  .py-huruf { display: block; flex: 1 0 auto; padding: .04em 0 .16em; align-content: center; text-align: center; font-size: min(53vw, 36vh); line-height: .86; }
   .py-huruf br { display: inline; }
   .py-huruf a { display: inline-block; line-height: 1; margin-top: -.19em; margin-bottom: -.37em; }
   .py-b { flex: 1; padding: 0 8px; }
-  .py-nama { grid-template-columns: repeat(3, 1fr); gap: 10px 12px; margin-top: 16px; }
-  .py-nama a { padding-top: 6px; }
-  .py-nama b { font-size: 16px; }
 }
-@media (max-width: 899px) and (max-height: 700px) { .py-huruf { font-size: min(50vw, 26vh); } }
-@media (max-width: 380px) { .py-nama { column-gap: 8px; } .py-nama b { font-size: 14.5px; white-space: nowrap; } }

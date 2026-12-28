@@ -922,9 +922,6 @@ if (heroTrack && heroDots) {
   startAuto();
 }
 
-/* ── Pembuka "Huruf payet": harga mengikuti data katalog ── */
-document.querySelectorAll('.py-nama a').forEach(a => { a.querySelector('span').textContent = ITEMS.find(i => i.key === a.dataset.k).priceTxt; });
-
 /* ── Tombol melayang "Lihat katalog" (beranda): menyingkir sementara saat akan
    menutupi tulisan di foto (Koleksi Baru, Series …), sembunyi saat footer terlihat ── */
 const floatCta = $('#floatCta');

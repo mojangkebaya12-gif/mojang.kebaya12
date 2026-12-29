@@ -952,6 +952,4 @@ if (sheet && startKey && ITEMS.some(i => i.key === startKey)) {
   history.replaceState(null, '', syncUrl());
   openDetail(startKey, true);
 }
-/* tautan 'Cek tanggal' dari beranda: langsung buka kalender katalog */
-if (location.hash === '#pilih-tanggal') $('#tOpen')?.click();
 })();

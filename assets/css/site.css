@@ -62,8 +62,6 @@ figure { margin: 0; }
 .top.scrolled { top: 0; background: #fff; color: var(--tx); border-bottom-color: var(--line); }
 /* halaman tanpa foto pembuka (katalog): header langsung putih */
 .top.solid { background: #fff; color: var(--tx); border-bottom-color: var(--line); }
-/* beranda: header menyatu dengan warna latar pembuka, jadi putih saat digulir */
-.top.krem:not(.scrolled) { color: var(--wine); }
 .top-in { position: relative; height: var(--top-h); display: flex; align-items: center; justify-content: space-between; padding: 0 var(--gut); }
 .top-left, .top-right { display: flex; align-items: center; gap: 22px; font-size: 13px; }
 .top-right a:hover, .nav a:hover { opacity: .6; }
@@ -740,23 +738,4 @@ img { transition: opacity .6s var(--ease); }
   .foot-list { gap: 8px; }
   .foot-logo { display: none; }
   .copy { text-align: center; }
-}
-
-/* ── Pembuka beranda: "Huruf payet" ── */
-.payet { display: flex; flex-direction: column; height: 100vh; height: 100svh; min-height: 600px; max-height: 1200px; padding: var(--top-h) var(--gut) 48px; background: #F8F1EA; color: var(--wine); overflow: hidden; overflow-anchor: none; }
-.py-huruf { flex: 1; display: flex; align-items: center; justify-content: center; margin: 0 calc(var(--gut) * -1); font: 400 min(28.4vw, 56vh)/1 'Abril Fatface', var(--serif); letter-spacing: -.015em; white-space: nowrap; }
-.py-huruf br { display: none; }
-/* bantalan menjaga ekor huruf tidak terpotong */
-.py-huruf a { padding: .12em .14em .3em; margin: -.12em -.14em -.3em; color: transparent; background: var(--kain) center / auto 124%; -webkit-background-clip: text; background-clip: text; }
-.py-btns { display: flex; justify-content: center; gap: 10px; }
-.py-b { display: flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 28px; border: 1px solid var(--wine); font-size: 14px; font-weight: 500; }
-.py-b:first-child, .py-b:hover { background: var(--wine); color: #FBF6EE; }
-.py-b:first-child:hover { background: none; color: var(--wine); }
-.payet a:focus-visible { outline: 2px solid var(--wine); outline-offset: 3px; }
-@media (max-width: 899px) {
-  .payet { height: auto; min-height: 100vh; min-height: 100svh; max-height: none; padding-bottom: 24px; }
-  .py-huruf { display: block; flex: 1 0 auto; padding: .04em 0 .16em; align-content: center; text-align: center; font-size: min(53vw, 36vh); line-height: .86; }
-  .py-huruf br { display: inline; }
-  .py-huruf a { display: inline-block; line-height: 1; margin-top: -.19em; margin-bottom: -.37em; }
-  .py-b { flex: 1; padding: 0 8px; }
 }

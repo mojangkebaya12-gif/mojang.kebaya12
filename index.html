@@ -24,8 +24,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Hanken+Grotesk:wght@400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&text=Mojang&display=block" rel="stylesheet">
-  <link rel="stylesheet" href="assets/css/site.css?v=e7811f75">
+  <link rel="preload" as="image" href="image/editorial/manekin-kirana-wine.jpg" imagesrcset="image/editorial/m/manekin-kirana-wine.jpg 600w, image/editorial/manekin-kirana-wine.jpg 800w" imagesizes="(min-width: 900px) 34vw, 100vw" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/site.css?v=7a93968f">
 
   <link rel="icon" type="image/svg+xml" href="image/logo/favicon.svg?v=5">
   <link rel="icon" type="image/png" sizes="32x32" href="image/logo/favicon-32.png?v=5">
@@ -130,7 +130,7 @@
 
 <p class="topbar">Kirim ke seluruh Pulau Jawa — free laundry &amp; free resize.</p>
 
-<header class="top krem" id="top">
+<header class="top" id="top">
   <div class="top-in">
     <div class="top-left">
       <button class="burger" id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="drawer"><span></span><span></span></button>
@@ -177,15 +177,30 @@
 </div>
 
 <main id="konten">
-  <!-- PEMBUKA "Huruf payet": tiap huruf Mojang diisi payet satu kebaya (image/editorial/huruf-<kebaya>.webp) -->
-  <section class="payet" id="payet" aria-labelledby="heroTitle">
-    <div class="py-huruf">
-      <a href="kebaya/kirana-wine" aria-label="Kirana Wine" style="--kain: url(../../image/editorial/huruf-kirana-wine.webp)">M</a><a href="kebaya/geulis-terracotta" aria-label="Geulis Terracotta" style="--kain: url(../../image/editorial/huruf-geulis-terracotta.webp)">o</a><a href="kebaya/ligar-sweet-pink" aria-label="Ligar Sweet Pink" style="--kain: url(../../image/editorial/huruf-ligar-sweet-pink.webp)">j</a><br><a href="kebaya/aruni-emerald" aria-label="Aruni Emerald" style="--kain: url(../../image/editorial/huruf-aruni-emerald.webp)">a</a><a href="kebaya/kirana-mauve" aria-label="Kirana Mauve" style="--kain: url(../../image/editorial/huruf-kirana-mauve.webp)">n</a><a href="kebaya/geulis-burgundy" aria-label="Geulis Burgundy" style="--kain: url(../../image/editorial/huruf-geulis-burgundy.webp)">g</a>
+  <!-- PEMBUKA: tiga foto manekin (Ligar Sweet Pink · Kirana Wine · Ligar Sage).
+       Desktop: berjajar, tanpa tulisan. HP/tablet: bisa digeser, tulisan tetap di atas foto. -->
+  <section class="hero" aria-labelledby="heroTitle">
+    <div class="hero-track" id="heroTrack" tabindex="0" aria-label="Foto kebaya, geser untuk melihat">
+      <a class="hero-half hero-side" href="kebaya/ligar-sweet-pink" aria-label="Lihat kebaya Ligar Sweet Pink">
+        <img src="image/editorial/manekin-ligar-sweet-pink.jpg" srcset="image/editorial/m/manekin-ligar-sweet-pink.jpg 600w, image/editorial/manekin-ligar-sweet-pink.jpg 800w" sizes="(min-width: 900px) 34vw, 100vw" alt="Kebaya Ligar Sweet Pink pada manekin" loading="lazy" decoding="async">
+      </a>
+      <a class="hero-half hero-main" href="kebaya/kirana-wine" aria-label="Lihat kebaya Kirana Wine">
+        <img src="image/editorial/manekin-kirana-wine.jpg" srcset="image/editorial/m/manekin-kirana-wine.jpg 600w, image/editorial/manekin-kirana-wine.jpg 800w" sizes="(min-width: 900px) 34vw, 100vw" alt="Kebaya Kirana Wine pada manekin" fetchpriority="high">
+      </a>
+      <a class="hero-half hero-side" href="kebaya/ligar-sage" aria-label="Lihat kebaya Ligar Sage">
+        <img src="image/editorial/manekin-ligar-sage.jpg" srcset="image/editorial/m/manekin-ligar-sage.jpg 600w, image/editorial/manekin-ligar-sage.jpg 800w" sizes="(min-width: 900px) 34vw, 100vw" alt="Kebaya Ligar Sage pada manekin" loading="lazy" decoding="async">
+      </a>
     </div>
-    <h1 class="sr-only" id="heroTitle">Sewa kebaya Mojang.Kebaya Sukabumi</h1>
-    <div class="py-btns">
-      <a class="py-b" href="katalog#pilih-tanggal">Cek tanggal</a>
-      <a class="py-b" href="katalog">Lihat katalog</a>
+    <div class="hero-cap hero-intro">
+      <div class="hero-dots" id="heroDots" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+      <p class="hero-eyebrow">Sukabumi · Kirim se-Pulau Jawa</p>
+      <h1 class="hero-title" id="heroTitle">Cantik itu Kamu,<br> Kebayanya Kami.</h1>
+      <p class="hero-occasion">Wisuda · Lamaran · Hari istimewa</p>
+      <p class="hero-sub">Sewa kebaya full payet untuk wisuda, lamaran dan hari istimewa. Ambil di Sukabumi atau kami kirim se-Pulau Jawa.</p>
+      <div class="hero-btns">
+        <a class="hero-b" href="katalog">Lihat katalog</a>
+        <a class="hero-b hero-b-dark js-wa" href="https://wa.me/628985555506" target="_blank" rel="noopener">Booking via WhatsApp</a>
+      </div>
     </div>
   </section>
 
@@ -409,6 +424,6 @@
 <a class="float-cta hide" id="floatCta" href="katalog"><span class="float-txt">Lihat katalog</span><span class="float-ico" aria-hidden="true"><svg width="15" height="15"><use href="#i-chev"/></svg></span></a>
 
 <script src="assets/js/data.js?v=e37ea2d1"></script>
-<script src="assets/js/site.js?v=c1a9838d"></script>
+<script src="assets/js/site.js?v=65ec4b93"></script>
 </body>
 </html>

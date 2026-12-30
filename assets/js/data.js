@@ -71,9 +71,9 @@ const KEBAYA = [
   ['geulis',  'Blush Pink',    375, '#E2B0A8', 'pink',   { new: true, extra: 2 }],
   ['kirana',  'Wine',          400, '#4F1631', 'merah',  { new: true, extra: 2 }],
   ['kirana',  'Mauve',         400, '#9A7C80', 'pink',   { new: true, extra: 2 }],
-  ['geulis',  'Burgundy',      400, '#6B1E2B', 'merah',  { extra: 3, cust: 3 }],
+  ['geulis',  'Burgundy',      400, '#6B1E2B', 'merah',  { extra: 3, cust: 6 }],
   ['aruni',   'Blush Pink',    350, '#E7B7BC', 'pink',   { extra: 3 }],
-  ['aruni',   'Creamy Nude',   350, '#E3CDB5', 'nude',   { extra: 4 }],
+  ['aruni',   'Creamy Nude',   350, '#E3CDB5', 'nude',   { extra: 4, cust: 3 }],
   ['aruni',   'Navy',          350, '#1F2A4A', 'biru',   { extra: 2 }],
   ['aruni',   'Nude Pink',     350, '#DDB3A7', 'pink',   { extra: 4 }],
   ['aruni',   'Emerald',       350, '#11605E', 'hijau',  { extra: 3 }],
@@ -85,7 +85,7 @@ const KEBAYA = [
   ['geulis',  'Baby Pink',     390, '#F2C6D0', 'pink',   { extra: 1, cust: 3 }],
   ['geulis',  'Rose Gold',     400, '#C99A86', 'nude',   { extra: 3, cust: 3 }],
   ['geulis',  'Butter Yellow', 390, '#EFD98F', 'kuning', { extra: 1 }],
-  ['geulis',  'Creamy Nude',   390, '#E6D2BC', 'nude',   { extra: 1 }],
+  ['geulis',  'Creamy Nude',   390, '#E6D2BC', 'nude',   { extra: 1, cust: 3 }],
 ];
 
 /* ── FAVORIT MOJANG BULAN INI (beranda) ──────────

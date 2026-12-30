@@ -477,7 +477,7 @@ body.lock { overflow: hidden; }
   .close { position: absolute; }
   .d-media { position: sticky; top: 0; align-self: start; }
   .d-slides { max-height: calc(100vh - 130px); }
-  .d-info { padding: 48px 40px; }
+  .d-info { padding: 48px 40px; min-width: 0; }
 }
 
 /* gambar muncul halus saat selesai dimuat */

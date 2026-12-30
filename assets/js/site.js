@@ -199,7 +199,7 @@ function filtered() {
     (!state.baru || i.isNew) &&
     (!state.series || i.s === state.series) &&
     (!state.fam.length || state.fam.includes(i.fam)));
-  const top = i => SERIES[i.s].unggulan ? 1 : 0;   // series unggulan (Geulis) selalu paling awal
+  const top = i => SERIES[i.s].unggulan ? 1 : 0;   // series unggulan (✦ di data.js) selalu paling awal
   const by = { new: (a, b) => (top(b) - top(a)) || (b.isNew - a.isNew) || a.order - b.order,
                low: (a, b) => a.price - b.price || a.order - b.order,
                high: (a, b) => b.price - a.price || a.order - b.order };

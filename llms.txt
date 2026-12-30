@@ -22,7 +22,7 @@ Mojang.Kebaya adalah usaha sewa kebaya di Kota Sukabumi dengan 22 pilihan kebaya
 - Manset
 - Long Torso
 - Ciput Tile
-- Veil Lepas Pasang (Geulis, Niskala, Puspa) atau Veil/Ceruti Lepas Pasang (Aruni, Kinasih, Ligar, Kirana)
+- Veil/Ceruti Lepas Pasang (Ligar, Aruni, Kinasih, Kirana) atau Veil Lepas Pasang (Geulis, Niskala, Puspa)
 - Free Laundry
 - Free Resize
 
@@ -45,7 +45,15 @@ Mojang.Kebaya adalah usaha sewa kebaya di Kota Sukabumi dengan 22 pilihan kebaya
 
 ## Koleksi kebaya
 
-### Series Geulis (series unggulan)
+### Series Ligar (series unggulan)
+
+Payet dan sulaman bunga warna-warni yang manis dan segar.
+
+- [Kebaya Ligar Sweet Pink](https://www.mojangkebaya.id/kebaya/ligar-sweet-pink): Rp 450.000 / 3 hari (baru)
+- [Kebaya Ligar Sage](https://www.mojangkebaya.id/kebaya/ligar-sage): Rp 400.000 / 3 hari (baru)
+- [Kebaya Ligar Butter Yellow](https://www.mojangkebaya.id/kebaya/ligar-butter-yellow): Rp 400.000 / 3 hari (baru)
+
+### Series Geulis
 
 Series terlengkap, dari baby pink dan butter yellow hingga burgundy. Ukuran: LD 94 max 98.
 
@@ -80,14 +88,6 @@ Palet kalem: grey, ice blue dan maroon. Cocok untuk wisuda dan lamaran. Ukuran: 
 Detail payet berlapis dalam warna ice blue yang lembut.
 
 - [Kebaya Niskala Ice Blue](https://www.mojangkebaya.id/kebaya/niskala-ice-blue): Rp 350.000 / 3 hari
-
-### Series Ligar
-
-Payet dan sulaman bunga warna-warni yang manis dan segar.
-
-- [Kebaya Ligar Sweet Pink](https://www.mojangkebaya.id/kebaya/ligar-sweet-pink): Rp 450.000 / 3 hari (baru)
-- [Kebaya Ligar Sage](https://www.mojangkebaya.id/kebaya/ligar-sage): Rp 400.000 / 3 hari (baru)
-- [Kebaya Ligar Butter Yellow](https://www.mojangkebaya.id/kebaya/ligar-butter-yellow): Rp 400.000 / 3 hari (baru)
 
 ### Series Kirana
 

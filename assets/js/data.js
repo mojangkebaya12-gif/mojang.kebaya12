@@ -29,11 +29,11 @@ const KONTAK = {
    unggulan: true → series ini tampil paling awal di katalog, filter & menu (✦)
              (pilih SATU series saja) */
 const SERIES = {
-  geulis:  { name: 'Geulis',  ld: 'LD 94 max 98',  veil: 'Veil Lepas Pasang',        desc: 'Series terlengkap, dari baby pink dan butter yellow hingga burgundy.', unggulan: true },
+  ligar:   { name: 'Ligar',   ld: '',              veil: 'Veil/Ceruti Lepas Pasang', desc: 'Payet dan sulaman bunga warna-warni yang manis dan segar.', unggulan: true },
+  geulis:  { name: 'Geulis',  ld: 'LD 94 max 98',  veil: 'Veil Lepas Pasang',        desc: 'Series terlengkap, dari baby pink dan butter yellow hingga burgundy.' },
   aruni:   { name: 'Aruni',   ld: 'LD 98 max 105', veil: 'Veil/Ceruti Lepas Pasang', desc: 'Siluet klasik dengan payet rapat dan veil/ceruti lepas pasang.' },
   kinasih: { name: 'Kinasih', ld: 'LD 98 max 105', veil: 'Veil/Ceruti Lepas Pasang', desc: 'Palet kalem: grey, ice blue dan maroon. Cocok untuk wisuda dan lamaran.' },
   niskala: { name: 'Niskala', ld: '',              veil: 'Veil Lepas Pasang',        desc: 'Detail payet berlapis dalam warna ice blue yang lembut.' },
-  ligar:   { name: 'Ligar',   ld: '',              veil: 'Veil/Ceruti Lepas Pasang', desc: 'Payet dan sulaman bunga warna-warni yang manis dan segar.' },
   kirana:  { name: 'Kirana',  ld: '',              veil: 'Veil/Ceruti Lepas Pasang', desc: 'Payet permata di leher dengan untaian payet menjuntai di pinggang.' },
   puspa:   { name: 'Puspa',   ld: '',              veil: 'Veil Lepas Pasang',        desc: 'Satu warna mahogany yang dalam dan berkarakter.' },
 };
